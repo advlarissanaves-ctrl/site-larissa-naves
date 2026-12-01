@@ -9,7 +9,7 @@
   // Configurações
   const GTM_ID = 'GTM-KCW2QNRC';
   const GOOGLE_ADS_ID = 'AW-17960433898';
-  const GOOGLE_ADS_CONVERSION_LABEL = 'AW-17960433898/yW0CPHltKgdEOxmFRC';
+  const GOOGLE_ADS_CONVERSION_LABEL = 'AW-17960433898/yUW0CPHitKgdEOrxmfRC';
   const META_PIXEL_ID = '2181928012730955';
 
   // 1. Capturar e persistir UTMs e IDs de cliques (gclid, fbclid)
@@ -74,7 +74,7 @@
 
   // 5. Interceptador de cliques no WhatsApp (disparo de conversões)
   function handleWhatsAppClick(e) {
-    const target = e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"], #whatsapp-button, .whatsapp-float');
+    const target = e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"], a[href*="w.app"], #whatsapp-button, .whatsapp-float');
     if (!target) return;
 
     // Disparar conversão Google Ads (beacon: sobrevive à navegação para o WhatsApp)
@@ -103,7 +103,7 @@
     // Captura de GCLID para Conversão Offline (Contrato Fechado)
     try {
       const gclid = sessionStorage.getItem('ln_gclid') || queryParams.gclid || '';
-      if (gclid && target.tagName === 'A' && target.href && target.href.includes('wa.me')) {
+      if (gclid && target.tagName === 'A' && target.href && (target.href.includes('wa.me') || target.href.includes('w.app'))) {
         let ref = sessionStorage.getItem('ln_ref');
         if (!ref) {
           ref = Math.random().toString(36).substring(2, 6).toUpperCase();
