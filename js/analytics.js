@@ -9,7 +9,7 @@
   // Configurações
   const GTM_ID = 'GTM-KCW2QNRC';
   const GOOGLE_ADS_ID = 'AW-17960433898';
-  const GOOGLE_ADS_CONVERSION_LABEL = 'AW-17960433898/yUW0CPHitKgdEOrxmfRC';
+  const GOOGLE_ADS_CONVERSION_LABEL = 'AW-17960433898/YJcoCJ-T3MIdEOrxmfRC';
   const META_PIXEL_ID = '2181928012730955';
 
   // 1. Capturar e persistir UTMs e IDs de cliques (gclid, fbclid)
