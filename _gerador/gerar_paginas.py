@@ -138,6 +138,7 @@ def rodape(b, msg):
           <li><a href="{WA}" target="_blank" rel="noopener">WhatsApp (91) 98635-9017</a></li>
           <li><a href="mailto:adv.larissanaves@gmail.com">adv.larissanaves@gmail.com</a></li>
           <li>Av. Rômulo Maiorana, 1153 · Marco · Belém/PA</li>
+          <li><a href="{b}agende.html">Como agendar a consulta</a></li>
         </ul>
       </div>
       <div>
