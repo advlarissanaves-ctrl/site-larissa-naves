@@ -1,15 +1,24 @@
+@font-face { font-family: 'Cormorant Garamond'; src: url('../assets/ln/fonts/CormorantGaramond.woff2') format('woff2'); font-weight: 300 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('../assets/ln/fonts/CormorantGaramond-Italic500.woff2') format('woff2'); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('../assets/ln/fonts/Poppins-Light.woff2') format('woff2'); font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('../assets/ln/fonts/Poppins-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('../assets/ln/fonts/Poppins-Medium.woff2') format('woff2'); font-weight: 500 700; font-display: swap; }
+
 :root {
-  --creme: #F4F1EA;
-  --creme-claro: #FAF8F4;
-  --cafe: #4A2B1D;
-  --espresso: #2A1B14;
-  --terracota: #B26034;
-  --terracota-escuro: #9B5219;
-  --taupe: #8A6A55;
-  --borda: #DFD5C8;
-  --alerta-bg: #F9EFEA;
-  --sucesso-bg: #F1EFE6;
-  --radius: 14px;
+  /* Identidade visual 2026-12: chocolate, café, terracota, creme e dourado */
+  --creme: #F6EFE7;
+  --creme-claro: #FBF7F2;
+  --cafe: #2E1D17;
+  --espresso: #2E1D17;
+  --terracota: #B4442E;
+  --terracota-escuro: #93351F;
+  --taupe: #684636;
+  --dourado: #BD8D57;
+  --dourado-claro: #D9B98C;
+  --borda: #E4D5C3;
+  --alerta-bg: #F8E9E3;
+  --sucesso-bg: #F1EBDF;
+  --radius: 4px;
   --shadow: 0 8px 24px rgba(42, 27, 20, 0.06);
 }
 
@@ -20,7 +29,7 @@
 }
 
 body {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Poppins', system-ui, -apple-system, sans-serif;
   background-color: var(--creme);
   color: var(--cafe);
   line-height: 1.6;
@@ -155,7 +164,7 @@ body {
 }
 
 h1 {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: clamp(1.9rem, 4vw, 2.7rem);
   line-height: 1.12;
   color: var(--espresso);
@@ -232,7 +241,7 @@ h1 em, h2 em {
 }
 
 .tool-card h2 {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: 1.45rem;
   line-height: 1.2;
   color: var(--espresso);
@@ -436,7 +445,7 @@ h1 em, h2 em {
 }
 
 .result-box h3 {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: 1.5rem;
   color: var(--espresso);
   margin-bottom: 12px;
@@ -512,7 +521,7 @@ h1 em, h2 em {
 }
 
 .oab-cta-content h3 {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: 1.45rem;
   margin-bottom: 6px;
 }
@@ -611,3 +620,23 @@ h1 em, h2 em {
     padding: 20px;
   }
 }
+
+/* Topo e rodapé no padrão do site (2026-12-02) */
+.site-header { background: var(--espresso); border-bottom: 1px solid rgba(189,141,87,.3); padding: 12px 0; }
+.brand-logo-premium { height: 52px; width: auto; display: block; }
+.header-acoes { display: flex; align-items: center; gap: 18px; }
+.header-link { color: var(--creme); text-decoration: none; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; }
+.header-link:hover { color: var(--dourado-claro); }
+.site-header .btn-primary { color: #fff; letter-spacing: .06em; }
+.tools-nav { background: var(--creme-claro); border-bottom: 1px solid var(--borda); }
+.site-footer { background: var(--espresso); color: rgba(246,239,231,.72); border-top: 0; padding: 26px 0; }
+.site-footer .footer-inner a { color: var(--dourado-claro); }
+.footer-aviso { flex-basis: 100%; font-size: .76rem; color: rgba(246,239,231,.5); }
+h1, h2, h3 { font-weight: 500; }
+@media (max-width: 600px) {
+  .brand-logo-premium { height: 36px; }
+  .header-link { display: none; }
+}
+button, input, select, textarea { font-family: inherit; }
+.site-header .btn { white-space: nowrap; }
+@media (max-width: 600px) { .site-header .btn-sm { padding: 8px 12px; font-size: .78rem; } }

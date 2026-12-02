@@ -1,0 +1,799 @@
+# -*- coding: utf-8 -*-
+"""Gera as páginas internas do site no visual novo (identidade 2026-12).
+
+Uso:  python _gerador/gerar_paginas.py
+Cada página mantém o mesmo endereço (.html) do site antigo, para não perder o Google.
+A página inicial (index.html) é editada à mão e não é gerada aqui.
+"""
+import html
+import os
+from urllib.parse import quote
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = "https://larissanavesadvocacia.com.br/"
+WA = "https://wa.me/5591986359017"
+V_CSS = "20261202c"
+V_JS = "20261202"
+V_AN = "20261201c"
+
+SVG_WA = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>')
+
+MSG_PADRAO = "Olá, vim pelo site e gostaria de agendar uma consulta."
+
+
+def wa(msg=MSG_PADRAO):
+    return WA + "?text=" + quote(msg, safe="")
+
+
+def e(t):
+    return html.escape(t, quote=True)
+
+
+JSONLD = ('{"@context": "https://schema.org", "@type": "LegalService", "name": "Larissa Naves Advocacia", '
+          '"url": "https://larissanavesadvocacia.com.br/", "image": "https://larissanavesadvocacia.com.br/assets/ln/img/og-logo.jpg", '
+          '"telephone": "+55-91-98635-9017", "email": "adv.larissanaves@gmail.com", '
+          '"description": "Escritório de advocacia em Direito de Família e Sucessões em Belém - PA e atendimento online para todo o Brasil: divórcio, guarda, pensão alimentícia, inventário e planejamento patrimonial.", '
+          '"address": {"@type": "PostalAddress", "streetAddress": "Av. Rômulo Maiorana, 1153 - Marco", "addressLocality": "Belém", "addressRegion": "PA", "addressCountry": "BR"}, '
+          '"areaServed": ["Belém", "Pará", "Brasil"], '
+          '"sameAs": ["https://www.instagram.com/adv_larissanaves", "https://www.facebook.com/profile.php?id=61578991993417"]}')
+
+
+# ---------------------------------------------------------------- moldura
+
+def cabeca(p, b):
+    """p = dados da página; b = prefixo dos caminhos ('' ou '/')."""
+    url = SITE + p["arquivo"]
+    extra = p.get("jsonld_extra", "")
+    robots = '<meta name="robots" content="noindex">\n' if p.get("noindex") else ""
+    return f'''<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(p["title"])}</title>
+<meta name="description" content="{e(p["desc"])}">
+{robots}<link rel="canonical" href="{url}">
+<meta property="og:type" content="{p.get("og_type", "website")}">
+<meta property="og:site_name" content="Larissa Naves Advocacia">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="{url}">
+<meta property="og:title" content="{e(p.get("og_title", p["title"]))}">
+<meta property="og:description" content="{e(p["desc"])}">
+<meta property="og:image" content="{SITE}{p.get("og_image", "assets/ln/img/og-logo.jpg")}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2E1D17">
+<link rel="icon" type="image/png" sizes="48x48" href="{b}assets/ln/img/favicon-48.png">
+<link rel="apple-touch-icon" href="{b}assets/ln/img/favicon-180.png">
+<link rel="preload" href="{b}assets/ln/fonts/CormorantGaramond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{b}assets/ln/fonts/Poppins-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{b}assets/ln/site.css?v={V_CSS}">
+<script src="{b}js/analytics.js?v={V_AN}"></script>
+<script type="application/ld+json">
+{JSONLD}
+</script>{extra}
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+'''
+
+
+AREAS_MENU = [
+    ("planejamentopatrimonial.html", "Planejamento Patrimonial"),
+    ("guardadefilhos.html", "Guarda de Filhos"),
+    ("pensaoalimenticia.html", "Pensão Alimentícia"),
+    ("regulamentacaovisitas.html", "Regulamentação de Visitas"),
+    ("reconhecimentouniaoestavel.html", "União Estável"),
+    ("investigacaopaternidade.html", "Investigação de Paternidade"),
+]
+
+
+def topo(atual, b, msg):
+    def a(href, txt):
+        cur = ' aria-current="page"' if href == atual else ""
+        return f'<a href="{b}{href}"{cur}>{txt}</a>'
+    sub = "\n          ".join(a(h, t) for h, t in AREAS_MENU)
+    inicio = f'<a href="{b or ""}{"index.html" if not b else ""}">Início</a>' if b else '<a href="index.html">Início</a>'
+    return f'''
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="{b}index.html" aria-label="Larissa Naves Advocacia Estratégica — página inicial">
+      <img src="{b}assets/ln/img/logo-premium-horizontal.png" alt="Larissa Naves · Advocacia Estratégica" width="309" height="66">
+    </a>
+    <button class="hamb" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav class="menu" id="menu" aria-label="Menu principal">
+      {inicio}
+      {a("divorcio.html", "Divórcio")}
+      {a("inventario.html", "Inventário")}
+      <div class="sub">
+        <button aria-expanded="false">Áreas ▾</button>
+        <div class="sub-lista">
+          {sub}
+        </div>
+      </div>
+      <a href="{b}ferramentas/">Ferramentas</a>
+      {a("blog.html", "Blog")}
+      <a class="btn btn-primario" href="{wa(msg)}" target="_blank" rel="noopener">Agendar consulta</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+'''
+
+
+def rodape(b, msg):
+    return f'''
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div class="grade">
+      <div>
+        <img class="logo" src="{b}assets/ln/img/logo-premium-vertical.png" alt="Larissa Naves · Advocacia Estratégica" width="235" height="128" loading="lazy">
+        <p>Advocacia de Família e Sucessões.<br>Dra. Larissa Naves · OAB/PA 36.540</p>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="{WA}" target="_blank" rel="noopener">WhatsApp (91) 98635-9017</a></li>
+          <li><a href="mailto:adv.larissanaves@gmail.com">adv.larissanaves@gmail.com</a></li>
+          <li>Av. Rômulo Maiorana, 1153 · Marco · Belém/PA</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Áreas</h4>
+        <ul>
+          <li><a href="{b}divorcio.html">Divórcio e Partilha</a></li>
+          <li><a href="{b}inventario.html">Inventário</a></li>
+          <li><a href="{b}planejamentopatrimonial.html">Planejamento Patrimonial</a></li>
+          <li><a href="{b}guardadefilhos.html">Guarda de Filhos</a></li>
+          <li><a href="{b}pensaoalimenticia.html">Pensão Alimentícia</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Acompanhe</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/adv_larissanaves" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61578991993417" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="{b}blog.html">Blog</a></li>
+          <li><a href="{b}ferramentas/">Ferramentas gratuitas</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap base">
+    <span>© <span id="ano">2026</span> Larissa Naves Advocacia. Todos os direitos reservados.</span>
+    <span>Conteúdo informativo, que não substitui a consulta com advogada.</span>
+  </div>
+</footer>
+
+<a class="whatsapp-float" href="{wa(msg)}" target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp">
+  {SVG_WA}
+  <span>Agende pelo WhatsApp</span>
+</a>
+
+<script src="{b}assets/ln/site.js?v={V_JS}" defer></script>
+</body>
+</html>
+'''
+
+
+# ---------------------------------------------------------------- blocos
+
+def bloco_topo(eyebrow, h1, lead, msg, trilha=None, botao="Falar com a Dra. Larissa no WhatsApp", b=""):
+    tr = ""
+    if trilha:
+        partes = []
+        for href, txt in trilha:
+            partes.append(f'<a href="{b}{href}">{e(txt)}</a>' if href else f'<span aria-current="page">{e(txt)}</span>')
+        tr = '<nav class="trilha" aria-label="Você está em">' + ' <span class="sep">›</span> '.join(partes) + '</nav>\n      '
+    lead_html = f'<p class="lead">{lead}</p>' if lead else ""
+    btn = ""
+    if botao:
+        btn = f'''<div class="acoes">
+        <a class="btn btn-primario" href="{wa(msg)}" target="_blank" rel="noopener">{SVG_WA} {e(botao)}</a>
+      </div>'''
+    return f'''
+<section class="pagina-topo">
+  <div class="wrap">
+      {tr}<span class="eyebrow">{e(eyebrow)}</span>
+      <h1>{h1}</h1>
+      {lead_html}
+      {btn}
+  </div>
+</section>
+'''
+
+
+def bloco_cartoes(eyebrow, titulo, itens, intro=None, creme=False):
+    cards = "\n".join(
+        f'      <div class="caixa"><span class="num">{n}</span><h3>{e(t)}</h3><p>{e(d)}</p></div>'
+        for n, (t, d) in zip(["i.", "ii.", "iii.", "iv.", "v.", "vi.", "vii.", "viii."], itens))
+    cls = "cartoes tres" if len(itens) % 3 == 0 and len(itens) > 4 else "cartoes"
+    p = f"\n      <p>{e(intro)}</p>" if intro else ""
+    return f'''
+<section class="secao{' secao-creme2' if creme else ''}">
+  <div class="wrap">
+    <div class="cabeca">
+      <span class="eyebrow">{e(eyebrow)}</span>
+      <h2>{e(titulo)}</h2>
+      <hr class="filete">{p}
+    </div>
+    <div class="{cls}">
+{cards}
+    </div>
+  </div>
+</section>
+'''
+
+
+def bloco_sobre(b="", foto="larissa-celular.jpg", w=900, h=778, curto=False):
+    extra = "" if curto else '''
+      <p>Acredito que o Direito pode ser instrumento de liberdade, recomeço e segurança, e que cada caso vai muito além de um processo: ele representa uma história de vida.</p>'''
+    return f'''
+<section class="secao secao-creme2">
+  <div class="wrap sobre">
+    <div class="sobre-foto">
+      <img src="{b}assets/ln/img/{foto}" alt="Dra. Larissa Naves" width="{w}" height="{h}" loading="lazy">
+    </div>
+    <div>
+      <span class="eyebrow">Quem conduz o seu caso</span>
+      <h2>Dra. Larissa Naves</h2>
+      <p class="cargo">Especialista em Direito de Família e Planejamento Patrimonial</p>
+      <p>Advogada de Direito de Família e Sucessões, com atuação voltada à proteção patrimonial, ao planejamento sucessório e à defesa dos direitos dos seus clientes.</p>{extra}
+      <p>O atendimento é individual e sigiloso: presencial em Belém/PA e online para clientes em outros estados do Brasil e no exterior.</p>
+      <div class="assinatura">
+        <div><strong>OAB/PA 36.540</strong>Inscrição</div>
+        <div><strong>Belém/PA</strong>Presencial e online</div>
+      </div>
+    </div>
+  </div>
+</section>
+'''
+
+
+PASSOS = '''
+<section class="secao secao-escura">
+  <div class="wrap">
+    <div class="cabeca centro">
+      <span class="eyebrow">Como funciona</span>
+      <h2>Um caminho claro desde o primeiro contato.</h2>
+      <hr class="filete">
+    </div>
+    <div class="passos">
+      <div class="passo"><h3>Primeiro contato</h3><p>Você conta, pelo WhatsApp, um resumo da sua situação. A conversa é sigilosa e feita diretamente com a advogada.</p></div>
+      <div class="passo"><h3>Consulta</h3><p>Na consulta, presencial ou online, analisamos documentos, riscos e possibilidades do seu caso.</p></div>
+      <div class="passo"><h3>Estratégia</h3><p>Você recebe a orientação do melhor caminho, seja acordo, cartório ou processo, e os próximos passos.</p></div>
+    </div>
+  </div>
+</section>
+'''
+
+
+def bloco_ferramenta(titulo, texto, href, botao, b=""):
+    return f'''
+<section class="secao" style="padding-top:72px;padding-bottom:72px;">
+  <div class="wrap">
+    <div class="destaque">
+      <div>
+        <span class="eyebrow">Ferramenta gratuita</span>
+        <h2>{e(titulo)}</h2>
+        <p>{e(texto)}</p>
+      </div>
+      <a class="btn btn-contorno escuro" href="{b}ferramentas/{href}">{e(botao)}</a>
+    </div>
+  </div>
+</section>
+'''
+
+
+def bloco_cta(msg, titulo="Vamos conversar sobre o seu caso?", telefone=False):
+    tel = '\n    <p class="tel">Ou ligue: <a href="tel:+5591986359017">(91) 98635-9017</a></p>' if telefone else ""
+    return f'''
+<section class="cta">
+  <div class="wrap">
+    <h2>{e(titulo)}</h2>
+    <p>Envie uma mensagem com um resumo da sua situação. O atendimento é feito diretamente pela Dra. Larissa Naves, com sigilo.</p>
+    <a class="btn btn-contorno" href="{wa(msg)}" target="_blank" rel="noopener">Falar no WhatsApp</a>{tel}
+  </div>
+</section>
+'''
+
+
+def montar(p, corpo, b=""):
+    msg = p.get("msg", MSG_PADRAO)
+    return cabeca(p, b) + topo(p["arquivo"], b, msg) + corpo + rodape(b, msg)
+
+
+def salvar(nome, conteudo):
+    with open(os.path.join(RAIZ, nome), "w", encoding="utf-8", newline="\n") as f:
+        f.write(conteudo)
+    print("ok", nome, len(conteudo))
+
+
+# ---------------------------------------------------------------- páginas de área
+
+def pagina_area(p):
+    msg = p["msg"]
+    corpo = bloco_topo(p["eyebrow"], p["h1"], p["lead"], msg)
+    corpo += bloco_cartoes("Como podemos ajudar", p["titulo_cartoes"], p["cartoes"], p.get("intro_cartoes"))
+    corpo += bloco_sobre()
+    corpo += PASSOS
+    if p.get("ferramenta"):
+        corpo += bloco_ferramenta(*p["ferramenta"])
+    corpo += bloco_cta(msg)
+    salvar(p["arquivo"], montar(p, corpo))
+
+
+AREAS = [
+    dict(
+        arquivo="divorcio.html",
+        title="Dra. Larissa Naves | Advogada de Divórcio e Partilha em Belém - PA",
+        desc="Advogada especialista em Divórcio e Partilha de Bens em Belém. Divórcio extrajudicial em cartório ou litigioso. Atendimento particular presencial e online.",
+        msg="Olá, Dra. Larissa! Vim pelo site e preciso de orientação particular sobre Divórcio e Partilha de Bens.",
+        eyebrow="Divórcio e Partilha · Belém/PA e online",
+        h1="Divórcio e partilha de bens com <em>segurança jurídica</em>",
+        lead="Proteja seus imóveis, empresas e patrimônio antes de assinar qualquer acordo. Atendimento particular e ágil, em cartório (extrajudicial) ou na Justiça.",
+        titulo_cartoes="Cada divórcio pede um caminho próprio.",
+        cartoes=[
+            ("Divórcio em cartório", "Solução rápida e consensual em cartório quando há acordo, reduzindo tempo, desgaste e custos."),
+            ("Partilha de imóveis e bens", "Análise estratégica do regime de bens para proteger imóveis, investimentos e participações societárias."),
+            ("Divórcio litigioso", "Atuação firme na defesa do seu patrimônio e dos interesses da família quando não há consenso."),
+            ("Sigilo e atendimento direto", "Atendimento particular em Belém e online para paraenses em outros estados ou no exterior."),
+        ],
+        ferramenta=("Checklist de documentos do divórcio", "Veja quais documentos separar antes da consulta e gere a sua lista em PDF, de forma anônima e gratuita.", "checklist-documentos-divorcio.html", "Abrir o checklist"),
+    ),
+    dict(
+        arquivo="inventario.html",
+        title="Dra. Larissa Naves | Advogada de Inventário e Espólio em Belém - PA",
+        desc="Advogada especialista em Inventário Judicial e Extrajudicial em Belém. Regularize imóveis e herança dentro do prazo legal de 2 meses para abrir o inventário.",
+        msg="Olá, Dra. Larissa! Vim pelo site e preciso de orientação particular sobre Inventário e Partilha de Bens.",
+        eyebrow="Inventário · Belém/PA e online",
+        h1="Inventário judicial e extrajudicial <em>em Belém</em>",
+        lead="Regularize imóveis, contas e bens do espólio com segurança, respeitando o prazo legal de 2 meses para abrir o inventário. Atendimento particular presencial e online.",
+        titulo_cartoes="Do primeiro documento à partilha final.",
+        cartoes=[
+            ("Inventário em cartório", "Via extrajudicial mais ágil quando há consenso entre os herdeiros, mesmo com bens em Belém e herdeiros em outras cidades."),
+            ("Prazo legal de 2 meses", "Orientação imediata sobre o prazo para abrir o inventário, para evitar a multa do ITCMD pelo atraso, quando prevista na lei do estado."),
+            ("Inventário judicial e litigioso", "Condução completa quando há divergência entre herdeiros, herdeiros menores ou necessidade de alvarás."),
+            ("Imóveis, contas e sobrepartilha", "Levantamento documental completo, regularização de registros e partilha segura do patrimônio."),
+        ],
+        ferramenta=("Simulador de prazo do inventário", "Informe a data do falecimento e veja quanto tempo resta do prazo de 2 meses para abrir o inventário.", "simulador-inventario-prazo.html", "Abrir o simulador"),
+    ),
+    dict(
+        arquivo="planejamentopatrimonial.html",
+        title="Dra. Larissa Naves | Holding Familiar e Planejamento Patrimonial",
+        desc="Advogada especialista em Holding Familiar, Planejamento Sucessório e Proteção Patrimonial em Belém e online. Organize a sucessão em vida e reduza custos e conflitos.",
+        msg="Olá, Dra. Larissa! Vim pelo site e gostaria de agendar consultoria sobre Holding Familiar e Planejamento Patrimonial.",
+        eyebrow="Planejamento Patrimonial e Sucessório",
+        h1="Holding familiar e <em>planejamento patrimonial</em>",
+        lead="Organize a sucessão dos seus bens em vida, proteja o patrimônio da família e planeje para reduzir custos, demora e conflitos de um futuro inventário.",
+        titulo_cartoes="Instrumentos sob medida para a sua família.",
+        cartoes=[
+            ("Holding familiar", "Estruturação societária para proteção de imóveis e empresas familiares, com governança e sucessão organizada."),
+            ("Economia no inventário", "Planejamento dentro da lei para reduzir custos sucessórios e evitar o bloqueio de bens da família no futuro."),
+            ("Testamento e doação com usufruto", "Instrumentos jurídicos personalizados, mantendo o controle e os rendimentos dos bens em vida."),
+            ("Pacto antenupcial e união estável", "Definição clara do regime de bens para proteger o patrimônio anterior e empresarial."),
+        ],
+        ferramenta=("Simulador de regime de bens", "Compare, de forma educativa, como cada regime de bens trata o patrimônio do casal.", "simulador-regime-de-bens.html", "Abrir o simulador"),
+    ),
+    dict(
+        arquivo="guardadefilhos.html",
+        title="Advogada de Guarda de Filhos em Belém | Larissa Naves – Direito de Família",
+        desc="Advogada especializada em Direito de Família em Belém. Orientação jurídica sobre guarda de filhos, guarda compartilhada e definição judicial da guarda.",
+        og_title="Guarda de Filhos em Belém | Dra. Larissa Naves – Direito de Família",
+        msg="Olá, Dra. Larissa! Vim pelo site e preciso de orientação sobre Guarda de Filhos.",
+        eyebrow="Guarda de Filhos · Belém/PA e online",
+        h1="Guarda de filhos com <em>cuidado</em> e segurança",
+        lead="Quando o assunto é seu filho, cada decisão importa. Tenha orientação jurídica especializada para definir a guarda com segurança e garantir o melhor para o futuro dele.",
+        titulo_cartoes="Sempre a partir do melhor interesse da criança.",
+        cartoes=[
+            ("Guarda compartilhada", "Orientação sobre a divisão de responsabilidades e decisões entre pai e mãe, com rotina clara para a criança."),
+            ("Guarda unilateral", "Atuação nos casos em que a guarda com apenas um dos pais é a melhor solução para a criança."),
+            ("Mudança de guarda", "Avaliação e pedido de alteração da guarda quando a situação da família muda."),
+            ("Acordo de guarda e convivência", "Formalização de acordo entre os pais, com regras de convivência, férias e datas especiais."),
+        ],
+    ),
+    dict(
+        arquivo="pensaoalimenticia.html",
+        title="Pensão Alimentícia em Belém | Dra. Larissa Naves – Direito de Família",
+        desc="A Dra. Larissa Naves, advogada especializada em Direito de Família em Belém, oferece orientação jurídica em casos de pensão alimentícia, revisão e execução de alimentos.",
+        msg="Olá, Dra. Larissa! Vim pelo site e preciso de orientação sobre Pensão Alimentícia.",
+        eyebrow="Pensão Alimentícia · Belém/PA e online",
+        h1="Pensão alimentícia com <em>segurança</em> e justiça",
+        lead="Quando se trata do sustento do seu filho, não pode haver erros. Tenha orientação jurídica especializada para definir ou revisar a pensão com segurança e justiça.",
+        titulo_cartoes="Da fixação à cobrança da pensão.",
+        cartoes=[
+            ("Fixação de pensão", "Pedido de pensão com base nas necessidades de quem recebe e nas possibilidades de quem paga."),
+            ("Revisão da pensão", "Pedido de aumento ou de redução do valor quando a situação financeira de alguma das partes muda."),
+            ("Cobrança de pensão atrasada", "Execução dos valores em atraso, pelos meios que a lei prevê."),
+            ("Exoneração", "Orientação sobre o fim da obrigação de pagar pensão, quando cabível."),
+        ],
+        ferramenta=("Calculadora de gastos e pensão", "Organize os gastos mensais da criança antes da consulta, de forma anônima e gratuita.", "calculadora-pensao-alimenticia.html", "Abrir a calculadora"),
+    ),
+    dict(
+        arquivo="regulamentacaovisitas.html",
+        title="Regulamentação de Visitas em Belém | Dra. Larissa Naves – Direito de Família",
+        desc="A Dra. Larissa Naves, advogada especializada em Direito de Família em Belém, oferece orientação jurídica em casos de regulamentação de visitas e convivência familiar.",
+        msg="Olá, Dra. Larissa! Vim pelo site e preciso de orientação sobre Regulamentação de Visitas.",
+        eyebrow="Convivência e Visitas · Belém/PA e online",
+        h1="Regulamentação de visitas e <em>convivência</em>",
+        lead="Definir regras claras de convivência evita conflitos e protege o bem-estar do seu filho. Tenha orientação jurídica especializada para regulamentar as visitas com segurança.",
+        titulo_cartoes="Regras claras para a rotina da família.",
+        cartoes=[
+            ("Regulamentação da convivência", "Definição dos dias, horários e da forma de convivência da criança com cada um dos pais."),
+            ("Férias e datas especiais", "Organização de férias escolares, aniversários, Natal, Dia das Mães e Dia dos Pais."),
+            ("Revisão do regime de visitas", "Ajuste das regras quando a rotina da criança ou da família muda."),
+            ("Acordo de convivência", "Formalização de acordo entre os pais, com segurança jurídica e menos desgaste."),
+        ],
+    ),
+    dict(
+        arquivo="reconhecimentouniaoestavel.html",
+        title="Reconhecimento de União Estável em Belém | Dra. Larissa Naves – Direito de Família",
+        desc="A Dra. Larissa Naves, advogada especializada em Direito de Família em Belém, presta orientação jurídica em reconhecimento e dissolução de união estável.",
+        msg="Olá, Dra. Larissa! Vim pelo site e preciso de orientação sobre União Estável.",
+        eyebrow="União Estável · Belém/PA e online",
+        h1="Reconhecimento de <em>união estável</em>",
+        lead="A união estável precisa ser reconhecida para garantir seus direitos. Tenha orientação jurídica especializada para formalizar sua relação com segurança.",
+        titulo_cartoes="Formalizar, reconhecer ou encerrar.",
+        cartoes=[
+            ("Escritura em cartório", "Formalização da união estável em cartório, com a escolha do regime de bens do casal."),
+            ("Reconhecimento na Justiça", "Ação para reconhecer a união quando não há documento ou não há acordo entre as partes."),
+            ("Dissolução e partilha", "Encerramento da união estável, em cartório ou na Justiça, com a divisão dos bens."),
+            ("Após o falecimento do companheiro", "Reconhecimento da união para garantir os direitos do companheiro sobrevivente, inclusive na herança."),
+        ],
+        ferramenta=("Simulador de regime de bens", "Compare, de forma educativa, como cada regime de bens trata o patrimônio do casal.", "simulador-regime-de-bens.html", "Abrir o simulador"),
+    ),
+    dict(
+        arquivo="investigacaopaternidade.html",
+        title="Investigação de Paternidade em Belém | Dra. Larissa Naves – Direito de Família",
+        desc="A Dra. Larissa Naves, advogada especializada em Direito de Família em Belém, presta orientação jurídica em investigação de paternidade e reconhecimento de filiação.",
+        msg="Olá, Dra. Larissa! Vim pelo site e preciso de orientação sobre Investigação de Paternidade.",
+        eyebrow="Paternidade · Belém/PA e online",
+        h1="Investigação de <em>paternidade</em>",
+        lead="O reconhecimento da paternidade garante direitos e dignidade. Tenha orientação jurídica especializada para buscar a verdade e assegurar tudo o que é devido.",
+        titulo_cartoes="Filiação reconhecida, direitos garantidos.",
+        cartoes=[
+            ("Ação de investigação", "Pedido na Justiça para reconhecer a paternidade quando o pai não a reconhece voluntariamente."),
+            ("Exame de DNA", "Orientação sobre o exame e sobre como ele é pedido e realizado no processo."),
+            ("Reconhecimento voluntário", "Formalização do reconhecimento quando há concordância do pai."),
+            ("Nome, pensão e herança", "Os reflexos do reconhecimento: inclusão do nome do pai, pensão alimentícia e direitos sucessórios."),
+        ],
+    ),
+]
+
+
+# ---------------------------------------------------------------- divórcio PA (página de anúncio)
+
+def pagina_divorciopa():
+    p = dict(
+        arquivo="divorciopa.html",
+        title="Advogado de Divórcio em Belém PA | Larissa Naves Advocacia",
+        desc="Orientação jurídica para divórcio em Belém e no Pará. Atendimento online com suporte especializado para processos consensuais e litigiosos.",
+        msg="Olá, vim pelo site e gostaria de orientação sobre divórcio.",
+    )
+    msg = p["msg"]
+    corpo = bloco_topo("Divórcio · Belém e todo o Pará",
+                       "O divórcio não é o fim, mas o <em>início de uma nova fase</em>.",
+                       "Com orientação jurídica adequada, é possível conduzir esse momento com mais segurança e clareza. Atendimento em Belém (PA) e em todo o Pará, com suporte em divórcio consensual e litigioso.",
+                       msg, botao="Falar no WhatsApp")
+    corpo += bloco_cartoes("Atuamos em", "Fale com uma advogada e entenda quais caminhos podem ser avaliados no seu caso.", [
+        ("Divórcio consensual", "Acompanhamento jurídico para casos em que há acordo entre as partes, buscando uma solução mais simples e organizada."),
+        ("Divórcio litigioso", "Atuação em situações de conflito, com condução jurídica adequada para garantir seus direitos durante o processo."),
+        ("Partilha de bens", "Orientação sobre divisão de patrimônio, respeitando o regime de bens e as particularidades de cada caso."),
+        ("Guarda de filhos", "Suporte jurídico para definição de guarda, sempre considerando o melhor interesse da criança."),
+        ("Pensão alimentícia", "Análise e orientação sobre fixação, revisão ou adequação de pensão alimentícia."),
+        ("Regulamentação de visitas", "Definição de convivência familiar de forma equilibrada e juridicamente estruturada."),
+    ])
+    corpo += bloco_sobre()
+    corpo += PASSOS
+    corpo += bloco_cta(msg, "Conte o seu caso pelo WhatsApp", telefone=True).replace('<section class="cta">', '<section class="cta" id="contato-whatsapp">')
+    salvar(p["arquivo"], montar(p, corpo))
+
+
+# ---------------------------------------------------------------- serviços
+
+SERVICOS = [
+    dict(
+        arquivo="service-page__consultoria-individualizada.html",
+        nome="Consultoria individualizada",
+        title="Consultoria individualizada | Larissa Naves Advocacia",
+        desc="Consultoria jurídica individualizada em Direito de Família e Sucessões para decisões estratégicas e preventivas. Atendimento em Belém e online.",
+        lead="Orientação estratégica, segura e confidencial antes de decisões sobre patrimônio, divórcio, partilha, pensão e guarda.",
+        corpo=[
+            "A consultoria jurídica individualizada oferecida pelo escritório Larissa Naves Advocacia Estratégica é destinada a clientes que buscam orientação estratégica, segura e confidencial para a tomada de decisões relacionadas ao planejamento patrimonial, divórcio, partilha de bens, pensão alimentícia e guarda de filhos.",
+            "Com abordagem técnica e sensível às particularidades de cada família, o serviço tem como objetivo proporcionar clareza, proteção e previsibilidade, permitindo que o cliente compreenda seus direitos, avalie cenários e adote as melhores estratégias para a preservação do seu patrimônio e da sua estrutura familiar.",
+            "Cada consultoria é conduzida de forma personalizada, com análise aprofundada do caso concreto, identificação de riscos e construção de soluções jurídicas alinhadas aos interesses e ao momento de vida do cliente, seja na prevenção de conflitos, na organização patrimonial ou na condução de processos de dissolução conjugal.",
+            "O atendimento é pautado pela discrição, excelência técnica e atenção individualizada, oferecendo suporte jurídico qualificado para decisões que envolvem não apenas patrimônio, mas também segurança, tranquilidade e futuro familiar.",
+        ],
+    ),
+    dict(
+        arquivo="service-page__acordos.html",
+        nome="Acordos",
+        title="Acordos | Larissa Naves Advocacia",
+        desc="Acordos familiares rápidos e seguros em divórcio, guarda, pensão alimentícia e partilha de bens. Atendimento em Belém e online pela Dra. Larissa Naves.",
+        lead="A forma mais rápida, econômica e menos desgastante de resolver questões de família.",
+        corpo=[
+            "Os acordos familiares são a forma mais rápida, econômica e menos desgastante de resolver questões jurídicas envolvendo divórcio, guarda de filhos, pensão alimentícia, partilha de bens e organização patrimonial.",
+            "A Dra. Larissa Naves, advogada especialista em Direito de Família, atua na elaboração e formalização de acordos seguros e personalizados, sempre com foco na proteção dos seus direitos, na preservação das relações familiares e na prevenção de conflitos futuros.",
+            "O atendimento é completo, desde a orientação inicial até a formalização do acordo com validade jurídica, seja por escritura pública em cartório ou homologação judicial.",
+            ("Entre os principais acordos realizados, destacam-se:", ["Acordo de divórcio consensual", "Acordo de pensão alimentícia", "Acordo de guarda e convivência dos filhos", "Acordo de divórcio e partilha de bens", "Acordos patrimoniais familiares"]),
+            "Cada caso é conduzido com discrição, sensibilidade e estratégia, garantindo segurança jurídica e tranquilidade para todas as partes envolvidas.",
+        ],
+    ),
+    dict(
+        arquivo="service-page__extrajudicial.html",
+        nome="Extrajudicial",
+        title="Extrajudicial | Larissa Naves Advocacia",
+        desc="Divórcio, inventário e partilha extrajudicial em cartório com agilidade e segurança jurídica em Belém - PA e online. Dra. Larissa Naves Advocacia.",
+        lead="Divórcio, inventário e união estável resolvidos em cartório, quando a lei permite.",
+        corpo=[
+            "Os serviços extrajudiciais são soluções mais rápidas, econômicas e menos desgastantes para resolver questões familiares, evitando a necessidade de um processo judicial.",
+            "A Dra. Larissa Naves, advogada especialista em Direito de Família, atua na orientação, elaboração e formalização de atos extrajudiciais com segurança jurídica, garantindo a proteção dos seus direitos e do seu patrimônio.",
+            ("Entre os principais serviços extrajudiciais, destacam-se:", ["Divórcio em cartório", "Inventário extrajudicial", "Elaboração de contratos familiares", "Pactos antenupciais", "Formalização de união estável", "Dissolução de união estável em cartório", "Planejamento patrimonial e sucessório", "Elaboração de testamentos"]),
+            "O acompanhamento de uma advogada é essencial para evitar riscos, garantir validade legal e prevenir conflitos futuros.",
+        ],
+    ),
+    dict(
+        arquivo="service-page__processos-litigiosos.html",
+        nome="Processos litigiosos",
+        title="Processos Litigiosos | Larissa Naves Advocacia",
+        desc="Atuação estratégica e firme em processos litigiosos de divórcio, guarda, pensão alimentícia e inventário em Belém - PA. Dra. Larissa Naves Advocacia.",
+        lead="Quando não é possível chegar a um acordo, atuação firme em juízo para proteger seus direitos.",
+        corpo=[
+            "Quando não é possível chegar a um acordo, o processo judicial é o caminho necessário para garantir seus direitos e sua proteção.",
+            "A Dra. Larissa Naves, advogada especialista em Direito de Família, atua na condução de processos litigiosos com estratégia, firmeza e sensibilidade, buscando sempre a melhor solução jurídica para cada cliente.",
+            "O atendimento é completo, desde a análise detalhada do caso até a atuação em todas as fases do processo, com acompanhamento próximo e orientação clara.",
+            ("Entre as principais ações litigiosas, destacam-se:", ["Divórcio litigioso", "Ação de pensão alimentícia", "Revisão, aumento ou exoneração de pensão", "Regulamentação de guarda e convivência", "Reconhecimento e dissolução de união estável"]),
+            "Cada caso é tratado com seriedade, discrição e foco na proteção dos seus interesses e do seu patrimônio.",
+        ],
+    ),
+    dict(
+        arquivo="service-page__planejamento-patrimonial.html",
+        nome="Planejamento patrimonial",
+        title="Planejamento Patrimonial | Larissa Naves Advocacia",
+        desc="Planejamento patrimonial e sucessório para proteção de bens, holding familiar, testamento e doação em Belém - PA. Dra. Larissa Naves Advocacia.",
+        lead="Organização preventiva do patrimônio familiar e da sucessão.",
+        corpo=[
+            "O planejamento patrimonial é essencial para proteger seus bens, organizar a sucessão e evitar conflitos familiares no futuro.",
+            "A Dra. Larissa Naves, advogada especialista em Direito de Família e Planejamento Sucessório, atua na estruturação de soluções jurídicas personalizadas para garantir segurança, economia e tranquilidade na administração e transmissão do patrimônio.",
+            ("O planejamento permite:", ["Proteger o patrimônio familiar", "Evitar conflitos entre herdeiros", "Reduzir custos com inventário", "Organizar a sucessão de forma estratégica", "Garantir o cumprimento da sua vontade", "Proteger empresas e bens familiares"]),
+            ("Entre os principais instrumentos utilizados, destacam-se:", ["Holding familiar", "Doação em vida", "Testamento", "Pactos patrimoniais", "Organização jurídica de bens"]),
+            "Cada estratégia é elaborada de forma personalizada, respeitando as necessidades e objetivos de cada cliente.",
+        ],
+    ),
+    dict(
+        arquivo="service-page__consultoria-jur-dica-para-advogados.html",
+        nome="Consultoria para advogados",
+        title="Consultoria Jurídica para Advogados | Larissa Naves Advocacia",
+        desc="Consultoria jurídica especializada em Direito de Família e Sucessões para advogados, com suporte técnico e estratégico da Dra. Larissa Naves.",
+        lead="Suporte técnico e estratégico em Família e Sucessões para colegas advogados.",
+        msg="Olá, Dra. Larissa! Sou advogado(a) e gostaria de saber mais sobre a consultoria jurídica para advogados.",
+        corpo=[
+            "A consultoria para advogados oferecida pelo escritório Larissa Naves Advocacia Estratégica é voltada a profissionais que desejam atuar ou se posicionar de forma estratégica nas áreas de Direito de Família, contratos familiares e planejamento patrimonial e sucessório, com segurança técnica e diferenciação no mercado jurídico.",
+            "O objetivo é auxiliar advogados na estruturação de serviços de alto valor, desenvolvimento de soluções personalizadas para seus clientes e condução técnica de casos que envolvem proteção patrimonial, organização sucessória e prevenção de conflitos familiares.",
+            "A consultoria abrange orientação prática, análise de casos concretos, apoio na elaboração de estratégias jurídicas, estruturação de contratos familiares e posicionamento profissional para atuação junto a clientes de maior complexidade e patrimônio relevante.",
+            "O objetivo é proporcionar ao advogado maior segurança, clareza e sofisticação em sua atuação, permitindo a construção de uma advocacia mais estratégica, valorizada e alinhada às demandas contemporâneas de proteção patrimonial e familiar.",
+        ],
+    ),
+]
+
+
+def pagina_servico(s):
+    s.setdefault("msg", f"Olá, Dra. Larissa! Vim pelo site e gostaria de saber mais sobre o serviço: {s['nome']}.")
+    msg = s["msg"]
+    corpo = bloco_topo("Serviço", e(s["nome"]), e(s["lead"]), msg,
+                       trilha=[("index.html", "Início"), ("index.html#servicos", "Serviços"), (None, s["nome"])])
+    partes = []
+    for bl in s["corpo"]:
+        if isinstance(bl, tuple):
+            intro, itens = bl
+            partes.append(f"<p>{e(intro)}</p>\n<ul>\n" + "\n".join(f"  <li>{e(i)}</li>" for i in itens) + "\n</ul>")
+        else:
+            partes.append(f"<p>{e(bl)}</p>")
+    texto = "\n".join(partes)
+    corpo += f'''
+<section class="secao">
+  <div class="wrap duas-colunas">
+    <div class="texto">
+      <span class="eyebrow">Descrição do serviço</span>
+      <hr class="filete">
+{texto}
+      <p>Atendimento em Belém e online para todo o Brasil.</p>
+    </div>
+    <aside class="lateral">
+      <div class="caixa">
+        <h3>Fale com a Dra. Larissa</h3>
+        <p>Atendimento particular, individual e sigiloso.</p>
+        <ul class="contatos">
+          <li><a href="{wa(msg)}" target="_blank" rel="noopener">WhatsApp (91) 98635-9017</a></li>
+          <li><a href="mailto:adv.larissanaves@gmail.com">adv.larissanaves@gmail.com</a></li>
+          <li>Av. Rômulo Maiorana, 1153 · Marco · Belém/PA</li>
+        </ul>
+        <a class="btn btn-primario" href="{wa(msg)}" target="_blank" rel="noopener">Agendar consulta</a>
+      </div>
+      <div class="caixa outros">
+        <h3>Outros serviços</h3>
+        <ul>
+''' + "\n".join(f'          <li><a href="{o["arquivo"]}">{e(o["nome"])}</a></li>' for o in SERVICOS if o is not s) + '''
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+'''
+    corpo += bloco_cta(msg)
+    salvar(s["arquivo"], montar(s, corpo))
+
+
+# ---------------------------------------------------------------- agende
+
+def pagina_agende():
+    p = dict(arquivo="agende.html",
+             title="Agende sua Consulta | Dra. Larissa Naves Advogada",
+             desc="Agende sua consulta com a Dra. Larissa Naves, advogada especialista em Direito de Família. Atendimento online e personalizado para todo o Brasil.")
+    msg = MSG_PADRAO
+    corpo = bloco_topo("Agendamento", "Agende sua <em>consulta</em>",
+                       "Agende sua consulta com a Dra. Larissa Naves e receba orientação jurídica especializada em Direito de Família. Cada caso é analisado com atenção, sigilo e estratégia personalizada, para que você tenha segurança na melhor decisão.",
+                       msg, botao="Agendar pelo WhatsApp")
+    corpo += f'''
+<section class="secao">
+  <div class="wrap duas-colunas">
+    <div class="texto">
+      <span class="eyebrow">Como agendar</span>
+      <h2>Presencial em Belém ou online, onde você estiver.</h2>
+      <hr class="filete">
+      <p>O atendimento online atende clientes em todo o Brasil e no exterior, com praticidade e conforto. Em Belém, a consulta também pode ser presencial, no escritório.</p>
+      <p>Clique no botão e fale diretamente pelo WhatsApp para agendar a sua consulta. Se preferir, envie já um breve resumo da sua situação: a conversa é sigilosa.</p>
+      <div class="acoes-linha">
+        <a class="btn btn-primario" href="{wa(msg)}" target="_blank" rel="noopener">{SVG_WA} Agendar pelo WhatsApp</a>
+      </div>
+    </div>
+    <aside class="lateral">
+      <div class="caixa">
+        <h3>Contato</h3>
+        <ul class="contatos">
+          <li><a href="{wa(msg)}" target="_blank" rel="noopener">WhatsApp (91) 98635-9017</a></li>
+          <li><a href="tel:+5591986359017">Telefone (91) 98635-9017</a></li>
+          <li><a href="mailto:adv.larissanaves@gmail.com">adv.larissanaves@gmail.com</a></li>
+          <li>Av. Rômulo Maiorana, 1153 · Marco · Belém/PA</li>
+          <li><a href="https://www.instagram.com/adv_larissanaves" target="_blank" rel="noopener">Instagram @adv_larissanaves</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+'''
+    corpo += PASSOS
+    corpo += bloco_sobre()
+    salvar(p["arquivo"], montar(p, corpo))
+
+
+# ---------------------------------------------------------------- blog
+
+POST = dict(
+    arquivo="post__como-funciona-o-div-rcio-no-brasil-entenda-os-seus-direitos.html",
+    title="Como Funciona o Divórcio no Brasil? Entenda os Seus Direitos.",
+    titulo="Como funciona o divórcio no Brasil? Entenda os seus direitos.",
+    desc="Entenda como funciona o divórcio no Brasil (consensual, litigioso e em cartório), partilha de bens, guarda e pensão. Guia por Dra. Larissa Naves.",
+    imagem="assets/img/133f2603061bc6b3.webp",
+    resumo="O que é o divórcio, as duas formas de fazê-lo e as questões que ele envolve: bens, filhos e pensão.",
+    og_type="article",
+    og_image="assets/img/5c2111ef0dae5e9b.png",
+    msg="Olá, Dra. Larissa! Li o artigo sobre divórcio no site e gostaria de orientação sobre o meu caso.",
+)
+
+
+def pagina_blog():
+    p = dict(arquivo="blog.html",
+             title="Blog Direito de Família | Dra. Larissa Naves Advogada",
+             desc="Artigos sobre divórcio, inventário, pensão alimentícia e planejamento patrimonial. Conteúdo jurídico especializado.")
+    corpo = bloco_topo("Blog", "Artigos sobre <em>Direito de Família</em>",
+                       "Conteúdo informativo sobre divórcio, inventário, pensão alimentícia e planejamento patrimonial, em linguagem simples.",
+                       MSG_PADRAO, botao=None)
+    corpo += f'''
+<section class="secao">
+  <div class="wrap">
+    <div class="posts">
+      <a class="post-card" href="{POST["arquivo"]}">
+        <img src="{POST["imagem"]}" alt="" width="454" height="341" loading="lazy">
+        <div>
+          <span class="eyebrow">Divórcio</span>
+          <h2>{e(POST["titulo"])}</h2>
+          <p>{e(POST["resumo"])}</p>
+          <span class="mais">Ler o artigo</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+'''
+    corpo += bloco_cta(MSG_PADRAO)
+    salvar(p["arquivo"], montar(p, corpo))
+
+
+def pagina_post():
+    p = dict(POST)
+    p["jsonld_extra"] = '''
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Como Funciona o Divórcio no Brasil? Entenda os Seus Direitos.", "image": "https://larissanavesadvocacia.com.br/assets/img/5c2111ef0dae5e9b.png", "author": {"@type": "Organization", "name": "Larissa Naves Advocacia"}, "publisher": {"@type": "Organization", "name": "Larissa Naves Advocacia", "logo": {"@type": "ImageObject", "url": "https://larissanavesadvocacia.com.br/assets/ln/img/og-logo.jpg"}}, "mainEntityOfPage": "https://larissanavesadvocacia.com.br/post__como-funciona-o-div-rcio-no-brasil-entenda-os-seus-direitos.html"}
+</script>'''
+    msg = p["msg"]
+    corpo = bloco_topo("Blog · Divórcio", e(p["titulo"]), None, msg, botao=None,
+                       trilha=[("index.html", "Início"), ("blog.html", "Blog"), (None, "Divórcio")])
+    corpo += f'''
+<section class="secao">
+  <div class="wrap">
+    <article class="texto artigo">
+      <p class="autor">Por Larissa Naves Advocacia · Dra. Larissa Naves, OAB/PA 36.540</p>
+      <img class="capa" src="assets/img/5c2111ef0dae5e9b.png" alt="Ilustração sobre divórcio" width="740" height="493">
+      <p>O divórcio é o procedimento legal que encerra o vínculo matrimonial, permitindo que ambas as partes possam seguir suas vidas de forma independente.</p>
+      <p>No Brasil, não é necessário apresentar um motivo para se divorciar. Basta que um ou ambos os cônjuges manifestem essa vontade.</p>
+      <h2>As duas formas de divórcio</h2>
+      <ul>
+        <li><strong>Divórcio consensual:</strong> quando há acordo entre as partes sobre bens, guarda e pensão.</li>
+        <li><strong>Divórcio litigioso:</strong> quando não há acordo e é necessário que o juiz decida.</li>
+      </ul>
+      <h2>O que o divórcio envolve</h2>
+      <p>Além da dissolução do casamento, o divórcio envolve questões importantes, como:</p>
+      <ul>
+        <li>partilha de bens;</li>
+        <li>guarda dos filhos;</li>
+        <li>pensão alimentícia.</li>
+      </ul>
+      <p>Cada caso deve ser analisado de forma individualizada, especialmente quando há patrimônio a proteger.</p>
+      <p>A orientação jurídica adequada é essencial para garantir segurança e evitar prejuízos futuros.</p>
+      <p>A Dra. Larissa Naves é advogada especialista em Direito de Família e atua auxiliando clientes em Belém e em todo o Brasil.</p>
+      <p class="aviso">Conteúdo informativo, que não substitui a consulta com advogada. Leia também: <a href="divorcio.html">Divórcio e partilha de bens</a> · <a href="ferramentas/checklist-documentos-divorcio.html">Checklist de documentos do divórcio</a>.</p>
+    </article>
+  </div>
+</section>
+'''
+    corpo += bloco_cta(msg)
+    salvar(p["arquivo"], montar(p, corpo))
+
+
+# ---------------------------------------------------------------- 404 (caminhos absolutos)
+
+def pagina_404():
+    p = dict(arquivo="404.html", noindex=True,
+             title="Página não encontrada | Dra. Larissa Naves Advocacia",
+             desc="A página que você procura não existe ou foi movida. Veja os conteúdos disponíveis sobre divórcio, guarda, alimentos, inventário e planejamento patrimonial.")
+    b = "/"
+    links = [
+        ("", "Página inicial", "Apresentação e áreas de atuação"),
+        ("divorcio.html", "Divórcio", "Extrajudicial e judicial"),
+        ("guardadefilhos.html", "Guarda de filhos", "Guarda compartilhada e convivência"),
+        ("pensaoalimenticia.html", "Pensão alimentícia", "Fixação e revisão"),
+        ("inventario.html", "Inventário", "Prazos e documentação"),
+        ("planejamentopatrimonial.html", "Planejamento patrimonial", "Proteção do patrimônio familiar"),
+        ("ferramentas/", "Ferramentas gratuitas", "Calculadoras e simuladores"),
+        ("blog.html", "Blog", "Artigos sobre direito de família"),
+    ]
+    cards = "\n".join(f'      <a class="servico" href="/{h}"><h3>{t}</h3><p>{d}</p></a>' for h, t, d in links)
+    corpo = bloco_topo("Erro 404", "Esta página não existe <em>ou foi movida</em>",
+                       "O endereço acessado não está mais disponível. Escolha abaixo o assunto que você procura: todo o conteúdo do site continua no ar.",
+                       MSG_PADRAO, botao="Falar no WhatsApp", b=b)
+    corpo += f'''
+<section class="secao">
+  <div class="wrap">
+    <div class="servicos">
+{cards}
+    </div>
+  </div>
+</section>
+'''
+    html_ = cabeca(p, b) + topo("404.html", b, MSG_PADRAO).replace('<a href="index.html">Início</a>', '<a href="/">Início</a>') + corpo + rodape(b, MSG_PADRAO)
+    salvar("404.html", html_)
+
+
+if __name__ == "__main__":
+    for a in AREAS:
+        pagina_area(a)
+    pagina_divorciopa()
+    for s in SERVICOS:
+        pagina_servico(s)
+    pagina_agende()
+    pagina_blog()
+    pagina_post()
+    pagina_404()
