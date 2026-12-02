@@ -193,15 +193,19 @@
     const obito = new Date(`${dataObitoStr}T00:00:00`);
     const hoje = new Date();
     const diffDias = Math.floor((hoje - obito) / (1000 * 60 * 60 * 24));
-    const prazoRestante = 60 - diffDias;
+    // Art. 611 do CPC: instaurar o inventário em até 2 (dois) meses da abertura da sucessão (data do óbito)
+    const limite = new Date(obito);
+    limite.setMonth(limite.getMonth() + 2);
+    const hojeZero = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+    const prazoRestante = Math.round((limite - hojeZero) / (1000 * 60 * 60 * 24));
 
     let prazoHtml = '';
     if (diffDias < 0) {
       prazoHtml = '<span class="badge-status badge-warn">DATA FUTURA INFORMADA</span>';
     } else if (prazoRestante >= 0) {
-      prazoHtml = `<span class="badge-status badge-ok">DENTRO DO PRAZO LEGAL — RESTAM ${prazoRestante} DIAS (de 60 dias)</span>`;
+      prazoHtml = `<span class="badge-status badge-ok">DENTRO DO PRAZO LEGAL — ${prazoRestante === 0 ? 'ÚLTIMO DIA DO PRAZO' : `RESTA${prazoRestante === 1 ? '' : 'M'} ${prazoRestante} DIA${prazoRestante === 1 ? '' : 'S'}`} (prazo de 2 meses)</span>`;
     } else {
-      prazoHtml = `<span class="badge-status badge-high">PRAZO DE 60 DIAS ULTRAPASSADO HÁ ${Math.abs(prazoRestante)} DIAS (RISCO DE MULTA NO ITCMD)</span>`;
+      prazoHtml = `<span class="badge-status badge-high">PRAZO DE 2 MESES ULTRAPASSADO HÁ ${Math.abs(prazoRestante)} DIA${Math.abs(prazoRestante) === 1 ? '' : 'S'} (VERIFIQUE A MULTA DO ITCMD NO SEU ESTADO)</span>`;
     }
 
     let via = 'Inventário Extrajudicial (em Cartório)';
@@ -234,9 +238,9 @@
         </div>
       </div>
       <ul class="result-list">
-        <li><strong>Prazo legal (art. 611 CPC):</strong> O inventário deve ser aberto em até 60 dias do óbito para evitar multa estadual sobre o ITCMD.</li>
+        <li><strong>Prazo legal (art. 611 do CPC):</strong> o inventário deve ser instaurado em até 2 (dois) meses a contar do falecimento. O CPC não prevê multa: a multa pelo atraso, quando existe, está na lei do ITCMD de cada estado.</li>
         <li><strong>Custos envolvidos:</strong> Imposto estadual (ITCMD), taxas de cartório ou custas judiciais, certidões atualizadas e honorários advocatícios.</li>
-        <li><strong>Dica prática:</strong> Mesmo sem todo o dinheiro do imposto hoje, é possível protocolar a abertura para travar o prazo e evitar multa.</li>
+        <li><strong>Dica prática:</strong> Mesmo sem todo o dinheiro do imposto hoje, é possível dar início ao inventário dentro do prazo e organizar o pagamento do imposto depois, conforme as regras do seu estado.</li>
       </ul>
     `;
     box.classList.remove('hidden');
