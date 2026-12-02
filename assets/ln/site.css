@@ -268,3 +268,14 @@ strong { font-weight: 500; }
 .insta-feed:empty { display: none; }
 .insta-feed { margin-bottom: 32px; }
 .centro-btn { text-align: center; }
+
+/* Ferramentas na página inicial */
+.ferramentas-lista .servico { display: flex; flex-direction: column; background: var(--creme); }
+.ferramentas-lista .servico p { flex: 1; margin-bottom: 18px; }
+.servico .num { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--dourado); font-weight: 500; margin-bottom: 12px; }
+.servico .mais { font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--terracota); font-weight: 500; }
+.ferramentas-lista .ver-todas { background: var(--chocolate); border-color: var(--chocolate); }
+.ferramentas-lista .ver-todas h3 { color: var(--dourado-claro); }
+.ferramentas-lista .ver-todas p { color: rgba(246,239,231,.75); }
+.ferramentas-lista .ver-todas .mais { color: var(--dourado-claro); }
+.ferramentas-lista .ver-todas:hover { background: var(--chocolate-2); }

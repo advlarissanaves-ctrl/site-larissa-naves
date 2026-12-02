@@ -110,7 +110,7 @@ def topo(atual, b, msg):
           {sub}
         </div>
       </div>
-      <a href="{b}ferramentas/">Ferramentas</a>
+      <a href="{b}index.html#ferramentas">Ferramentas</a>
       {a("blog.html", "Blog")}
       <a class="btn btn-primario" href="{wa(msg)}" target="_blank" rel="noopener">Consulta estratégica</a>
     </nav>
