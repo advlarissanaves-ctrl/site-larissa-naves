@@ -18,7 +18,7 @@ V_AN = "20261201c"
 
 SVG_WA = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>')
 
-MSG_PADRAO = "Olá, vim pelo site e gostaria de agendar uma consulta."
+MSG_PADRAO = "Olá, vim pelo site e gostaria de agendar uma consulta estratégica."
 
 
 def wa(msg=MSG_PADRAO):
@@ -78,11 +78,11 @@ def cabeca(p, b):
 
 
 AREAS_MENU = [
+    ("reconhecimentouniaoestavel.html", "União Estável"),
     ("planejamentopatrimonial.html", "Planejamento Patrimonial"),
     ("guardadefilhos.html", "Guarda de Filhos"),
     ("pensaoalimenticia.html", "Pensão Alimentícia"),
     ("regulamentacaovisitas.html", "Regulamentação de Visitas"),
-    ("reconhecimentouniaoestavel.html", "União Estável"),
     ("investigacaopaternidade.html", "Investigação de Paternidade"),
 ]
 
@@ -101,7 +101,7 @@ def topo(atual, b, msg):
     </a>
     <button class="hamb" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     <nav class="menu" id="menu" aria-label="Menu principal">
-      {inicio}
+      {a("pactoantenupcial.html", "Pacto")}
       {a("divorcio.html", "Divórcio")}
       {a("inventario.html", "Inventário")}
       <div class="sub">
@@ -112,7 +112,7 @@ def topo(atual, b, msg):
       </div>
       <a href="{b}ferramentas/">Ferramentas</a>
       {a("blog.html", "Blog")}
-      <a class="btn btn-primario" href="{wa(msg)}" target="_blank" rel="noopener">Agendar consulta</a>
+      <a class="btn btn-primario" href="{wa(msg)}" target="_blank" rel="noopener">Consulta estratégica</a>
     </nav>
   </div>
 </header>
@@ -143,11 +143,11 @@ def rodape(b, msg):
       <div>
         <h4>Áreas</h4>
         <ul>
+          <li><a href="{b}pactoantenupcial.html">Pacto Antenupcial</a></li>
           <li><a href="{b}divorcio.html">Divórcio e Partilha</a></li>
           <li><a href="{b}inventario.html">Inventário</a></li>
           <li><a href="{b}planejamentopatrimonial.html">Planejamento Patrimonial</a></li>
           <li><a href="{b}guardadefilhos.html">Guarda de Filhos</a></li>
-          <li><a href="{b}pensaoalimenticia.html">Pensão Alimentícia</a></li>
         </ul>
       </div>
       <div>
@@ -180,7 +180,7 @@ def rodape(b, msg):
 
 # ---------------------------------------------------------------- blocos
 
-def bloco_topo(eyebrow, h1, lead, msg, trilha=None, botao="Falar com a Dra. Larissa no WhatsApp", b=""):
+def bloco_topo(eyebrow, h1, lead, msg, trilha=None, botao="Agendar consulta estratégica", b=""):
     tr = ""
     if trilha:
         partes = []
@@ -262,7 +262,7 @@ PASSOS = '''
     </div>
     <div class="passos">
       <div class="passo"><h3>Primeiro contato</h3><p>Você conta, pelo WhatsApp, um resumo da sua situação. A conversa é sigilosa e feita diretamente com a advogada.</p></div>
-      <div class="passo"><h3>Consulta</h3><p>Na consulta, presencial ou online, analisamos documentos, riscos e possibilidades do seu caso.</p></div>
+      <div class="passo"><h3>Consulta estratégica</h3><p>Na consulta, presencial ou online, analisamos documentos, riscos e possibilidades do seu caso.</p></div>
       <div class="passo"><h3>Estratégia</h3><p>Você recebe a orientação do melhor caminho, seja acordo, cartório ou processo, e os próximos passos.</p></div>
     </div>
   </div>
@@ -461,6 +461,37 @@ AREAS = [
         ],
     ),
 ]
+
+
+# ---------------------------------------------------------------- pacto antenupcial (carro-chefe 2027)
+
+def pagina_pacto():
+    p = dict(
+        arquivo="pactoantenupcial.html",
+        title="Pacto Antenupcial em Belém | Dra. Larissa Naves – Proteção do Patrimônio do Casal",
+        desc="Advogada especialista em pacto antenupcial, união estável e regime de bens em Belém e online. Proteja empresa, patrimônio anterior e herança antes do casamento.",
+        msg="Olá, Dra. Larissa! Vim pelo site e gostaria de agendar uma consulta estratégica sobre Pacto Antenupcial.",
+    )
+    msg = p["msg"]
+    corpo = bloco_topo("Proteção do patrimônio do casal",
+                       "Pacto antenupcial: <em>planejar antes</em> do sim",
+                       "O pacto antenupcial é feito em cartório, antes do casamento. Nele o casal escolhe o regime de bens e define, com clareza, o que é de cada um e o que será construído a dois.",
+                       msg, botao="Agendar consulta estratégica")
+    corpo += bloco_cartoes("Como podemos ajudar", "Para quem quer casar com tranquilidade sobre o patrimônio.", [
+        ("Escolha do regime de bens", "Sem pacto, vale a comunhão parcial. Com ele, o casal pode escolher a separação de bens, a comunhão universal, a participação final nos aquestos ou regras próprias."),
+        ("Empresa e patrimônio anterior", "Para empresários, profissionais liberais e quem já tem imóveis, investimentos ou herança a receber."),
+        ("Segundo casamento", "Organização do patrimônio já construído e da relação com filhos de outra união."),
+        ("Escritura e registro", "O pacto só vale se feito por escritura pública e só produz efeitos perante terceiros depois de registrado no Registro de Imóveis do domicílio do casal."),
+    ])
+    corpo += bloco_cartoes("Já vivem juntos?", "União estável e mudança de regime.", [
+        ("Contrato de união estável", "Na união estável, sem contrato escrito entre os companheiros, aplica-se a comunhão parcial. O contrato permite definir outras regras para os bens."),
+        ("Alteração do regime de bens", "Quem já é casado pode mudar o regime com autorização judicial, em pedido motivado de ambos os cônjuges, ressalvados os direitos de terceiros."),
+    ], creme=True)
+    corpo += bloco_sobre()
+    corpo += PASSOS
+    corpo += bloco_ferramenta("Simulador de regime de bens", "Compare, de forma educativa, como cada regime de bens trata o patrimônio do casal.", "simulador-regime-de-bens.html", "Abrir o simulador")
+    corpo += bloco_cta(msg, "Vamos planejar o patrimônio de vocês?")
+    salvar(p["arquivo"], montar(p, corpo))
 
 
 # ---------------------------------------------------------------- divórcio PA (página de anúncio)
@@ -790,6 +821,7 @@ def pagina_404():
 if __name__ == "__main__":
     for a in AREAS:
         pagina_area(a)
+    pagina_pacto()
     pagina_divorciopa()
     for s in SERVICOS:
         pagina_servico(s)
