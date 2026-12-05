@@ -12,7 +12,7 @@ from urllib.parse import quote
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://larissanavesadvocacia.com.br/"
 WA = "https://wa.me/5591986359017"
-V_CSS = "20261202c"
+V_CSS = "20261205"
 V_JS = "20261202"
 V_AN = "20261201c"
 

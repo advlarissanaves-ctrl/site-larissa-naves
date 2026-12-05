@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#2E1D17" />
   <link rel="preload" href="../assets/ln/fonts/CormorantGaramond.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="../assets/ln/fonts/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261202" />
+  <link rel="stylesheet" href="styles.css?v=20261205" />
   <script src="../js/analytics.js?v=20261201c"></script>
   <meta name="keywords" content="simulador inventário, prazo inventário 2 meses, prazo inventário art. 611 cpc, multa itcmd, inventário em cartório, inventário extrajudicial" />
   <link rel="canonical" href="https://larissanavesadvocacia.com.br/ferramentas/simulador-inventario-prazo.html" />
@@ -46,6 +46,7 @@
       <button class="nav-pill" data-target="inventario">3. Inventário e Prazo</button>
       <button class="nav-pill" data-target="violencia">4. Violência Patrimonial</button>
       <button class="nav-pill" data-target="checklist">5. Checklist PDF</button>
+      <button class="nav-pill" data-target="reajuste">6. Reajuste da Pensão</button>
     </div>
   </nav>
 
@@ -101,11 +102,18 @@
           <span class="tool-link">Iniciar avaliação →</span>
         </article>
 
-        <article class="tool-card tool-card-wide" data-open="checklist">
+        <article class="tool-card" data-open="checklist">
           <div class="tool-badge">05 · GERADOR DE PDF</div>
           <h2>Checklist de Documentos para <em>Divórcio, Guarda, Pensão ou Inventário</em></h2>
           <p>Marque a sua situação e gere na hora uma lista personalizada em PDF com os documentos exatos para reunir.</p>
           <span class="tool-link">Gerar meu checklist →</span>
+        </article>
+
+        <article class="tool-card" data-open="reajuste">
+          <div class="tool-badge">06 · CALCULADORA</div>
+          <h2>Reajuste da Pensão pelo <em>Salário Mínimo</em></h2>
+          <p>Pensão fixada em percentual do salário mínimo? Veja o novo valor com o reajuste do ano e quanto falta se o valor antigo continuar sendo pago.</p>
+          <span class="tool-link">Calcular reajuste →</span>
         </article>
       </div>
     </section>
@@ -362,6 +370,64 @@
       <div id="resultado-checklist" class="result-box hidden"></div>
     </section>
 
+    <!-- ==================== VIEW 6: REAJUSTE DA PENSÃO PELO SALÁRIO MÍNIMO ==================== -->
+    <section id="view-reajuste" class="view">
+      <div class="section-head no-print">
+        <span class="eyebrow">FERRAMENTA 06 · CALCULADORA DE REAJUSTE</span>
+        <h1>Reajuste da Pensão pelo <em>Salário Mínimo</em></h1>
+        <p class="subtitle">Para pensões fixadas em percentual do salário mínimo: veja o valor atual, o valor com o novo salário mínimo e a diferença, se o valor antigo continuar sendo pago.</p>
+      </div>
+
+      <div class="card">
+        <form id="form-reajuste">
+          <h3 class="card-title">1. Como a pensão foi fixada</h3>
+          <div class="form-grid">
+            <label class="field">
+              <span>Percentual do salário mínimo na decisão ou no acordo (%)</span>
+              <input type="number" id="rj-percentual" min="1" max="1000" step="0.01" value="30" required />
+            </label>
+          </div>
+          <p class="field-hint">Exemplos: meio salário mínimo = 50%; um salário = 100%; um salário e meio = 150%.</p>
+
+          <hr class="divider" />
+
+          <h3 class="card-title">2. Salário mínimo</h3>
+          <div class="form-grid">
+            <label class="field">
+              <span id="rj-label-atual">Salário mínimo atual (R$)</span>
+              <input type="number" id="rj-sm-atual" min="1" step="0.01" required />
+            </label>
+            <label class="field">
+              <span id="rj-label-novo">Novo salário mínimo (R$)</span>
+              <input type="number" id="rj-sm-novo" min="1" step="0.01" required />
+            </label>
+          </div>
+          <p class="field-hint" id="rj-aviso-sm"></p>
+
+          <hr class="divider" />
+
+          <h3 class="card-title">3. O que está sendo pago (opcional)</h3>
+          <div class="form-grid">
+            <label class="field">
+              <span>Valor que o genitor está pagando por mês (R$)</span>
+              <input type="number" id="rj-pago" min="0" step="0.01" placeholder="Deixe em branco se estiver em dia" />
+            </label>
+            <label class="field">
+              <span>Há quantos meses paga esse valor depois do reajuste?</span>
+              <input type="number" id="rj-meses" min="0" max="120" step="1" placeholder="Ex.: 3" />
+            </label>
+          </div>
+
+          <div class="actions-row no-print">
+            <button type="submit" class="btn btn-primary">Calcular Reajuste</button>
+            <button type="button" class="btn btn-outline" onclick="window.print()">Salvar / Imprimir PDF</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="resultado-reajuste" class="result-box hidden"></div>
+    </section>
+
     
     <section class="card faq-seo-section" aria-label="Perguntas Frequentes">
       <span class="eyebrow">PERGUNTAS FREQUENTES</span>
@@ -408,7 +474,7 @@
       }
     });
   </script>
-  <script src="app.js?v=20261205"></script>
+  <script src="app.js?v=20261205b"></script>
   <!-- Telemetria Anônima Sem Cookies — PennerServer Monitor -->
   <script>
     (function(){

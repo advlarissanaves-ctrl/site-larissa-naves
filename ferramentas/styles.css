@@ -640,3 +640,9 @@ h1, h2, h3 { font-weight: 500; }
 button, input, select, textarea { font-family: inherit; }
 .site-header .btn { white-space: nowrap; }
 @media (max-width: 600px) { .site-header .btn-sm { padding: 8px 12px; font-size: .78rem; } }
+
+.field-hint {
+  margin: 8px 0 0;
+  font-size: 0.86rem;
+  color: #8A6A55;
+}

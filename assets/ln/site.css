@@ -279,3 +279,4 @@ strong { font-weight: 500; }
 .ferramentas-lista .ver-todas p { color: rgba(246,239,231,.75); }
 .ferramentas-lista .ver-todas .mais { color: var(--dourado-claro); }
 .ferramentas-lista .ver-todas:hover { background: var(--chocolate-2); }
+.ferramentas-lista + .centro-btn { margin-top: 36px; margin-bottom: 0; }

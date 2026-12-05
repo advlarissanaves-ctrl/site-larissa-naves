@@ -7,7 +7,8 @@
     regime: 'Olá, Dra. Larissa! Fiz a simulação de Regime de Bens e Pacto Antenupcial no seu portal e gostaria de orientações.',
     inventario: 'Olá, Dra. Larissa! Usei o Simulador de Inventário e Prazo no seu portal e gostaria de orientações.',
     violencia: 'Olá, Dra. Larissa! Fiz a autoavaliação no Termômetro de Violência Patrimonial e preciso de orientação confidencial.',
-    checklist: 'Olá, Dra. Larissa! Gerei meu Checklist de Documentos no seu portal e gostaria de orientações sobre os próximos passos.'
+    checklist: 'Olá, Dra. Larissa! Gerei meu Checklist de Documentos no seu portal e gostaria de orientações sobre os próximos passos.',
+    reajuste: 'Olá, Dra. Larissa! Usei a Calculadora de Reajuste da Pensão pelo Salário Mínimo no seu portal e gostaria de orientações.'
   };
 
   function formatBRL(value) {
@@ -23,7 +24,7 @@
   const ctaLink = document.getElementById('cta-whatsapp-link');
 
   function openView(targetId, updateHash = true) {
-    const valid = ['inicio', 'pensao', 'regime', 'inventario', 'violencia', 'checklist'];
+    const valid = ['inicio', 'pensao', 'regime', 'inventario', 'violencia', 'checklist', 'reajuste'];
     const viewName = valid.includes(targetId) ? targetId : 'inicio';
 
     views.forEach(v => v.classList.toggle('active', v.id === `view-${viewName}`));
@@ -350,6 +351,77 @@
       ${patrimonioDocs.length ? `<h4 style="margin-top:16px;">3. Patrimônio e Renda</h4><ul class="result-list">${patrimonioDocs.map(d => `<li>☐ ${d}</li>`).join('')}</ul>` : ''}
 
       ${urgenciaDocs.length ? `<h4 style="margin-top:16px;">4. Provas de Urgência / Proteção</h4><ul class="result-list">${urgenciaDocs.map(d => `<li>☐ ${d}</li>`).join('')}</ul>` : ''}
+    `;
+    box.classList.remove('hidden');
+  });
+
+  // =========================================================
+  // 6. REAJUSTE DA PENSÃO PELO SALÁRIO MÍNIMO
+  // Atualizar aqui quando sair o decreto do ano seguinte.
+  // 2026: Decreto nº 12.797/2025 (R$ 1.621,00), conferido no Planalto.
+  // 2027: previsão do Projeto de Lei Orçamentária (R$ 1.741,00); trocar oficial2027 para true quando o decreto sair.
+  // =========================================================
+  const SM = { atualAno: 2026, atual: 1621.00, atualFonte: 'Decreto nº 12.797/2025',
+               novoAno: 2027, novo: 1741.00, novoOficial: false, novoFonte: 'previsão do Orçamento federal' };
+
+  const rjAtual = document.getElementById('rj-sm-atual');
+  const rjNovo = document.getElementById('rj-sm-novo');
+  if (rjAtual && rjNovo) {
+    rjAtual.value = SM.atual.toFixed(2);
+    rjNovo.value = SM.novo.toFixed(2);
+    document.getElementById('rj-label-atual').textContent = `Salário mínimo de ${SM.atualAno} (R$)`;
+    document.getElementById('rj-label-novo').textContent = `Salário mínimo de ${SM.novoAno} (R$)`;
+    document.getElementById('rj-aviso-sm').innerHTML = SM.novoOficial
+      ? `Valores oficiais: ${SM.atualAno} – ${formatBRL(SM.atual)} (${SM.atualFonte}); ${SM.novoAno} – ${formatBRL(SM.novo)} (${SM.novoFonte}).`
+      : `${SM.atualAno}: ${formatBRL(SM.atual)} (${SM.atualFonte}). ${SM.novoAno}: ${formatBRL(SM.novo)} é <strong>previsão</strong> do Orçamento federal; o valor oficial sai por decreto no fim do ano. Você pode alterar os campos acima.`;
+  }
+
+  document.getElementById('form-reajuste')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const pct = Math.max(0, parseFloat(document.getElementById('rj-percentual').value) || 0);
+    const smAtual = Math.max(0, parseFloat(rjAtual.value) || 0);
+    const smNovo = Math.max(0, parseFloat(rjNovo.value) || 0);
+    const pagoStr = document.getElementById('rj-pago').value;
+    const pago = Math.max(0, parseFloat(pagoStr) || 0);
+    const meses = Math.max(0, parseInt(document.getElementById('rj-meses').value, 10) || 0);
+
+    const r2 = (v) => Math.round(v * 100) / 100;
+    const valorAtual = r2(smAtual * pct / 100);
+    const valorNovo = r2(smNovo * pct / 100);
+    const aumento = r2(valorNovo - valorAtual);
+    const pctTxt = pct.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
+    const reajustePct = smAtual > 0 ? ((smNovo / smAtual - 1) * 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '0';
+
+    let difHtml = '';
+    if (pagoStr !== '') {
+      const dif = r2(valorNovo - pago);
+      if (dif > 0) {
+        difHtml = `
+        <div class="kpi-grid">
+          <div class="kpi"><span class="kpi-label">Diferença por mês</span><span class="kpi-value">${formatBRL(dif)}</span></div>
+          ${meses > 0 ? `<div class="kpi"><span class="kpi-label">Diferença em ${meses} ${meses === 1 ? 'mês' : 'meses'}</span><span class="kpi-value">${formatBRL(dif * meses)}</span></div>` : ''}
+        </div>
+        <p>O valor pago (${formatBRL(pago)}) está abaixo do valor reajustado. A diferença de cada mês fica em atraso e pode ser cobrada. ${meses > 0 ? 'O total acima é a soma simples das diferenças, sem correção monetária e sem juros.' : 'Informe há quantos meses isso acontece para ver o total.'}</p>`;
+      } else {
+        difHtml = `<p>O valor pago (${formatBRL(pago)}) já cobre o valor reajustado.</p>`;
+      }
+    }
+
+    const box = document.getElementById('resultado-reajuste');
+    box.innerHTML = `
+      <span class="badge-status ${SM.novoOficial ? 'badge-ok' : 'badge-warn'}">${SM.novoOficial ? 'CÁLCULO COM O SALÁRIO MÍNIMO OFICIAL' : `CÁLCULO COM A PREVISÃO DO SALÁRIO MÍNIMO DE ${SM.novoAno}`}</span>
+      <h3>Pensão de ${pctTxt}% do salário mínimo</h3>
+      <div class="kpi-grid">
+        <div class="kpi"><span class="kpi-label">Valor com o salário mínimo de ${SM.atualAno}</span><span class="kpi-value">${formatBRL(valorAtual)}</span></div>
+        <div class="kpi"><span class="kpi-label">Valor com o salário mínimo de ${SM.novoAno}</span><span class="kpi-value">${formatBRL(valorNovo)}</span></div>
+        <div class="kpi"><span class="kpi-label">Aumento por mês (${reajustePct}%)</span><span class="kpi-value">${formatBRL(aumento)}</span></div>
+      </div>
+      ${difHtml}
+      <ul class="result-list">
+        <li><strong>Quando vale:</strong> o novo valor é devido a partir de quando o novo salário mínimo entra em vigor (em regra, 1º de janeiro), sem precisar de nova ação.</li>
+        <li><strong>Atenção:</strong> este cálculo só vale para pensão fixada em <strong>percentual do salário mínimo</strong>. Se foi fixada em valor fixo em reais ou em percentual do salário de quem paga, a atualização segue outra regra.</li>
+        <li><strong>Guarde as provas:</strong> a decisão ou o acordo que fixou a pensão e os comprovantes de pagamento de cada mês.</li>
+      </ul>
     `;
     box.classList.remove('hidden');
   });
