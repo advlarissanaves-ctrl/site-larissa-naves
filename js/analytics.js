@@ -134,4 +134,29 @@
 
   document.addEventListener('click', handleWhatsAppClick, true);
 
+  // 6. Aviso de cookies (informativo; some depois de "Entendi")
+  function mostrarAvisoCookies() {
+    try { if (localStorage.getItem('ln_aviso_cookies')) return; } catch (e) { return; }
+    var barra = document.createElement('div');
+    barra.setAttribute('role', 'region');
+    barra.setAttribute('aria-label', 'Aviso de cookies');
+    barra.style.cssText = 'position:fixed;left:16px;bottom:16px;z-index:9999;max-width:420px;background:#2E1D17;color:#F6EFE7;' +
+      'border-left:3px solid #BD8D57;padding:16px 18px;font:400 13px/1.5 Poppins,Arial,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25)';
+    barra.innerHTML = 'Este site usa cookies e ferramentas de medição do Google e da Meta para entender as visitas e medir os anúncios. ' +
+      'Saiba mais na <a href="/privacidade.html" style="color:#D9B98C;text-decoration:underline">Política de privacidade</a>.' +
+      '<br><button type="button" style="margin-top:10px;background:#B4442E;color:#fff;border:0;padding:8px 18px;font:500 12px Poppins,Arial,sans-serif;' +
+      'letter-spacing:.08em;text-transform:uppercase;cursor:pointer">Entendi</button>';
+    barra.querySelector('button').addEventListener('click', function () {
+      try { localStorage.setItem('ln_aviso_cookies', '1'); } catch (e) {}
+      barra.remove();
+    });
+    if (window.innerWidth < 600) { barra.style.right = '16px'; barra.style.bottom = '84px'; }
+    document.body.appendChild(barra);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mostrarAvisoCookies);
+  } else {
+    mostrarAvisoCookies();
+  }
+
 })();

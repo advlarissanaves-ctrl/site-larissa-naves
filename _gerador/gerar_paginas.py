@@ -14,7 +14,7 @@ SITE = "https://larissanavesadvocacia.com.br/"
 WA = "https://wa.me/5591986359017"
 V_CSS = "20261205"
 V_JS = "20261202"
-V_AN = "20261201c"
+V_AN = "20261205b"
 
 SVG_WA = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>')
 
@@ -164,7 +164,7 @@ def rodape(b, msg):
   </div>
   <div class="wrap base">
     <span>© <span id="ano">2026</span> Larissa Naves Advocacia. Todos os direitos reservados.</span>
-    <span>Conteúdo informativo, que não substitui a consulta com advogada.</span>
+    <span><a href="{b}privacidade.html">Política de privacidade</a> · Conteúdo informativo, que não substitui a consulta com advogada.</span>
   </div>
 </footer>
 
@@ -177,6 +177,79 @@ def rodape(b, msg):
 </body>
 </html>
 '''
+
+
+# ---------------------------------------------------------------- privacidade
+
+def pagina_privacidade():
+    p = dict(arquivo="privacidade.html",
+             title="Política de Privacidade | Larissa Naves Advocacia",
+             desc="Como o site da Larissa Naves Advocacia trata os dados de quem visita as páginas, usa as ferramentas ou entra em contato pelo WhatsApp.")
+    corpo = bloco_topo("Privacidade", "Política de <em>privacidade</em>",
+                       "Como este site trata os seus dados, em linguagem simples.",
+                       MSG_PADRAO, botao=None, trilha=[("index.html", "Início"), (None, "Política de privacidade")])
+    corpo += f'''
+<section class="secao">
+  <div class="wrap">
+    <article class="texto artigo">
+      <p class="autor">Atualizada em 5 de dezembro de 2026</p>
+      <p>Esta política explica quais dados são tratados quando você visita o site larissanavesadvocacia.com.br, usa as ferramentas gratuitas ou entra em contato com o escritório, e como você pode exercer os seus direitos previstos na Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018).</p>
+
+      <h2>1. Quem é responsável pelos seus dados</h2>
+      <p>Larissa Naves Advocacia, escritório da advogada Larissa Naves (OAB/PA 36.540), com endereço na Av. Rômulo Maiorana, nº 1153, Bairro do Marco, Belém/PA. Contato para assuntos de privacidade: <a href="mailto:adv.larissanaves@gmail.com">adv.larissanaves@gmail.com</a> ou WhatsApp (91) 98635-9017.</p>
+
+      <h2>2. Quais dados são tratados</h2>
+      <ul>
+        <li><strong>Navegação e anúncios:</strong> o site usa o Google Tag Manager, a tag do Google Ads e o Pixel da Meta (Facebook e Instagram). Essas ferramentas usam cookies e identificadores para registrar páginas visitadas, cliques nos botões de contato, tipo de aparelho e navegador, endereço IP e a origem da visita (por exemplo, o anúncio ou a campanha que trouxe você ao site).</li>
+        <li><strong>Estatística de acesso:</strong> uma ferramenta de estatística sem cookies registra a página visitada, a página de origem e os cliques, sem identificar você pelo nome.</li>
+        <li><strong>Ferramentas gratuitas:</strong> as calculadoras, simuladores e checklists funcionam no seu próprio navegador. As respostas e os valores que você digita não são enviados nem guardados pelo escritório.</li>
+        <li><strong>Contato pelo WhatsApp:</strong> ao clicar nos botões de contato, você é levado ao WhatsApp. O que você enviar ao escritório (nome, telefone, relato do caso, documentos) é recebido pelo escritório e registrado no sistema interno de atendimento.</li>
+        <li><strong>Prévia do Instagram:</strong> as últimas postagens exibidas na página inicial são carregadas pelo serviço Behold a partir do Instagram, que podem receber dados técnicos da sua visita, como o endereço IP.</li>
+      </ul>
+
+      <h2>3. Para que os dados são usados</h2>
+      <ul>
+        <li>responder ao seu contato, organizar o atendimento e agendar a consulta;</li>
+        <li>prestar os serviços jurídicos contratados;</li>
+        <li>medir o alcance dos anúncios e entender quais páginas são mais úteis, para melhorar o site.</li>
+      </ul>
+      <p>O escritório não vende dados pessoais.</p>
+
+      <h2>4. Fundamento para o tratamento</h2>
+      <p>Os dados são tratados nas hipóteses previstas na LGPD, como os procedimentos preliminares relacionados a um contrato a pedido de quem procura o escritório, o cumprimento de obrigações legais e profissionais, o exercício regular de direitos e o legítimo interesse do escritório em medir e melhorar o site e os anúncios.</p>
+
+      <h2>5. Sigilo profissional</h2>
+      <p>As informações sobre o seu caso, enviadas pelo WhatsApp, por e-mail ou na consulta, são protegidas pelo sigilo profissional da advocacia.</p>
+
+      <h2>6. Com quem os dados são compartilhados</h2>
+      <ul>
+        <li>Google e Meta, como fornecedores das ferramentas de medição e de anúncios descritas acima;</li>
+        <li>WhatsApp (Meta), como meio de comunicação escolhido por você;</li>
+        <li>fornecedores de tecnologia que hospedam o site e o sistema de atendimento do escritório;</li>
+        <li>autoridades públicas, quando houver obrigação legal ou ordem judicial.</li>
+      </ul>
+      <p>Alguns desses fornecedores podem armazenar dados fora do Brasil, conforme as próprias políticas de privacidade.</p>
+
+      <h2>7. Por quanto tempo os dados são guardados</h2>
+      <p>Os dados de atendimento são guardados pelo tempo necessário para atender você e para cumprir as obrigações legais e profissionais do escritório. Os dados de navegação seguem os prazos das ferramentas do Google e da Meta.</p>
+
+      <h2>8. Os seus direitos</h2>
+      <p>Você pode pedir, a qualquer momento, a confirmação de que os seus dados são tratados, o acesso a eles, a correção, a eliminação dos dados desnecessários, informações sobre o compartilhamento e a revogação do consentimento, quando ele for a base do tratamento. Basta escrever para <a href="mailto:adv.larissanaves@gmail.com">adv.larissanaves@gmail.com</a> ou mandar mensagem para o WhatsApp (91) 98635-9017. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
+
+      <h2>9. Como controlar os cookies</h2>
+      <p>Você pode apagar ou bloquear cookies nas configurações do seu navegador e ajustar a personalização de anúncios nas configurações da sua conta Google e da Meta. Sem esses cookies, o site continua funcionando normalmente.</p>
+
+      <h2>10. Segurança</h2>
+      <p>O escritório adota medidas técnicas e administrativas para proteger os dados, como acesso restrito ao sistema de atendimento e conexão segura (HTTPS) no site.</p>
+
+      <h2>11. Mudanças nesta política</h2>
+      <p>Esta política pode ser atualizada. A data da última atualização fica no início da página.</p>
+    </article>
+  </div>
+</section>
+'''
+    p["noindex"] = False
+    salvar(p["arquivo"], montar(p, corpo))
 
 
 # ---------------------------------------------------------------- blocos
@@ -830,3 +903,4 @@ if __name__ == "__main__":
     pagina_blog()
     pagina_post()
     pagina_404()
+    pagina_privacidade()
