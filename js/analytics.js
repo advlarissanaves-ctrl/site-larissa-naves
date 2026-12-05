@@ -74,7 +74,7 @@
 
   // 5. Interceptador de cliques no WhatsApp (disparo de conversões)
   function handleWhatsAppClick(e) {
-    const target = e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"], a[href*="w.app"], #whatsapp-button, .whatsapp-float');
+    const target = e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"], a[href*="w.app"], a[href*="calendar.app.google"], #whatsapp-button, .whatsapp-float');
     if (!target) return;
 
     // Disparar conversão Google Ads (beacon: sobrevive à navegação para o WhatsApp)

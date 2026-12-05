@@ -14,11 +14,12 @@ SITE = "https://larissanavesadvocacia.com.br/"
 WA = "https://wa.me/5591986359017"
 V_CSS = "20261205"
 V_JS = "20261202"
-V_AN = "20261201c"
+V_AN = "20261205"
 
 SVG_WA = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>')
 
 MSG_PADRAO = "Olá, vim pelo site e gostaria de agendar uma consulta estratégica."
+AGENDA_URL = "https://calendar.app.google/o66KwimVyYf4DLfK7"
 
 
 def wa(msg=MSG_PADRAO):
@@ -112,7 +113,7 @@ def topo(atual, b, msg):
       </div>
       <a href="{b}index.html#ferramentas">Ferramentas</a>
       {a("blog.html", "Blog")}
-      <a class="btn btn-primario" href="{wa(msg)}" target="_blank" rel="noopener">Consulta estratégica</a>
+      <a class="btn btn-primario" href="{AGENDA_URL}" target="_blank" rel="noopener">Consulta estratégica</a>
     </nav>
   </div>
 </header>
@@ -192,7 +193,7 @@ def bloco_topo(eyebrow, h1, lead, msg, trilha=None, botao="Agendar consulta estr
     btn = ""
     if botao:
         btn = f'''<div class="acoes">
-        <a class="btn btn-primario" href="{wa(msg)}" target="_blank" rel="noopener">{SVG_WA} {e(botao)}</a>
+        <a class="btn btn-primario" href="{AGENDA_URL if botao == 'Agendar consulta estratégica' else wa(msg)}" target="_blank" rel="noopener">{'' if botao == 'Agendar consulta estratégica' else SVG_WA + ' '}{e(botao)}</a>
       </div>'''
     return f'''
 <section class="pagina-topo">
@@ -667,7 +668,7 @@ def pagina_agende():
     msg = MSG_PADRAO
     corpo = bloco_topo("Agendamento", "Agende sua <em>consulta</em>",
                        "Agende sua consulta com a Dra. Larissa Naves e receba orientação jurídica especializada em Direito de Família. Cada caso é analisado com atenção, sigilo e estratégia personalizada, para que você tenha segurança na melhor decisão.",
-                       msg, botao="Agendar pelo WhatsApp")
+                       msg, botao="Agendar consulta estratégica")
     corpo += f'''
 <section class="secao">
   <div class="wrap duas-colunas">
@@ -676,9 +677,11 @@ def pagina_agende():
       <h2>Presencial em Belém ou online, onde você estiver.</h2>
       <hr class="filete">
       <p>O atendimento online atende clientes em todo o Brasil e no exterior, com praticidade e conforto. Em Belém, a consulta também pode ser presencial, no escritório.</p>
-      <p>Clique no botão e fale diretamente pelo WhatsApp para agendar a sua consulta. Se preferir, envie já um breve resumo da sua situação: a conversa é sigilosa.</p>
+      <p>Escolha o dia e o horário na agenda on-line da Dra. Larissa. Depois do agendamento, você recebe a confirmação e as orientações para a consulta.</p>
+      <p>Se preferir, fale diretamente pelo WhatsApp e envie um breve resumo da sua situação: a conversa é sigilosa.</p>
       <div class="acoes-linha">
-        <a class="btn btn-primario" href="{wa(msg)}" target="_blank" rel="noopener">{SVG_WA} Agendar pelo WhatsApp</a>
+        <a class="btn btn-primario" href="{AGENDA_URL}" target="_blank" rel="noopener">Escolher dia e horário</a>
+        <a class="btn btn-contorno escuro" href="{wa(msg)}" target="_blank" rel="noopener">{SVG_WA} Agendar pelo WhatsApp</a>
       </div>
     </div>
     <aside class="lateral">
