@@ -90,9 +90,6 @@
     const contribuicaoProporcional = totalGastos * propAlimentante;
     const percentualRenda = rendaAlimentante > 0 ? (contribuicaoProporcional / rendaAlimentante) * 100 : 0;
 
-    const ref20 = rendaAlimentante * 0.20;
-    const ref30 = rendaAlimentante * 0.30;
-
     const box = document.getElementById('resultado-pensao');
     box.innerHTML = `
       <span class="badge-status badge-ok">ESTIMATIVA EDUCATIVA CALCULADA</span>
@@ -108,7 +105,7 @@
         </div>
         <div class="kpi">
           <span class="kpi-label">Impacto na renda de quem paga</span>
-          <span class="kpi-value">${percentualRenda.toFixed(1)}%</span>
+          <span class="kpi-value">${percentualRenda.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</span>
         </div>
       </div>
       <p>
@@ -116,7 +113,6 @@
         <strong>necessidade da criança × possibilidade financeira de cada genitor</strong> (além dos cuidados diários
         de quem fica com a guarda).
       </p>
-      ${rendaAlimentante > 0 ? `<p style="margin-top:8px;">Como referência prática de mercado, 20% a 30% da renda informada corresponderia a <strong>${formatBRL(ref20)} a ${formatBRL(ref30)}</strong>.</p>` : ''}
       <ul class="result-list">
         ${itens.map(i => `<li><strong>${i.label}:</strong> ${formatBRL(i.val)}</li>`).join('')}
       </ul>
@@ -156,7 +152,7 @@
       pontos.push('Exige <strong>Pacto Antenupcial</strong> lavrado em Cartório de Notas antes do casamento civil.');
     }
     if (tipoRelacao === 'uniao') {
-      pontos.push('Na União Estável, sem contrato escrito (Escritura Pública), aplica-se automaticamente a <strong>Comunhão Parcial de Bens</strong>.');
+      pontos.push('Na União Estável, sem contrato escrito entre os companheiros, aplica-se a <strong>Comunhão Parcial de Bens</strong> (art. 1.725 do Código Civil). Fazer o contrato por escritura pública em cartório dá mais segurança.');
     }
     if (temEmpresa || riscoDivida) {
       pontos.push('Se há CNPJ/sociedade, a Separação Convencional reduz o risco de bloqueio judicial atingir o patrimônio do outro cônjuge.');
@@ -164,7 +160,7 @@
     if (temFilhosAnt) {
       pontos.push('Havendo filhos de outro relacionamento, o regime de bens impacta diretamente a divisão da herança (sucessão) no futuro.');
     }
-    pontos.push('Mesmo na Separação Convencional, o cônjuge continua sendo herdeiro necessário em regra — planejamento sucessório resolve esse ponto.');
+    pontos.push('Mesmo na Separação Convencional, o cônjuge continua sendo herdeiro necessário (art. 1.845 do Código Civil) e, em regra, herda junto com os filhos. O planejamento sucessório organiza a parte disponível da herança, mas não retira a legítima (art. 1.846).');
 
     const box = document.getElementById('resultado-regime');
     box.innerHTML = `
@@ -184,7 +180,6 @@
   document.getElementById('form-inventario')?.addEventListener('submit', (e) => {
     e.preventDefault();
     const dataObitoStr = document.getElementById('inv-data').value;
-    const [uf, aliquota] = document.getElementById('inv-uf').value.split('|');
     const acordo = document.getElementById('inv-acordo').value === 'sim';
     const menores = document.getElementById('inv-menores').value === 'sim';
     const testamento = document.getElementById('inv-testamento').value === 'sim';
@@ -209,13 +204,17 @@
     }
 
     let via = 'Inventário Extrajudicial (em Cartório)';
-    let viaDesc = 'Quando há consenso entre os herdeiros e não há menores/incapazes, o inventário pode ser feito em Cartório com advogada, sendo muito mais rápido.';
+    let viaDesc = 'Quando todos os herdeiros são maiores, capazes e estão de acordo, o inventário pode ser feito em Cartório, com advogada, de forma bem mais rápida.';
     if (!acordo) {
       via = 'Inventário Judicial';
-      viaDesc = 'Como há divergência entre os herdeiros, o processo precisa tramitar na Justiça.';
-    } else if (menores || testamento) {
-      via = 'Inventário Judicial (com possibilidade de Cartório mediante autorização/regras do CNJ)';
-      viaDesc = 'A presença de menores/incapazes ou testamento exige cuidados específicos e participação do Ministério Público ou autorização judicial prévia (Resolução CNJ 571/2024).';
+      viaDesc = 'Como há divergência entre os herdeiros, o inventário precisa tramitar na Justiça.';
+    } else if (testamento) {
+      via = 'Cartório possível, após autorização do juiz';
+      viaDesc = 'Com testamento, o inventário pode ser feito em Cartório se todos estiverem de acordo e representados por advogado, depois que o juiz autorizar na ação de abertura e cumprimento do testamento (Resolução CNJ 35/2007, art. 12-B, incluído pela Resolução 571/2024).'
+        + (menores ? ' Havendo herdeiro menor ou incapaz, valem também as exigências do art. 12-A (parte paga em fração de cada bem e concordância do Ministério Público).' : '');
+    } else if (menores) {
+      via = 'Cartório possível, com manifestação do Ministério Público';
+      viaDesc = 'Desde 2024, o inventário com herdeiro menor ou incapaz pode ser feito em Cartório, se a parte dele for paga em fração de cada bem e o Ministério Público concordar (Resolução CNJ 35/2007, art. 12-A, incluído pela Resolução 571/2024). Se houver impugnação, o caso vai ao juiz.';
     }
 
     const box = document.getElementById('resultado-inventario');
@@ -229,18 +228,14 @@
           <span class="kpi-value">${formatBRL(valor)}</span>
         </div>
         <div class="kpi">
-          <span class="kpi-label">Referência de ITCMD (${uf})</span>
-          <span class="kpi-value">${aliquota}%</span>
-        </div>
-        <div class="kpi">
           <span class="kpi-label">Dias desde o falecimento</span>
           <span class="kpi-value">${diffDias >= 0 ? diffDias : 0} dias</span>
         </div>
       </div>
       <ul class="result-list">
         <li><strong>Prazo legal (art. 611 do CPC):</strong> o inventário deve ser instaurado em até 2 (dois) meses a contar do falecimento. O CPC não prevê multa: a multa pelo atraso, quando existe, está na lei do ITCMD de cada estado.</li>
-        <li><strong>Custos envolvidos:</strong> Imposto estadual (ITCMD), taxas de cartório ou custas judiciais, certidões atualizadas e honorários advocatícios.</li>
-        <li><strong>Dica prática:</strong> Mesmo sem todo o dinheiro do imposto hoje, é possível dar início ao inventário dentro do prazo e organizar o pagamento do imposto depois, conforme as regras do seu estado.</li>
+        <li><strong>Custos envolvidos:</strong> Imposto estadual (ITCMD), taxas de cartório ou custas judiciais, certidões atualizadas e honorários advocatícios. A alíquota do ITCMD e a multa por atraso variam de estado para estado e mudam com frequência: a regra vigente é conferida no seu caso.</li>
+        <li><strong>Dica prática:</strong> Mesmo sem todo o dinheiro do imposto hoje, é possível dar início ao inventário dentro do prazo. No Cartório, a escritura não depende mais do pagamento prévio do ITCMD (Resolução CNJ 35/2007, art. 15, com redação da Resolução 695/2026), mas o imposto continua devido conforme a lei do estado.</li>
       </ul>
     `;
     box.classList.remove('hidden');
@@ -264,7 +259,7 @@
     } else if (marcados >= 3) {
       badge = '<span class="badge-status badge-high">ALERTA ALTO DE VIOLÊNCIA PATRIMONIAL (' + marcados + ' sinais)</span>';
       titulo = 'Forte indício de Violência Patrimonial (Art. 7º, IV, Lei Maria da Penha)';
-      texto = 'Reter salário, destruir documentos, fazer dívidas no seu nome ou ocultar bens comuns é crime e violência doméstica prevista em lei — mesmo sem agressão física.';
+      texto = 'Reter salário, destruir documentos, fazer dívidas no seu nome ou ocultar bens comuns pode configurar violência patrimonial, uma forma de violência doméstica e familiar prevista na Lei Maria da Penha (art. 7º, IV), mesmo sem agressão física. Isso permite pedir medidas urgentes de proteção do patrimônio.';
     }
 
     const box = document.getElementById('resultado-violencia');
@@ -273,7 +268,7 @@
       <h3>${titulo}</h3>
       <p>${texto}</p>
       <ul class="result-list">
-        <li><strong>O que a lei protege:</strong> É possível pedir judicialmente bloqueio de bens/contas, restituição de valores, proibição de venda de patrimônio comum e alimentos provisionais urgentes.</li>
+        <li><strong>O que a lei protege:</strong> É possível pedir ao juiz, com urgência, a restituição de bens, a proibição temporária de vender ou alugar bens comuns, a suspensão de procurações, entre outras medidas (Lei Maria da Penha, art. 24), além de alimentos provisionais.</li>
         <li><strong>Como se resguardar hoje:</strong> Guarde fotos/prints de extratos, contratos, matrículas de imóveis e boletins de ocorrência se houver retenção de documentos.</li>
         <li><strong>Canais de emergência:</strong> Ligue <strong>180</strong> (Central da Mulher) ou <strong>190</strong> em caso de risco imediato.</li>
       </ul>
