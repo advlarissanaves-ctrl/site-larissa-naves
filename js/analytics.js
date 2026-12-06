@@ -7,7 +7,8 @@
   'use strict';
 
   // Configurações
-  const GTM_ID = 'GTM-KCW2QNRC';
+  // GTM-KCW2QNRC: Google Ads. GTM-MPW4D3TV: Google Analytics 4 (G-K7N5FW4SLB), instalado em 06/12/2026.
+  const GTM_IDS = ['GTM-KCW2QNRC', 'GTM-MPW4D3TV'];
   const GOOGLE_ADS_ID = 'AW-17960433898';
   const GOOGLE_ADS_CONVERSION_LABEL = 'AW-17960433898/YJcoCJ-T3MIdEOrxmfRC';
   const META_PIXEL_ID = '2181928012730955';
@@ -36,13 +37,13 @@
   });
 
   // 2. Google Tag Manager
-  if (GTM_ID) {
+  GTM_IDS.forEach(function (GTM_ID) {
     (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
     j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
     })(window,document,'script','dataLayer',GTM_ID);
-  }
+  });
 
   // 3. Google Ads / gtag.js
   if (GOOGLE_ADS_ID) {

@@ -14,7 +14,7 @@ SITE = "https://larissanavesadvocacia.com.br/"
 WA = "https://wa.me/5591986359017"
 V_CSS = "20261205"
 V_JS = "20261202"
-V_AN = "20261205b"
+V_AN = "20261206"
 
 SVG_WA = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>')
 
@@ -200,7 +200,7 @@ def pagina_privacidade():
 
       <h2>2. Quais dados são tratados</h2>
       <ul>
-        <li><strong>Navegação e anúncios:</strong> o site usa o Google Tag Manager, a tag do Google Ads e o Pixel da Meta (Facebook e Instagram). Essas ferramentas usam cookies e identificadores para registrar páginas visitadas, cliques nos botões de contato, tipo de aparelho e navegador, endereço IP e a origem da visita (por exemplo, o anúncio ou a campanha que trouxe você ao site).</li>
+        <li><strong>Navegação e anúncios:</strong> o site usa o Google Tag Manager, o Google Analytics, a tag do Google Ads e o Pixel da Meta (Facebook e Instagram). Essas ferramentas usam cookies e identificadores para registrar páginas visitadas, cliques nos botões de contato, tipo de aparelho e navegador, endereço IP e a origem da visita (por exemplo, o anúncio ou a campanha que trouxe você ao site).</li>
         <li><strong>Estatística de acesso:</strong> uma ferramenta de estatística sem cookies registra a página visitada, a página de origem e os cliques, sem identificar você pelo nome.</li>
         <li><strong>Ferramentas gratuitas:</strong> as calculadoras, simuladores e checklists funcionam no seu próprio navegador. As respostas e os valores que você digita não são enviados nem guardados pelo escritório.</li>
         <li><strong>Contato pelo WhatsApp:</strong> ao clicar nos botões de contato, você é levado ao WhatsApp. O que você enviar ao escritório (nome, telefone, relato do caso, documentos) é recebido pelo escritório e registrado no sistema interno de atendimento.</li>
