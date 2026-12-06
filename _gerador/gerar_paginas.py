@@ -598,75 +598,26 @@ def pagina_divorciopa():
 
 # ---------------------------------------------------------------- serviços
 
+# As 5 páginas de serviço antigas do Wix foram juntadas às páginas novas em 06/12/2026 (pedido da Lary).
+# O endereço antigo continua existindo e leva à página nova (ver REDIRECIONAR), para não perder o Google.
+# A "Consultoria para advogados" continua como página própria (a Lary ainda oferece o serviço).
+REDIRECIONAR = [
+    ("service-page__consultoria-individualizada.html", "agende.html", "Agende sua consulta"),
+    ("service-page__acordos.html", "divorcio.html", "Divórcio"),
+    ("service-page__extrajudicial.html", "divorcio.html", "Divórcio"),
+    ("service-page__processos-litigiosos.html", "divorcio.html", "Divórcio"),
+    ("service-page__planejamento-patrimonial.html", "planejamentopatrimonial.html", "Planejamento patrimonial"),
+]
+
+OUTROS_LINKS = [
+    ("agende.html", "Consulta estratégica"),
+    ("divorcio.html", "Divórcio"),
+    ("inventario.html", "Inventário"),
+    ("pactoantenupcial.html", "Pacto antenupcial"),
+    ("planejamentopatrimonial.html", "Planejamento patrimonial"),
+]
+
 SERVICOS = [
-    dict(
-        arquivo="service-page__consultoria-individualizada.html",
-        nome="Consultoria individualizada",
-        title="Consultoria individualizada | Larissa Naves Advocacia",
-        desc="Consultoria jurídica individualizada em Direito de Família e Sucessões para decisões estratégicas e preventivas. Atendimento em Belém e online.",
-        lead="Orientação estratégica, segura e confidencial antes de decisões sobre patrimônio, divórcio, partilha, pensão e guarda.",
-        corpo=[
-            "A consultoria jurídica individualizada oferecida pelo escritório Larissa Naves Advocacia Estratégica é destinada a clientes que buscam orientação estratégica, segura e confidencial para a tomada de decisões relacionadas ao planejamento patrimonial, divórcio, partilha de bens, pensão alimentícia e guarda de filhos.",
-            "Com abordagem técnica e sensível às particularidades de cada família, o serviço tem como objetivo proporcionar clareza, proteção e previsibilidade, permitindo que o cliente compreenda seus direitos, avalie cenários e adote as melhores estratégias para a preservação do seu patrimônio e da sua estrutura familiar.",
-            "Cada consultoria é conduzida de forma personalizada, com análise aprofundada do caso concreto, identificação de riscos e construção de soluções jurídicas alinhadas aos interesses e ao momento de vida do cliente, seja na prevenção de conflitos, na organização patrimonial ou na condução de processos de dissolução conjugal.",
-            "O atendimento é pautado pela discrição, excelência técnica e atenção individualizada, oferecendo suporte jurídico qualificado para decisões que envolvem não apenas patrimônio, mas também segurança, tranquilidade e futuro familiar.",
-        ],
-    ),
-    dict(
-        arquivo="service-page__acordos.html",
-        nome="Acordos",
-        title="Acordos | Larissa Naves Advocacia",
-        desc="Acordos familiares rápidos e seguros em divórcio, guarda, pensão alimentícia e partilha de bens. Atendimento em Belém e online pela Dra. Larissa Naves.",
-        lead="A forma mais rápida, econômica e menos desgastante de resolver questões de família.",
-        corpo=[
-            "Os acordos familiares são a forma mais rápida, econômica e menos desgastante de resolver questões jurídicas envolvendo divórcio, guarda de filhos, pensão alimentícia, partilha de bens e organização patrimonial.",
-            "A Dra. Larissa Naves, advogada especialista em Direito de Família, atua na elaboração e formalização de acordos seguros e personalizados, sempre com foco na proteção dos seus direitos, na preservação das relações familiares e na prevenção de conflitos futuros.",
-            "O atendimento é completo, desde a orientação inicial até a formalização do acordo com validade jurídica, seja por escritura pública em cartório ou homologação judicial.",
-            ("Entre os principais acordos realizados, destacam-se:", ["Acordo de divórcio consensual", "Acordo de pensão alimentícia", "Acordo de guarda e convivência dos filhos", "Acordo de divórcio e partilha de bens", "Acordos patrimoniais familiares"]),
-            "Cada caso é conduzido com discrição, sensibilidade e estratégia, garantindo segurança jurídica e tranquilidade para todas as partes envolvidas.",
-        ],
-    ),
-    dict(
-        arquivo="service-page__extrajudicial.html",
-        nome="Extrajudicial",
-        title="Extrajudicial | Larissa Naves Advocacia",
-        desc="Divórcio, inventário e partilha extrajudicial em cartório com agilidade e segurança jurídica em Belém - PA e online. Dra. Larissa Naves Advocacia.",
-        lead="Divórcio, inventário e união estável resolvidos em cartório, quando a lei permite.",
-        corpo=[
-            "Os serviços extrajudiciais são soluções mais rápidas, econômicas e menos desgastantes para resolver questões familiares, evitando a necessidade de um processo judicial.",
-            "A Dra. Larissa Naves, advogada especialista em Direito de Família, atua na orientação, elaboração e formalização de atos extrajudiciais com segurança jurídica, garantindo a proteção dos seus direitos e do seu patrimônio.",
-            ("Entre os principais serviços extrajudiciais, destacam-se:", ["Divórcio em cartório", "Inventário extrajudicial", "Elaboração de contratos familiares", "Pactos antenupciais", "Formalização de união estável", "Dissolução de união estável em cartório", "Planejamento patrimonial e sucessório", "Elaboração de testamentos"]),
-            "O acompanhamento de uma advogada é essencial para evitar riscos, garantir validade legal e prevenir conflitos futuros.",
-        ],
-    ),
-    dict(
-        arquivo="service-page__processos-litigiosos.html",
-        nome="Processos litigiosos",
-        title="Processos Litigiosos | Larissa Naves Advocacia",
-        desc="Atuação estratégica e firme em processos litigiosos de divórcio, guarda, pensão alimentícia e inventário em Belém - PA. Dra. Larissa Naves Advocacia.",
-        lead="Quando não é possível chegar a um acordo, atuação firme em juízo para proteger seus direitos.",
-        corpo=[
-            "Quando não é possível chegar a um acordo, o processo judicial é o caminho necessário para garantir seus direitos e sua proteção.",
-            "A Dra. Larissa Naves, advogada especialista em Direito de Família, atua na condução de processos litigiosos com estratégia, firmeza e sensibilidade, buscando sempre a melhor solução jurídica para cada cliente.",
-            "O atendimento é completo, desde a análise detalhada do caso até a atuação em todas as fases do processo, com acompanhamento próximo e orientação clara.",
-            ("Entre as principais ações litigiosas, destacam-se:", ["Divórcio litigioso", "Ação de pensão alimentícia", "Revisão, aumento ou exoneração de pensão", "Regulamentação de guarda e convivência", "Reconhecimento e dissolução de união estável"]),
-            "Cada caso é tratado com seriedade, discrição e foco na proteção dos seus interesses e do seu patrimônio.",
-        ],
-    ),
-    dict(
-        arquivo="service-page__planejamento-patrimonial.html",
-        nome="Planejamento patrimonial",
-        title="Planejamento Patrimonial | Larissa Naves Advocacia",
-        desc="Planejamento patrimonial e sucessório para proteção de bens, holding familiar, testamento e doação em Belém - PA. Dra. Larissa Naves Advocacia.",
-        lead="Organização preventiva do patrimônio familiar e da sucessão.",
-        corpo=[
-            "O planejamento patrimonial é essencial para proteger seus bens, organizar a sucessão e evitar conflitos familiares no futuro.",
-            "A Dra. Larissa Naves, advogada especialista em Direito de Família e Planejamento Sucessório, atua na estruturação de soluções jurídicas personalizadas para garantir segurança, economia e tranquilidade na administração e transmissão do patrimônio.",
-            ("O planejamento permite:", ["Proteger o patrimônio familiar", "Evitar conflitos entre herdeiros", "Reduzir custos com inventário", "Organizar a sucessão de forma estratégica", "Garantir o cumprimento da sua vontade", "Proteger empresas e bens familiares"]),
-            ("Entre os principais instrumentos utilizados, destacam-se:", ["Holding familiar", "Doação em vida", "Testamento", "Pactos patrimoniais", "Organização jurídica de bens"]),
-            "Cada estratégia é elaborada de forma personalizada, respeitando as necessidades e objetivos de cada cliente.",
-        ],
-    ),
     dict(
         arquivo="service-page__consultoria-jur-dica-para-advogados.html",
         nome="Consultoria para advogados",
@@ -718,9 +669,9 @@ def pagina_servico(s):
         <a class="btn btn-primario" href="{wa(msg)}" target="_blank" rel="noopener">Agendar consulta</a>
       </div>
       <div class="caixa outros">
-        <h3>Outros serviços</h3>
+        <h3>Veja também</h3>
         <ul>
-''' + "\n".join(f'          <li><a href="{o["arquivo"]}">{e(o["nome"])}</a></li>' for o in SERVICOS if o is not s) + '''
+''' + "\n".join(f'          <li><a href="{h}">{e(n)}</a></li>' for h, n in OUTROS_LINKS) + '''
         </ul>
       </div>
     </aside>
@@ -729,6 +680,28 @@ def pagina_servico(s):
 '''
     corpo += bloco_cta(msg)
     salvar(s["arquivo"], montar(s, corpo))
+
+
+# ---------------------------------------------------------------- endereços antigos (redirecionamento)
+
+def pagina_redirecionamento(antigo, novo, nome):
+    url = SITE + novo
+    html_ = f'''<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(nome)} | Larissa Naves Advocacia</title>
+<link rel="canonical" href="{url}">
+<meta http-equiv="refresh" content="0; url={novo}">
+<script>location.replace("{novo}" + location.search + location.hash);</script>
+</head>
+<body>
+<p>Esta página mudou de endereço. <a href="{novo}">Clique aqui para abrir: {e(nome)}</a>.</p>
+</body>
+</html>
+'''
+    salvar(antigo, html_)
 
 
 # ---------------------------------------------------------------- agende
@@ -899,6 +872,8 @@ if __name__ == "__main__":
     pagina_divorciopa()
     for s in SERVICOS:
         pagina_servico(s)
+    for antigo, novo, nome in REDIRECIONAR:
+        pagina_redirecionamento(antigo, novo, nome)
     pagina_agende()
     pagina_blog()
     pagina_post()
