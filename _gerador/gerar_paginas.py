@@ -12,7 +12,7 @@ from urllib.parse import quote
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://larissanavesadvocacia.com.br/"
 WA = "https://wa.me/5591986359017"
-V_CSS = "20261205"
+V_CSS = "20261206"
 V_JS = "20261202"
 V_AN = "20261206"
 
@@ -765,14 +765,24 @@ POST = dict(
 def pagina_blog():
     p = dict(arquivo="blog.html",
              title="Blog Direito de Família | Dra. Larissa Naves Advogada",
-             desc="Artigos sobre divórcio, inventário, pensão alimentícia e planejamento patrimonial. Conteúdo jurídico especializado.")
+             desc="Artigos sobre pacto antenupcial, regime de bens, pensão alimentícia, divórcio e inventário, em linguagem simples, pela Dra. Larissa Naves.")
     corpo = bloco_topo("Blog", "Artigos sobre <em>Direito de Família</em>",
                        "Conteúdo informativo sobre divórcio, inventário, pensão alimentícia e planejamento patrimonial, em linguagem simples.",
                        MSG_PADRAO, botao=None)
+    cards_novos = "\n".join(f'''      <a class="post-card" href="{p["arquivo"]}">
+        {capa_post(p)}
+        <div>
+          <span class="eyebrow">{e(p["categoria"])}</span>
+          <h2>{e(p["titulo"])}</h2>
+          <p>{e(p["resumo"])}</p>
+          <span class="mais">Ler o artigo</span>
+        </div>
+      </a>''' for p in POSTS_NOVOS)
     corpo += f'''
 <section class="secao">
   <div class="wrap">
     <div class="posts">
+{cards_novos}
       <a class="post-card" href="{POST["arquivo"]}">
         <img src="{POST["imagem"]}" alt="" width="454" height="341" loading="lazy">
         <div>
@@ -831,6 +841,187 @@ def pagina_post():
     salvar(p["arquivo"], montar(p, corpo))
 
 
+# ---------------------------------------------------------------- artigos novos do blog (06/12/2026)
+# Fundamentação conferida em 06/12/2026: Código Civil e CPC no Planalto (vigentes; a reforma do Código
+# Civil, PL 4/2025, segue em comissão no Senado); STF Tema 1.236 no portal do STF; salário mínimo de
+# 2026 pelo Decreto nº 12.797/2025 e previsão de 2027 pelo PLOA 2027 (Ministério do Planejamento).
+# Quando o decreto do salário mínimo de 2027 sair, trocar os valores do artigo de pensão.
+
+def tabela(cab, linhas, num=()):
+    cls = lambda i: ' class="num"' if i in num else ""
+    th = "".join(f"<th{cls(i)}>{c}</th>" for i, c in enumerate(cab))
+    trs = "\n".join("<tr>" + "".join(f"<td{cls(i)}>{c}</td>" for i, c in enumerate(l)) + "</tr>" for l in linhas)
+    return f'<div class="tabela"><table>\n<thead><tr>{th}</tr></thead>\n<tbody>\n{trs}\n</tbody></table></div>'
+
+
+POSTS_NOVOS = [
+    dict(
+        arquivo="post__pensao-alimenticia-2027-salario-minimo.html",
+        title="Pensão alimentícia em 2027: o que muda com o novo salário mínimo | Larissa Naves",
+        titulo="Pensão alimentícia em 2027: o que muda com o novo salário mínimo",
+        desc="Pensão fixada em salário mínimo sobe em 2027. Veja a previsão de R$ 1.741, tabela com os novos valores e quando a pensão muda sozinha ou exige revisão.",
+        resumo="Quem paga ou recebe pensão em percentual do salário mínimo terá novo valor em janeiro. Veja a tabela e entenda quando a mudança é automática.",
+        categoria="Pensão alimentícia",
+        data="6 de dezembro de 2026",
+        msg="Olá, Dra. Larissa! Li o artigo sobre a pensão alimentícia em 2027 e gostaria de orientação sobre o meu caso.",
+        corpo=f'''
+<p>Todo começo de ano, a mesma dúvida chega ao escritório: <strong>a pensão vai mudar com o novo salário mínimo?</strong> A resposta depende de como a pensão foi fixada na sentença ou no acordo. Neste artigo você entende cada situação e vê a tabela com os valores previstos para 2027.</p>
+
+<h2>Qual será o salário mínimo de 2027?</h2>
+<p>Em 2026 o salário mínimo é de <strong>R$ 1.621,00</strong> (Decreto nº 12.797/2025). Para 2027, o Projeto de Lei Orçamentária enviado pelo Governo Federal ao Congresso em 31 de agosto de 2026 prevê <strong>R$ 1.741,00</strong>, um aumento de cerca de 7,4%.</p>
+<div class="destaque"><p><strong>Atenção:</strong> R$ 1.741,00 ainda é uma <strong>previsão</strong>. O valor oficial sai por decreto, normalmente no fim de dezembro, e pode ser um pouco diferente. Este artigo será atualizado quando o decreto for publicado.</p></div>
+
+<h2>Pensão em percentual do salário mínimo: muda sozinha</h2>
+<p>Se a pensão foi fixada como um percentual do salário mínimo (por exemplo, "30% do salário mínimo"), o valor acompanha o novo mínimo <strong>a partir do mês em que ele entra em vigor</strong>, sem precisar de nova ação. Veja a comparação:</p>
+''' + tabela(["Pensão fixada em", "2026<br>(R$ 1.621)", "2027<br>(previsão R$ 1.741)", "A mais por mês"], [
+            ["20% do mínimo", "R$ 324,20", "R$ 348,20", "R$ 24,00"],
+            ["25% do mínimo", "R$ 405,25", "R$ 435,25", "R$ 30,00"],
+            ["30% do mínimo", "R$ 486,30", "R$ 522,30", "R$ 36,00"],
+            ["50% do mínimo", "R$ 810,50", "R$ 870,50", "R$ 60,00"],
+            ["1 salário mínimo", "R$ 1.621,00", "R$ 1.741,00", "R$ 120,00"],
+        ], num=(1, 2, 3)) + f'''
+<p>Quem paga deve ajustar o valor já no primeiro pagamento depois que o novo mínimo começar a valer. Pagar o valor antigo gera uma <strong>diferença em atraso</strong>, que pode ser cobrada depois, com correção.</p>
+
+<h2>Pensão em percentual do salário de quem paga</h2>
+<p>Quando a pensão é um percentual dos rendimentos de quem paga (por exemplo, "25% dos rendimentos líquidos, descontado em folha"), ela <strong>não acompanha o salário mínimo</strong>. O valor muda quando o salário de quem paga muda: aumento, reajuste da categoria, décimo terceiro e outras verbas, conforme o que a decisão ou o acordo prevê.</p>
+
+<h2>Pensão em valor fixo em reais</h2>
+<p>Se a pensão foi fixada em um valor em reais (por exemplo, "R$ 800,00 por mês"), ela é corrigida pelo índice previsto na decisão ou no acordo, quando houver. Se não houver índice, o valor só muda por novo acordo ou por <strong>ação revisional</strong>.</p>
+
+<h2>Quando cabe pedir revisão da pensão</h2>
+<p>O Código Civil prevê que a pensão é fixada na proporção das necessidades de quem recebe e dos recursos de quem paga (art. 1.694, § 1º). Se a situação financeira de qualquer um dos dois mudar depois da fixação, é possível pedir ao juiz a <strong>exoneração, a redução ou o aumento</strong> da pensão, conforme o caso (art. 1.699).</p>
+<p>O reajuste do salário mínimo, sozinho, não é motivo para revisão: ele já está embutido na pensão fixada em salário mínimo. A revisão cabe quando muda a realidade das partes, como perda de emprego, novo emprego com salário maior, doença ou novas despesas da criança.</p>
+
+<h2>Resumo</h2>
+<ul>
+  <li><strong>Percentual do salário mínimo:</strong> muda sozinha quando o novo mínimo entra em vigor.</li>
+  <li><strong>Percentual do salário de quem paga:</strong> acompanha o salário de quem paga, não o mínimo.</li>
+  <li><strong>Valor fixo:</strong> segue o índice previsto; sem índice, só muda por acordo ou revisão.</li>
+  <li><strong>Mudou a situação financeira?</strong> Pode caber ação para aumentar, reduzir ou encerrar a pensão.</li>
+</ul>
+''',
+        leia=[("ferramentas/reajuste-pensao-salario-minimo.html", "Calculadora de reajuste da pensão pelo salário mínimo"), ("pensaoalimenticia.html", "Pensão alimentícia")],
+    ),
+    dict(
+        arquivo="post__regime-de-bens-qual-escolher.html",
+        title="Regime de bens: entenda as diferenças e escolha com segurança | Larissa Naves",
+        titulo="Regime de bens: entenda as diferenças e escolha com segurança",
+        desc="Comunhão parcial, comunhão universal, separação de bens e participação final nos aquestos: veja o que cada regime de bens prevê, a regra dos 70 anos e como mudar de regime.",
+        resumo="Comunhão parcial, universal, separação ou participação final nos aquestos? Veja em um quadro o que cada regime prevê e como mudar depois.",
+        categoria="Regime de bens",
+        data="6 de dezembro de 2026",
+        msg="Olá, Dra. Larissa! Li o artigo sobre regime de bens e gostaria de orientação sobre o meu caso.",
+        corpo=f'''
+<p>O regime de bens define o que é de cada um e o que é do casal durante o casamento ou a união estável. Ele pesa no divórcio, na partilha, nas dívidas e até na herança. Mesmo assim, muitos casais só descobrem qual é o seu regime quando já existe um conflito.</p>
+
+<h2>Se o casal não escolher nada</h2>
+<p>Sem pacto antenupcial, vale a <strong>comunhão parcial de bens</strong> (Código Civil, art. 1.640). Na união estável, a regra é a mesma: sem contrato escrito entre os companheiros, aplica-se a comunhão parcial, no que couber (art. 1.725).</p>
+
+<h2>Os regimes de bens em um quadro</h2>
+''' + tabela(["Regime", "O que é do casal", "Como escolher"], [
+            ["<strong>Comunhão parcial</strong> (arts. 1.658 a 1.666)", "Os bens adquiridos durante o casamento. Ficam fora, entre outros, os bens que cada um já tinha e os recebidos por doação ou herança (art. 1.659).", "É o regime automático. Não exige pacto."],
+            ["<strong>Comunhão universal</strong> (arts. 1.667 a 1.671)", "Quase todos os bens, de antes e de depois do casamento, e as dívidas, com as exceções do art. 1.668.", "Pacto antenupcial por escritura pública."],
+            ["<strong>Separação convencional</strong> (arts. 1.687 e 1.688)", "Cada um fica com o que é seu e administra sozinho os próprios bens. As despesas da casa são divididas na proporção dos rendimentos, salvo outro acordo.", "Pacto antenupcial por escritura pública."],
+            ["<strong>Participação final nos aquestos</strong> (arts. 1.672 a 1.686)", "Durante o casamento, cada um tem o seu patrimônio. No fim, cada um tem direito à metade do que o casal adquiriu, a título oneroso, durante a união.", "Pacto antenupcial por escritura pública."],
+        ]) + f'''
+<p>Além dos regimes do Código Civil, o casal pode combinar regras próprias no pacto, desde que não contrariem a lei (arts. 1.639 e 1.655). É assim, por exemplo, que se protege uma empresa da família ou um imóvel recebido de herança.</p>
+
+<h2>A separação obrigatória e a regra dos 70 anos</h2>
+<p>A lei impõe a separação de bens em alguns casos (art. 1.641): para quem se casa sem observar as causas suspensivas do casamento, para quem depende de autorização judicial para casar e para a pessoa maior de 70 anos.</p>
+<p>Em 2024, o Supremo Tribunal Federal decidiu que, nos casamentos e uniões estáveis de pessoa maior de 70 anos, essa separação obrigatória <strong>pode ser afastada</strong> pela vontade expressa do casal, por escritura pública (STF, ARE 1.309.642, Tema 1.236 da repercussão geral, julgado em 1º/2/2024). Ou seja: hoje quem tem mais de 70 anos também pode escolher o regime, desde que faça isso formalmente no cartório.</p>
+
+<h2>Dá para mudar de regime depois?</h2>
+<p>Sim. Quem já é casado pode mudar o regime de bens com <strong>autorização judicial</strong>, em pedido motivado assinado pelos dois, desde que as razões sejam comprovadas e fiquem ressalvados os direitos de terceiros, como credores (Código Civil, art. 1.639, § 2º, e Código de Processo Civil, art. 734). Na união estável, o casal pode fazer ou alterar o contrato escrito.</p>
+
+<h2>O regime também influencia a herança</h2>
+<p>O regime de bens interfere no direito do cônjuge à herança quando concorre com os filhos (Código Civil, art. 1.829, I). Por isso, a escolha do regime deve considerar também o planejamento sucessório da família, e não só o divórcio.</p>
+
+<h2>E a reforma do Código Civil?</h2>
+<p>O projeto de reforma do Código Civil (PL 4/2025) ainda está em análise no Senado. Enquanto não for aprovado e sancionado, <strong>valem as regras explicadas neste artigo</strong>.</p>
+''',
+        leia=[("ferramentas/simulador-regime-de-bens.html", "Simulador de regime de bens"), ("pactoantenupcial.html", "Pacto antenupcial"), ("planejamentopatrimonial.html", "Planejamento patrimonial")],
+    ),
+    dict(
+        arquivo="post__pacto-antenupcial-o-que-e-como-fazer.html",
+        title="Pacto antenupcial: o que é, quando fazer e como funciona | Larissa Naves",
+        titulo="Pacto antenupcial: o que é, quando fazer e como funciona",
+        desc="Entenda o pacto antenupcial: para que serve, quem deve fazer, o que pode e o que não pode constar, o passo a passo no cartório e o registro no Registro de Imóveis.",
+        resumo="Para que serve, quem deve fazer, o que pode constar e o passo a passo no cartório, do pacto ao registro.",
+        categoria="Pacto antenupcial",
+        data="6 de dezembro de 2026",
+        msg="Olá, Dra. Larissa! Li o artigo sobre pacto antenupcial e gostaria de orientação sobre o meu caso.",
+        corpo=f'''
+<p>O pacto antenupcial é o documento em que o casal, <strong>antes do casamento</strong>, escolhe o regime de bens e define regras sobre o patrimônio. É a forma mais segura de casar sabendo exatamente o que é de cada um e o que será construído a dois.</p>
+
+<h2>Para que serve o pacto antenupcial</h2>
+<p>O Código Civil permite que os noivos, antes do casamento, estipulem quanto aos seus bens o que quiserem (art. 1.639). Sem pacto, vale automaticamente a <strong>comunhão parcial de bens</strong> (art. 1.640). Com ele, o casal pode escolher outro regime, como a separação de bens, a comunhão universal ou a participação final nos aquestos, ou montar regras próprias.</p>
+
+<h2>Quem deve pensar em fazer</h2>
+<ul>
+  <li>Quem tem <strong>empresa</strong>, participação societária ou é profissional liberal.</li>
+  <li>Quem já tem <strong>imóveis, investimentos</strong> ou espera receber herança.</li>
+  <li>Quem vai casar pela <strong>segunda vez</strong> e tem filhos de outra união.</li>
+  <li>Casais com rendas muito diferentes ou que querem regras claras sobre bens e despesas.</li>
+</ul>
+
+<h2>O que pode e o que não pode constar</h2>
+<p>O pacto pode trazer o regime escolhido e regras sobre bens, como a administração de imóveis, a situação de uma empresa ou a divisão de despesas. No regime de participação final nos aquestos, o pacto pode até permitir que cada um venda livremente os seus imóveis particulares (art. 1.656).</p>
+<p>Há limites: é nula a cláusula que contrarie disposição absoluta de lei (art. 1.655), e a herança de pessoa viva não pode ser objeto de contrato (art. 426). Por isso, cada cláusula precisa ser pensada com cuidado, para não ser anulada depois.</p>
+
+<h2>Passo a passo</h2>
+''' + tabela(["Etapa", "O que acontece"], [
+            ["1. Orientação jurídica", "O casal conversa com a advogada sobre o patrimônio, os planos e os riscos, e define o regime e as cláusulas."],
+            ["2. Escritura pública", "O pacto é assinado no Tabelionato de Notas. Sem escritura pública, o pacto é nulo (art. 1.653)."],
+            ["3. Habilitação do casamento", "A escritura é apresentada no Cartório de Registro Civil, no processo de habilitação."],
+            ["4. Casamento", "O pacto só produz efeitos se o casamento acontecer (art. 1.653). O regime começa a valer na data do casamento (art. 1.639, § 1º)."],
+            ["5. Registro de Imóveis", "Para valer perante terceiros, o pacto precisa ser registrado no Registro de Imóveis do domicílio do casal (art. 1.657)."],
+        ]) + f'''
+<div class="destaque"><p><strong>Atenção ao último passo:</strong> muitos casais param no casamento e esquecem o registro do pacto no Registro de Imóveis. Sem esse registro, o pacto não produz efeitos perante terceiros, como bancos e credores.</p></div>
+
+<h2>E se o noivo ou a noiva for menor de idade?</h2>
+<p>O pacto feito por menor só tem eficácia com a aprovação do seu representante legal, salvo nos casos de regime obrigatório de separação de bens (art. 1.654).</p>
+
+<h2>Já estão casados ou vivem em união estável?</h2>
+<p>Quem já é casado não faz mais pacto antenupcial, mas pode pedir ao juiz a <strong>mudança do regime de bens</strong> (art. 1.639, § 2º). Na união estável, o casal pode fazer um <strong>contrato de união estável</strong> com as regras sobre os bens; sem contrato escrito, vale a comunhão parcial (art. 1.725).</p>
+''',
+        leia=[("pactoantenupcial.html", "Pacto antenupcial"), ("ferramentas/simulador-regime-de-bens.html", "Simulador de regime de bens"), ("post__regime-de-bens-qual-escolher.html", "Regime de bens: entenda as diferenças")],
+    ),
+]
+
+MONOGRAMA = "assets/ln/img/monograma-dourado-transparente.svg"
+
+
+def capa_post(p):
+    return (f'<div class="post-capa" aria-hidden="true"><span class="cat">{e(p["categoria"])}</span>'
+            f'<span class="tit">{e(p["titulo"])}</span><img class="mono" src="{MONOGRAMA}" alt="" width="44" height="44"></div>')
+
+
+def pagina_post_novo(p):
+    p = dict(p, og_type="article")
+    url = SITE + p["arquivo"]
+    p["jsonld_extra"] = f'''
+<script type="application/ld+json">
+{{"@context": "https://schema.org", "@type": "Article", "headline": "{e(p["titulo"])}", "datePublished": "2026-12-06", "author": {{"@type": "Person", "name": "Larissa Naves", "jobTitle": "Advogada, OAB/PA 36.540"}}, "publisher": {{"@type": "Organization", "name": "Larissa Naves Advocacia", "logo": {{"@type": "ImageObject", "url": "https://larissanavesadvocacia.com.br/assets/ln/img/og-logo.jpg"}}}}, "mainEntityOfPage": "{url}"}}
+</script>'''
+    msg = p["msg"]
+    corpo = bloco_topo("Blog · " + e(p["categoria"]), e(p["titulo"]), None, msg, botao=None,
+                       trilha=[("index.html", "Início"), ("blog.html", "Blog"), (None, p["categoria"])])
+    leia = " · ".join(f'<a href="{h}">{e(t)}</a>' for h, t in p["leia"])
+    corpo += f'''
+<section class="secao">
+  <div class="wrap">
+    <article class="texto artigo">
+      <p class="autor">Por Dra. Larissa Naves · OAB/PA 36.540</p>
+      <p class="data">Publicado em {p["data"]}</p>
+{p["corpo"]}
+      <p class="aviso">Conteúdo informativo, que não substitui a análise do seu caso por uma advogada. Leia também: {leia}.</p>
+    </article>
+  </div>
+</section>
+'''
+    corpo += bloco_cta(msg)
+    salvar(p["arquivo"], montar(p, corpo))
+
 # ---------------------------------------------------------------- 404 (caminhos absolutos)
 
 def pagina_404():
@@ -877,5 +1068,7 @@ if __name__ == "__main__":
     pagina_agende()
     pagina_blog()
     pagina_post()
+    for p in POSTS_NOVOS:
+        pagina_post_novo(p)
     pagina_404()
     pagina_privacidade()

@@ -280,3 +280,19 @@ strong { font-weight: 500; }
 .ferramentas-lista .ver-todas .mais { color: var(--dourado-claro); }
 .ferramentas-lista .ver-todas:hover { background: var(--chocolate-2); }
 .ferramentas-lista + .centro-btn { margin-top: 36px; margin-bottom: 0; }
+
+/* Blog: capa tipográfica dos artigos e tabelas (06/12/2026) */
+.post-capa { aspect-ratio: 4 / 3; background: var(--chocolate); color: var(--creme); display: flex; flex-direction: column; justify-content: space-between; padding: 28px; border-bottom: 3px solid var(--dourado); }
+.post-capa .cat { font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; color: var(--dourado-claro); font-weight: 500; }
+.post-capa .tit { font-family: var(--serif); font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.1; color: var(--creme); }
+.post-capa .mono { width: 44px; height: auto; opacity: .9; }
+.artigo .data { font-size: .82rem; color: var(--cafe); margin: -18px 0 26px; }
+.artigo h2 { margin-top: 38px; }
+.artigo .destaque { background: var(--creme); border-left: 3px solid var(--dourado); padding: 18px 22px; margin: 24px 0; }
+.artigo .tabela { overflow-x: auto; margin: 22px 0; }
+.artigo table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.artigo th { background: var(--chocolate); color: var(--creme); font-weight: 500; text-align: left; padding: 10px 12px; }
+.artigo td { padding: 10px 12px; border-bottom: 1px solid rgba(189,141,87,.35); vertical-align: top; }
+.artigo tr:nth-child(even) td { background: var(--creme); }
+.artigo td.num, .artigo th.num { text-align: right; white-space: nowrap; }
+.artigo td:first-child { min-width: 120px; }
