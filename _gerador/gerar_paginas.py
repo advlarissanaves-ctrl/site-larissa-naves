@@ -33,7 +33,7 @@ JSONLD = ('{"@context": "https://schema.org", "@type": "LegalService", "name": "
           '"url": "https://larissanavesadvocacia.com.br/", "image": "https://larissanavesadvocacia.com.br/assets/ln/img/og-logo.jpg", '
           '"telephone": "+55-91-98635-9017", "email": "adv.larissanaves@gmail.com", '
           '"description": "Escritório de advocacia em Direito de Família e Sucessões em Belém - PA e atendimento online para todo o Brasil: divórcio, guarda, pensão alimentícia, inventário e planejamento patrimonial.", '
-          '"address": {"@type": "PostalAddress", "streetAddress": "Av. Rômulo Maiorana, 1153 - Marco", "addressLocality": "Belém", "addressRegion": "PA", "addressCountry": "BR"}, '
+          '"address": {"@type": "PostalAddress", "addressLocality": "Belém", "addressRegion": "PA", "addressCountry": "BR"}, '
           '"areaServed": ["Belém", "Pará", "Brasil"], '
           '"sameAs": ["https://www.instagram.com/adv_larissanaves", "https://www.facebook.com/profile.php?id=61578991993417"]}')
 
@@ -137,7 +137,7 @@ def rodape(b, msg):
         <ul>
           <li><a href="{WA}" target="_blank" rel="noopener">WhatsApp (91) 98635-9017</a></li>
           <li><a href="mailto:adv.larissanaves@gmail.com">adv.larissanaves@gmail.com</a></li>
-          <li>Av. Rômulo Maiorana, 1153 · Marco · Belém/PA</li>
+          <li>Belém/PA</li>
           <li><a href="{b}agende.html">Como agendar a consulta</a></li>
         </ul>
       </div>
@@ -196,7 +196,7 @@ def pagina_privacidade():
       <p>Esta política explica quais dados são tratados quando você visita o site larissanavesadvocacia.com.br, usa as ferramentas gratuitas ou entra em contato com o escritório, e como você pode exercer os seus direitos previstos na Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018).</p>
 
       <h2>1. Quem é responsável pelos seus dados</h2>
-      <p>Larissa Naves Advocacia, escritório da advogada Larissa Naves (OAB/PA 36.540), com endereço na Av. Rômulo Maiorana, nº 1153, Bairro do Marco, Belém/PA. Contato para assuntos de privacidade: <a href="mailto:adv.larissanaves@gmail.com">adv.larissanaves@gmail.com</a> ou WhatsApp (91) 98635-9017.</p>
+      <p>Larissa Naves Advocacia, escritório da advogada Larissa Naves (OAB/PA 36.540), com sede em Belém/PA. Contato para assuntos de privacidade: <a href="mailto:adv.larissanaves@gmail.com">adv.larissanaves@gmail.com</a> ou WhatsApp (91) 98635-9017.</p>
 
       <h2>2. Quais dados são tratados</h2>
       <ul>
@@ -664,7 +664,7 @@ def pagina_servico(s):
         <ul class="contatos">
           <li><a href="{wa(msg)}" target="_blank" rel="noopener">WhatsApp (91) 98635-9017</a></li>
           <li><a href="mailto:adv.larissanaves@gmail.com">adv.larissanaves@gmail.com</a></li>
-          <li>Av. Rômulo Maiorana, 1153 · Marco · Belém/PA</li>
+          <li>Belém/PA</li>
         </ul>
         <a class="btn btn-primario" href="{wa(msg)}" target="_blank" rel="noopener">Agendar consulta</a>
       </div>
@@ -734,7 +734,7 @@ def pagina_agende():
           <li><a href="{wa(msg)}" target="_blank" rel="noopener">WhatsApp (91) 98635-9017</a></li>
           <li><a href="tel:+5591986359017">Telefone (91) 98635-9017</a></li>
           <li><a href="mailto:adv.larissanaves@gmail.com">adv.larissanaves@gmail.com</a></li>
-          <li>Av. Rômulo Maiorana, 1153 · Marco · Belém/PA</li>
+          <li>Belém/PA</li>
           <li><a href="https://www.instagram.com/adv_larissanaves" target="_blank" rel="noopener">Instagram @adv_larissanaves</a></li>
         </ul>
       </div>
