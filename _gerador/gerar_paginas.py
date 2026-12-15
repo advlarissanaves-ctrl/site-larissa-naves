@@ -353,6 +353,7 @@ def bloco_ferramenta(titulo, texto, href, botao, b=""):
         <span class="eyebrow">Ferramenta gratuita</span>
         <h2>{e(titulo)}</h2>
         <p>{e(texto)}</p>
+        <p><small>Ferramenta informativa, que não dispensa a consulta jurídica.</small></p>
       </div>
       <a class="btn btn-contorno escuro" href="{b}ferramentas/{href}">{e(botao)}</a>
     </div>
@@ -415,7 +416,7 @@ AREAS = [
             ("Divórcio litigioso", "Atuação firme na defesa do seu patrimônio e dos interesses da família quando não há consenso."),
             ("Sigilo e atendimento direto", "Atendimento particular em Belém e online para paraenses em outros estados ou no exterior."),
         ],
-        ferramenta=("Checklist de documentos do divórcio", "Veja quais documentos separar antes da consulta e gere a sua lista em PDF, de forma anônima e gratuita.", "checklist-documentos-divorcio.html", "Abrir o checklist"),
+        ferramenta=("Checklist de documentos do divórcio", "Veja quais documentos separar antes da consulta e gere a sua lista em PDF, de graça.", "checklist-documentos-divorcio.html", "Abrir o checklist"),
     ),
     dict(
         arquivo="inventario.html",
@@ -483,7 +484,7 @@ AREAS = [
             ("Cobrança de pensão atrasada", "Execução dos valores em atraso, pelos meios que a lei prevê."),
             ("Exoneração", "Orientação sobre o fim da obrigação de pagar pensão, quando cabível."),
         ],
-        ferramenta=("Calculadora de gastos e pensão", "Organize os gastos mensais da criança antes da consulta, de forma anônima e gratuita.", "calculadora-pensao-alimenticia.html", "Abrir a calculadora"),
+        ferramenta=("Calculadora de gastos e pensão", "Organize os gastos mensais da criança antes da consulta, de graça.", "calculadora-pensao-alimenticia.html", "Abrir a calculadora"),
     ),
     dict(
         arquivo="regulamentacaovisitas.html",
@@ -957,7 +958,7 @@ POSTS_NOVOS = [
             ["50% do mínimo", "R$ 810,50", "R$ 871,50", "R$ 61,00"],
             ["1 salário mínimo", "R$ 1.621,00", "R$ 1.743,00", "R$ 122,00"],
         ], num=(1, 2, 3)) + f'''
-<p>Sua pensão tem outro percentual? Use a <a href="ferramentas/reajuste-pensao-salario-minimo.html">calculadora gratuita de reajuste da pensão</a>.</p>
+<p>Sua pensão tem outro percentual? Use a <a href="ferramentas/reajuste-pensao-salario-minimo.html">calculadora gratuita de reajuste da pensão</a>. Ela é informativa e não dispensa a consulta jurídica.</p>
 <p>Quem paga deve ajustar o valor já no primeiro pagamento depois que o novo mínimo começar a valer. Pagar o valor antigo gera uma <strong>diferença em atraso</strong>, que pode ser cobrada depois, com correção.</p>
 
 <h2>Pensão em percentual do salário de quem paga</h2>

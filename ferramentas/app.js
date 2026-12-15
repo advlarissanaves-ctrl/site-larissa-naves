@@ -18,6 +18,27 @@
     });
   }
 
+  // Aviso obrigatório em todo resultado (pedido da Lary, 15/12/2026). Não remover.
+  const AVISO = '<p class="aviso-info"><strong>Resultado informativo, que não dispensa a consulta jurídica.</strong> ' +
+    'Ele se baseia só nas respostas e nos valores informados, pode não refletir todas as regras do seu caso e não é parecer, ' +
+    'orientação jurídica nem garantia de resultado. Antes de decidir, pagar, cobrar ou assinar, consulte uma advogada ou um advogado.</p>';
+
+  function mostrar(box, html) {
+    box.innerHTML = html + AVISO;
+    box.classList.remove('hidden');
+  }
+
+  function pedirDados(box, texto) {
+    mostrar(box, `<span class="badge-status badge-warn">FALTAM DADOS PARA O CÁLCULO</span><p>${texto}</p>`);
+  }
+
+  const arred = (v) => Math.round((v + Number.EPSILON) * 100) / 100;
+
+  // Mudou alguma resposta: o resultado antigo some, para não ficar na tela nem no PDF com dados diferentes.
+  document.querySelectorAll('.view').forEach(v => v.addEventListener('input', () => {
+    v.querySelector('.result-box')?.classList.add('hidden');
+  }));
+
   // Navegação SPA por hash
   const views = document.querySelectorAll('.view');
   const navPills = document.querySelectorAll('.nav-pill');
@@ -86,14 +107,19 @@
     const rendaAlimentante = Math.max(0, parseFloat(document.getElementById('renda-alimentante').value) || 0);
     const qtdFilhos = Math.max(1, parseInt(document.getElementById('qtd-filhos').value, 10) || 1);
 
-    const somaRendas = rendaGuardiao + rendaAlimentante;
-    const propAlimentante = somaRendas > 0 ? (rendaAlimentante / somaRendas) : 0.5;
-    const contribuicaoProporcional = totalGastos * propAlimentante;
-    const percentualRenda = rendaAlimentante > 0 ? (contribuicaoProporcional / rendaAlimentante) * 100 : 0;
-
     const box = document.getElementById('resultado-pensao');
-    box.innerHTML = `
-      <span class="badge-status badge-ok">ESTIMATIVA EDUCATIVA CALCULADA</span>
+    if (totalGastos <= 0) return pedirDados(box, 'Informe pelo menos uma despesa mensal da criança ou do adolescente.');
+    if (document.getElementById('renda-guardiao').value === '' || rendaAlimentante <= 0) {
+      return pedirDados(box, 'Informe a renda dos dois. Se quem guarda a criança não tem renda, digite 0. Sem a renda de quem vai pagar, não dá para calcular a proporção.');
+    }
+
+    const propAlimentante = rendaAlimentante / (rendaGuardiao + rendaAlimentante);
+    const contribuicaoProporcional = arred(totalGastos * propAlimentante);
+    const percentualRenda = (contribuicaoProporcional / rendaAlimentante) * 100;
+    const umaCasa = (v) => v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+    mostrar(box, `
+      <span class="badge-status badge-warn">CONTA EDUCATIVA: NÃO É O VALOR DA PENSÃO</span>
       <h3>Resumo do Custo e Proporcionalidade (${qtdFilhos} ${qtdFilhos === 1 ? 'filho' : 'filhos'})</h3>
       <div class="kpi-grid">
         <div class="kpi">
@@ -101,24 +127,28 @@
           <span class="kpi-value">${formatBRL(totalGastos)}</span>
         </div>
         <div class="kpi">
-          <span class="kpi-label">Proporção estimada de quem paga (${(propAlimentante * 100).toFixed(0)}%)</span>
+          <span class="kpi-label">Parte de quem paga, na proporção das rendas (${umaCasa(propAlimentante * 100)}%)</span>
           <span class="kpi-value">${formatBRL(contribuicaoProporcional)}</span>
         </div>
         <div class="kpi">
-          <span class="kpi-label">Impacto na renda de quem paga</span>
-          <span class="kpi-value">${percentualRenda.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</span>
+          <span class="kpi-label">Quanto isso representa da renda de quem paga</span>
+          <span class="kpi-value">${umaCasa(percentualRenda)}%</span>
         </div>
       </div>
+      ${contribuicaoProporcional > rendaAlimentante ? '<p><strong>Atenção:</strong> a conta passou da renda de quem paga. Confira os valores: a pensão também é limitada pelo que a pessoa pode pagar.</p>' : ''}
       <p>
-        <strong>Como a Justiça analisa:</strong> Não existe percentual fixo em lei. O juiz avalia o binômio
-        <strong>necessidade da criança × possibilidade financeira de cada genitor</strong> (além dos cuidados diários
-        de quem fica com a guarda).
+        <strong>O que esta conta faz:</strong> soma as despesas informadas e divide o total na proporção das duas rendas.
+        É um exercício para organizar os números, e o valor que o juiz fixa <strong>pode ser bem diferente, para mais ou para menos</strong>.
+      </p>
+      <p>
+        <strong>Como a Justiça analisa:</strong> a lei não traz percentual fixo. A pensão é fixada na proporção das
+        <strong>necessidades de quem recebe e dos recursos de quem paga</strong> (art. 1.694, § 1º, do Código Civil),
+        conforme as provas de cada caso. Os cuidados diários com a criança também podem ser considerados.
       </p>
       <ul class="result-list">
         ${itens.map(i => `<li><strong>${i.label}:</strong> ${formatBRL(i.val)}</li>`).join('')}
       </ul>
-    `;
-    box.classList.remove('hidden');
+    `);
   });
 
   // =========================================================
@@ -132,47 +162,65 @@
     const temFilhosAnt = data.get('r3') === 'sim';
     const riscoDivida = data.get('r4') === 'sim';
     const querDividir = data.get('r5') === 'sim';
-    const tipoRelacao = data.get('r6');
+    const uniao = data.get('r6') === 'uniao';
+    const mais70 = data.get('r7') === 'sim';
+    const suspensiva = data.get('r8') === 'sim';
 
+    // Conferido no Planalto em 15/12/2026: Código Civil, arts. 1.523, 1.639 a 1.641, 1.643, 1.644, 1.653, 1.657, 1.659, 1.660, 1.687, 1.723, 1.725, 1.829 e 1.845.
     let titulo = 'Comunhão Parcial de Bens';
-    let badge = 'REGIME LEGAL PADRÃO';
-    let resumo = 'Tudo o que for adquirido de forma onerosa durante a relação pertence aos dois (50%/50%), enquanto bens anteriores e heranças ficam particulares.';
+    let badge = 'REGIME QUE VALE QUANDO NÃO HÁ ESCOLHA';
+    let resumo = 'Em regra, o que for comprado durante a relação pertence aos dois. Ficam de fora, entre outros, os bens que cada um já tinha e os recebidos por herança ou doação (arts. 1.659 e 1.660 do Código Civil).';
     const pontos = [];
 
-    if (!querDividir || temEmpresa || riscoDivida) {
+    if (mais70 || (suspensiva && !uniao)) {
+      titulo = 'Separação Obrigatória de Bens';
+      badge = 'ATENÇÃO: A LEI PODE IMPOR O REGIME';
+      resumo = 'Pelas respostas, pode se aplicar a separação obrigatória de bens, prevista no art. 1.641 do Código Civil. Antes de escolher outro regime, é preciso tratar da situação que gera essa regra, como explicado abaixo.';
+    } else if (!querDividir) {
       titulo = 'Separação Convencional (Total) de Bens';
-      badge = 'PROTEÇÃO PATRIMONIAL REFORÇADA';
-      resumo = 'Cada um mantém administração e propriedade exclusiva do que já tem e do que adquirir no futuro — protegendo patrimônio pessoal contra riscos empresariais e dívidas do outro.';
+      badge = 'REGIME COM PATRIMÔNIOS SEPARADOS';
+      resumo = 'Cada um continua dono e administrador do que já tem e do que adquirir em seu nome (art. 1.687 do Código Civil). Em contrapartida, o que um comprar sozinho, em regra, não será dividido com o outro.';
+    } else if (temEmpresa || riscoDivida) {
+      titulo = 'Comunhão Parcial ou Separação Convencional';
+      badge = 'DOIS CAMINHOS PARA COMPARAR';
+      resumo = 'Vocês querem dividir o que for adquirido, o que combina com a Comunhão Parcial. Mas há empresa ou risco de dívidas, e a Separação Convencional pode reduzir essa exposição, com a desvantagem de não dividir automaticamente os bens. A escolha depende da análise do caso.';
     } else if (temBens || temFilhosAnt) {
-      titulo = 'Comunhão Parcial com Pacto / Escritura Estratégica';
+      titulo = 'Comunhão Parcial, com atenção ao que já existe';
       badge = 'ATENÇÃO A BENS E HERDEIROS';
-      resumo = 'A Comunhão Parcial separa o que veio antes, mas frutos, rendimentos (como aluguéis de imóveis antigos) e valorizações podem gerar discussão sem um Pacto Antenupcial ou Escritura bem redigida.';
+      resumo = 'A Comunhão Parcial separa, em regra, o que veio antes. Porém, os rendimentos desses bens durante a relação (como aluguéis) e as benfeitorias feitas neles entram na comunhão (art. 1.660, IV e V, do Código Civil). Um pacto ou contrato bem redigido pode tratar desses pontos.';
     }
 
-    if (tipoRelacao === 'casamento' && titulo !== 'Comunhão Parcial de Bens') {
-      pontos.push('Exige <strong>Pacto Antenupcial</strong> lavrado em Cartório de Notas antes do casamento civil.');
+    if (mais70) {
+      pontos.push('Para pessoa com mais de 70 anos, o Código Civil prevê a separação obrigatória (art. 1.641, II), mas o STF decidiu que o casal pode afastá-la por vontade expressa em <strong>escritura pública</strong>, no casamento e na união estável (Tema 1.236).');
     }
-    if (tipoRelacao === 'uniao') {
-      pontos.push('Na União Estável, sem contrato escrito entre os companheiros, aplica-se a <strong>Comunhão Parcial de Bens</strong> (art. 1.725 do Código Civil). Fazer o contrato por escritura pública em cartório dá mais segurança.');
+    if (suspensiva && !uniao) {
+      pontos.push('Divórcio sem partilha decidida, ou viuvez com filhos do falecido e sem inventário e partilha, são causas suspensivas do casamento (art. 1.523). Quem casa assim fica na separação obrigatória (art. 1.641, I), salvo se o juiz afastar a restrição por não haver prejuízo.');
+    }
+    if (suspensiva && uniao) {
+      pontos.push('Partilha ou inventário pendente de relação anterior pode gerar discussão sobre o regime e misturar patrimônios. Esse ponto precisa de análise antes do contrato de união estável.');
+    }
+    if (!uniao) {
+      pontos.push('No casamento, escolher regime diferente da Comunhão Parcial exige <strong>pacto antenupcial por escritura pública</strong>, feito antes do casamento (arts. 1.640, parágrafo único, e 1.653). Para valer perante terceiros, ele precisa ser registrado no Registro de Imóveis (art. 1.657).');
+    } else {
+      pontos.push('Na união estável, sem contrato escrito entre os companheiros, aplica-se, no que couber, a <strong>Comunhão Parcial de Bens</strong> (art. 1.725 do Código Civil). Morar junto não é, sozinho, o que define a união estável: a lei exige convivência pública, contínua e duradoura, com objetivo de constituir família (art. 1.723).');
     }
     if (temEmpresa || riscoDivida) {
-      pontos.push('Se há CNPJ/sociedade, a Separação Convencional reduz o risco de bloqueio judicial atingir o patrimônio do outro cônjuge.');
+      pontos.push('A Separação Convencional pode reduzir o risco de dívidas de um atingirem os bens do outro, mas <strong>não é proteção absoluta</strong>. As dívidas feitas para as despesas da casa, por exemplo, obrigam os dois (arts. 1.643 e 1.644).');
     }
     if (temFilhosAnt) {
-      pontos.push('Havendo filhos de outro relacionamento, o regime de bens impacta diretamente a divisão da herança (sucessão) no futuro.');
+      pontos.push('Havendo filhos de outro relacionamento, o regime de bens influencia a divisão da herança (art. 1.829).');
     }
-    pontos.push('Mesmo na Separação Convencional, o cônjuge continua sendo herdeiro necessário (art. 1.845 do Código Civil) e, em regra, herda junto com os filhos. O planejamento sucessório organiza a parte disponível da herança, mas não retira a legítima (art. 1.846).');
+    pontos.push('Regime de bens não é o mesmo que herança. Mesmo na Separação Convencional, o cônjuge é herdeiro necessário (art. 1.845) e, em regra, herda junto com os filhos.' + (uniao ? ' Para quem vive em união estável, os direitos na herança têm pontos discutidos na Justiça e precisam de análise própria.' : ''));
+    pontos.push('A lei prevê ainda a Comunhão Universal e a Participação Final nos Aquestos, que este simulador não avalia.');
 
-    const box = document.getElementById('resultado-regime');
-    box.innerHTML = `
+    mostrar(document.getElementById('resultado-regime'), `
       <span class="badge-status badge-warn">${badge}</span>
-      <h3>Cenário indicado para análise: ${titulo}</h3>
+      <h3>Ponto de partida para a consulta: ${titulo}</h3>
       <p>${resumo}</p>
       <ul class="result-list">
         ${pontos.map(p => `<li>${p}</li>`).join('')}
       </ul>
-    `;
-    box.classList.remove('hidden');
+    `);
   });
 
   // =========================================================
@@ -188,58 +236,69 @@
 
     const obito = new Date(`${dataObitoStr}T00:00:00`);
     const hoje = new Date();
-    const diffDias = Math.floor((hoje - obito) / (1000 * 60 * 60 * 24));
-    // Art. 611 do CPC: instaurar o inventário em até 2 (dois) meses da abertura da sucessão (data do óbito)
-    const limite = new Date(obito);
-    limite.setMonth(limite.getMonth() + 2);
     const hojeZero = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
-    const prazoRestante = Math.round((limite - hojeZero) / (1000 * 60 * 60 * 24));
+    const DIA = 1000 * 60 * 60 * 24;
+    const diffDias = Math.round((hojeZero - obito) / DIA);
+    const box = document.getElementById('resultado-inventario');
+    if (Number.isNaN(obito.getTime()) || diffDias < 0) {
+      return pedirDados(box, 'A data do falecimento está em branco ou no futuro. Confira a data na certidão de óbito.');
+    }
+
+    // Art. 611 do CPC: 2 meses da abertura da sucessão (data do óbito).
+    // Art. 132, § 3º, do Código Civil: o prazo em meses vence no dia de igual número ou, se ele não existir, no dia
+    // seguinte (óbito em 31/12 vence em 1º/03). Não somamos prorrogação por feriado ou fim de semana, por cautela.
+    let limite = new Date(obito.getFullYear(), obito.getMonth() + 2, obito.getDate());
+    if (limite.getDate() !== obito.getDate()) limite = new Date(limite.getFullYear(), limite.getMonth(), 1);
+    const prazoRestante = Math.round((limite - hojeZero) / DIA);
+    const limiteTxt = limite.toLocaleDateString('pt-BR');
+    const limite60Txt = new Date(obito.getFullYear(), obito.getMonth(), obito.getDate() + 60).toLocaleDateString('pt-BR');
+    const regraAntiga = obito < new Date(2016, 2, 18); // vigência do CPC/2015
 
     let prazoHtml = '';
-    if (diffDias < 0) {
-      prazoHtml = '<span class="badge-status badge-warn">DATA FUTURA INFORMADA</span>';
+    if (regraAntiga) {
+      prazoHtml = '<span class="badge-status badge-high">FALECIMENTO ANTERIOR AO CPC ATUAL: PRAZO A CONFERIR COM ADVOGADA</span>';
     } else if (prazoRestante >= 0) {
-      prazoHtml = `<span class="badge-status badge-ok">DENTRO DO PRAZO LEGAL — ${prazoRestante === 0 ? 'ÚLTIMO DIA DO PRAZO' : `RESTA${prazoRestante === 1 ? '' : 'M'} ${prazoRestante} DIA${prazoRestante === 1 ? '' : 'S'}`} (prazo de 2 meses)</span>`;
+      prazoHtml = `<span class="badge-status badge-ok">PRAZO DO CPC ATÉ ${limiteTxt} — ${prazoRestante === 0 ? 'ÚLTIMO DIA' : `RESTA${prazoRestante === 1 ? '' : 'M'} ${prazoRestante} DIA${prazoRestante === 1 ? '' : 'S'}`}</span>`;
     } else {
-      prazoHtml = `<span class="badge-status badge-high">PRAZO DE 2 MESES ULTRAPASSADO HÁ ${Math.abs(prazoRestante)} DIA${Math.abs(prazoRestante) === 1 ? '' : 'S'} (VERIFIQUE A MULTA DO ITCMD NO SEU ESTADO)</span>`;
+      prazoHtml = `<span class="badge-status badge-high">PRAZO DE 2 MESES VENCIDO EM ${limiteTxt}, HÁ ${Math.abs(prazoRestante)} DIA${Math.abs(prazoRestante) === 1 ? '' : 'S'} (VERIFIQUE A MULTA DO SEU ESTADO)</span>`;
     }
 
     let via = 'Inventário Extrajudicial (em Cartório)';
-    let viaDesc = 'Quando todos os herdeiros são maiores, capazes e estão de acordo, o inventário pode ser feito em Cartório, com advogada, de forma bem mais rápida.';
+    let viaDesc = 'Quando todos os herdeiros são maiores, capazes e estão de acordo, o inventário pode ser feito em Cartório, com a assistência obrigatória de advogada ou advogado (art. 610, §§ 1º e 2º, do CPC). Costuma ser mais rápido.';
     if (!acordo) {
       via = 'Inventário Judicial';
-      viaDesc = 'Como há divergência entre os herdeiros, o inventário precisa tramitar na Justiça.';
+      viaDesc = 'Como há divergência entre os herdeiros, o inventário precisa tramitar na Justiça. Se houver acordo depois, a via pode ser reavaliada.';
     } else if (testamento) {
       via = 'Cartório possível, após autorização do juiz';
-      viaDesc = 'Com testamento, o inventário pode ser feito em Cartório se todos estiverem de acordo e representados por advogado, depois que o juiz autorizar na ação de abertura e cumprimento do testamento (Resolução CNJ 35/2007, art. 12-B, incluído pela Resolução 571/2024).'
+      viaDesc = 'Se houver testamento, o inventário pode ser feito em Cartório se todos estiverem de acordo e representados por advogado, depois que o juiz autorizar, em sentença definitiva, na ação de abertura e cumprimento do testamento (Resolução CNJ 35/2007, art. 12-B, incluído pela Resolução 571/2024).'
         + (menores ? ' Havendo herdeiro menor ou incapaz, valem também as exigências do art. 12-A (parte paga em fração de cada bem e concordância do Ministério Público).' : '');
     } else if (menores) {
       via = 'Cartório possível, com manifestação do Ministério Público';
       viaDesc = 'Desde 2024, o inventário com herdeiro menor ou incapaz pode ser feito em Cartório, se a parte dele for paga em fração de cada bem e o Ministério Público concordar (Resolução CNJ 35/2007, art. 12-A, incluído pela Resolução 571/2024). Se houver impugnação, o caso vai ao juiz.';
     }
 
-    const box = document.getElementById('resultado-inventario');
-    box.innerHTML = `
+    mostrar(box, `
       ${prazoHtml}
       <h3>Via provável: ${via}</h3>
       <p>${viaDesc}</p>
       <div class="kpi-grid">
-        <div class="kpi">
-          <span class="kpi-label">Patrimônio informado</span>
+        ${valor > 0 ? `<div class="kpi">
+          <span class="kpi-label">Patrimônio informado (não altera o prazo nem a via)</span>
           <span class="kpi-value">${formatBRL(valor)}</span>
-        </div>
+        </div>` : ''}
         <div class="kpi">
           <span class="kpi-label">Dias desde o falecimento</span>
-          <span class="kpi-value">${diffDias >= 0 ? diffDias : 0} dias</span>
+          <span class="kpi-value">${diffDias} ${diffDias === 1 ? 'dia' : 'dias'}</span>
         </div>
       </div>
       <ul class="result-list">
         <li><strong>Prazo legal (art. 611 do CPC):</strong> o inventário deve ser instaurado em até 2 (dois) meses a contar do falecimento. O CPC não prevê multa: a multa pelo atraso, quando existe, está na lei do ITCMD de cada estado.</li>
-        <li><strong>Custos envolvidos:</strong> Imposto estadual (ITCMD), taxas de cartório ou custas judiciais, certidões atualizadas e honorários advocatícios. A alíquota do ITCMD e a multa por atraso variam de estado para estado e mudam com frequência: a regra vigente é conferida no seu caso.</li>
+        <li><strong>Cuidado com o prazo do estado:</strong> ele pode ser contado de outro jeito. Em São Paulo, por exemplo, a regra do imposto fala em 60 dias, que podem acabar antes dos 2 meses${regraAntiga ? '' : ` (neste caso, 60 dias vão até ${limite60Txt})`}. Na dúvida, não deixe para os últimos dias. Esta conta não considera feriados, fins de semana nem recesso.</li>
+        <li><strong>Custos envolvidos:</strong> Imposto estadual (ITCMD), taxas de cartório ou custas judiciais, certidões atualizadas e honorários advocatícios. A alíquota do ITCMD e a multa por atraso variam de estado para estado e mudam com frequência: a regra vigente precisa ser conferida no seu caso.</li>
+        <li><strong>O que pode mudar a via:</strong> testamento descoberto depois, herdeiro que ainda vai nascer, união estável não reconhecida, bens no exterior ou herdeiro não localizado, por exemplo.</li>
         <li><strong>Dica prática:</strong> Mesmo sem todo o dinheiro do imposto hoje, é possível dar início ao inventário dentro do prazo. No Cartório, a escritura não depende mais do pagamento prévio do ITCMD (Resolução CNJ 35/2007, art. 15, com redação da Resolução 695/2026), mas o imposto continua devido conforme a lei do estado.</li>
       </ul>
-    `;
-    box.classList.remove('hidden');
+    `);
   });
 
   // =========================================================
@@ -249,32 +308,30 @@
     e.preventDefault();
     const marcados = document.querySelectorAll('#form-violencia input[name="vp"]:checked').length;
 
-    let badge = '<span class="badge-status badge-ok">NENHUM SINAL MARCADO</span>';
-    let titulo = 'Sem sinais evidentes marcados nesta triagem';
-    let texto = 'Mesmo sem sinais marcados, manter independência financeira, cópia de documentos e transparência patrimonial é sempre recomendado.';
+    let badge = '<span class="badge-status badge-warn">NENHUM SINAL MARCADO</span>';
+    let titulo = 'Nenhum item da lista foi marcado';
+    let texto = 'Isso não quer dizer que não exista violência: a lista é curta e não cobre todas as situações. Se algo incomoda ou assusta você, procure ajuda. Manter independência financeira, cópia de documentos e transparência patrimonial é sempre recomendado.';
 
     if (marcados >= 1 && marcados <= 2) {
-      badge = '<span class="badge-status badge-warn">SINAL DE ALERTA MODERADO (' + marcados + ' sinais)</span>';
-      titulo = 'Atenção: há indícios que merecem cuidado';
-      texto = 'Pequenos controles financeiros ou falta de transparência sobre bens costumam se agravar em momentos de crise conjugal. Documente movimentações e busque orientação sigilosa.';
+      badge = '<span class="badge-status badge-high">SINAL DE ALERTA (' + marcados + (marcados === 1 ? ' item marcado' : ' itens marcados') + ')</span>';
+      titulo = 'Atenção: um único item já pode ser grave';
+      texto = 'A quantidade de itens não mede a gravidade. Dependendo do que aconteceu, uma única conduta, como reter dinheiro ou documentos, pode configurar violência patrimonial (Lei Maria da Penha, art. 7º, IV). Busque orientação.';
     } else if (marcados >= 3) {
-      badge = '<span class="badge-status badge-high">ALERTA ALTO DE VIOLÊNCIA PATRIMONIAL (' + marcados + ' sinais)</span>';
-      titulo = 'Forte indício de Violência Patrimonial (Art. 7º, IV, Lei Maria da Penha)';
-      texto = 'Reter salário, destruir documentos, fazer dívidas no seu nome ou ocultar bens comuns pode configurar violência patrimonial, uma forma de violência doméstica e familiar prevista na Lei Maria da Penha (art. 7º, IV), mesmo sem agressão física. Isso permite pedir medidas urgentes de proteção do patrimônio.';
+      badge = '<span class="badge-status badge-high">SINAL DE ALERTA REFORÇADO (' + marcados + ' itens marcados)</span>';
+      titulo = 'Vários sinais que podem indicar violência patrimonial';
+      texto = 'Reter salário, destruir documentos, fazer dívidas no seu nome ou ocultar bens comuns pode configurar violência patrimonial, uma forma de violência doméstica e familiar prevista na Lei Maria da Penha (art. 7º, IV), mesmo sem agressão física. Só a análise do caso confirma se houve violência e quais medidas cabem.';
     }
 
-    const box = document.getElementById('resultado-violencia');
-    box.innerHTML = `
+    mostrar(document.getElementById('resultado-violencia'), `
       ${badge}
       <h3>${titulo}</h3>
       <p>${texto}</p>
       <ul class="result-list">
-        <li><strong>O que a lei protege:</strong> É possível pedir ao juiz, com urgência, a restituição de bens, a proibição temporária de vender ou alugar bens comuns, a suspensão de procurações, entre outras medidas (Lei Maria da Penha, art. 24), além de alimentos provisionais.</li>
-        <li><strong>Como se resguardar hoje:</strong> Guarde fotos/prints de extratos, contratos, matrículas de imóveis e boletins de ocorrência se houver retenção de documentos.</li>
+        <li><strong>O que a lei protege:</strong> É possível pedir ao juiz, com urgência, a restituição de bens, a proibição temporária de vender ou alugar bens comuns, a suspensão de procurações, entre outras medidas (Lei Maria da Penha, art. 24), além de alimentos provisionais ou provisórios (art. 22, V). Quem decide é o juiz, conforme o caso.</li>
+        <li><strong>Como se resguardar hoje:</strong> Se for seguro para você, guarde fotos/prints de extratos, contratos, matrículas de imóveis e boletins de ocorrência se houver retenção de documentos.</li>
         <li><strong>Canais de emergência:</strong> Ligue <strong>180</strong> (Central da Mulher) ou <strong>190</strong> em caso de risco imediato.</li>
       </ul>
-    `;
-    box.classList.remove('hidden');
+    `);
   });
 
   // =========================================================
@@ -322,7 +379,7 @@
     if (empresa) {
       patrimonioDocs.push(
         'Contrato Social e última alteração contratual (ou certificado MEI)',
-        'Balanço patrimonial / faturamento recente e declaração de IRPJ'
+        'Balanço patrimonial, faturamento recente e declarações fiscais da empresa (no MEI, a declaração anual)'
       );
     }
     if (tipo === 'pensao' || tipo === 'divorcio' || tipo === 'uniao') {
@@ -337,22 +394,21 @@
       'Relação de contas bancárias conjuntas ou bens com risco de venda imediata'
     ] : [];
 
-    const box = document.getElementById('resultado-checklist');
-    box.innerHTML = `
+    let n = 1;
+    mostrar(document.getElementById('resultado-checklist'), `
       <span class="badge-status badge-ok">CHECKLIST GERADO PARA IMPRESSÃO / PDF</span>
       <h3>Documentos para: ${titulos[tipo]}</h3>
-      <p>Organize o que já tiver em mãos (não precisa ter 100% para fazer a primeira orientação jurídica).</p>
+      <p>Organize o que já tiver em mãos (não precisa ter 100% para fazer a primeira orientação jurídica). A lista traz os documentos mais pedidos: o cartório, o juiz ou a advogada podem pedir outros.</p>
 
-      <h4 style="margin-top:16px;">1. Documentos Pessoais e Básicos</h4>
+      <h4 style="margin-top:16px;">${n++}. Documentos Pessoais e Básicos</h4>
       <ul class="result-list">${pessoais.map(d => `<li>☐ ${d}</li>`).join('')}</ul>
 
-      ${filhosDocs.length ? `<h4 style="margin-top:16px;">2. Sobre os Filhos</h4><ul class="result-list">${filhosDocs.map(d => `<li>☐ ${d}</li>`).join('')}</ul>` : ''}
+      ${filhosDocs.length ? `<h4 style="margin-top:16px;">${n++}. Sobre os Filhos</h4><ul class="result-list">${filhosDocs.map(d => `<li>☐ ${d}</li>`).join('')}</ul>` : ''}
 
-      ${patrimonioDocs.length ? `<h4 style="margin-top:16px;">3. Patrimônio e Renda</h4><ul class="result-list">${patrimonioDocs.map(d => `<li>☐ ${d}</li>`).join('')}</ul>` : ''}
+      ${patrimonioDocs.length ? `<h4 style="margin-top:16px;">${n++}. Patrimônio e Renda</h4><ul class="result-list">${patrimonioDocs.map(d => `<li>☐ ${d}</li>`).join('')}</ul>` : ''}
 
-      ${urgenciaDocs.length ? `<h4 style="margin-top:16px;">4. Provas de Urgência / Proteção</h4><ul class="result-list">${urgenciaDocs.map(d => `<li>☐ ${d}</li>`).join('')}</ul>` : ''}
-    `;
-    box.classList.remove('hidden');
+      ${urgenciaDocs.length ? `<h4 style="margin-top:16px;">${n++}. Provas de Urgência / Proteção</h4><ul class="result-list">${urgenciaDocs.map(d => `<li>☐ ${d}</li>`).join('')}</ul>` : ''}
+    `);
   });
 
   // =========================================================
@@ -385,7 +441,9 @@
     const pago = Math.max(0, parseFloat(pagoStr) || 0);
     const meses = Math.max(0, parseInt(document.getElementById('rj-meses').value, 10) || 0);
 
-    const r2 = (v) => Math.round(v * 100) / 100;
+    const r2 = arred;
+    const box = document.getElementById('resultado-reajuste');
+    if (pct <= 0 || smAtual <= 0 || smNovo <= 0) return pedirDados(box, 'Informe o percentual da pensão e os dois valores do salário mínimo.');
     const valorAtual = r2(smAtual * pct / 100);
     const valorNovo = r2(smNovo * pct / 100);
     const aumento = r2(valorNovo - valorAtual);
@@ -399,17 +457,17 @@
         difHtml = `
         <div class="kpi-grid">
           <div class="kpi"><span class="kpi-label">Diferença por mês</span><span class="kpi-value">${formatBRL(dif)}</span></div>
-          ${meses > 0 ? `<div class="kpi"><span class="kpi-label">Diferença em ${meses} ${meses === 1 ? 'mês' : 'meses'}</span><span class="kpi-value">${formatBRL(dif * meses)}</span></div>` : ''}
+          ${meses > 0 ? `<div class="kpi"><span class="kpi-label">Diferença em ${meses} ${meses === 1 ? 'mês' : 'meses'}</span><span class="kpi-value">${formatBRL(r2(dif * meses))}</span></div>` : ''}
         </div>
-        <p>O valor pago (${formatBRL(pago)}) está abaixo do valor reajustado. A diferença de cada mês fica em atraso e pode ser cobrada. ${meses > 0 ? 'O total acima é a soma simples das diferenças, sem correção monetária e sem juros.' : 'Informe há quantos meses isso acontece para ver o total.'}</p>`;
+        <p>O valor pago (${formatBRL(pago)}) está abaixo do valor reajustado. Se a pensão foi mesmo fixada assim, a diferença de cada mês fica em atraso e pode ser cobrada. ${meses > 0 ? 'O total acima é a soma simples das diferenças, sem correção monetária, sem juros e sem 13º. Ele supõe que todos os meses são posteriores ao reajuste e usam o mesmo salário mínimo.' : 'Informe há quantos meses isso acontece para ver o total.'}</p>`;
       } else {
         difHtml = `<p>O valor pago (${formatBRL(pago)}) já cobre o valor reajustado.</p>`;
       }
     }
 
-    const box = document.getElementById('resultado-reajuste');
-    box.innerHTML = `
-      <span class="badge-status ${SM.novoOficial ? 'badge-ok' : 'badge-warn'}">${SM.novoOficial ? 'CÁLCULO COM O SALÁRIO MÍNIMO OFICIAL' : `CÁLCULO COM A PREVISÃO DO SALÁRIO MÍNIMO DE ${SM.novoAno}`}</span>
+    const editado = smAtual !== SM.atual || smNovo !== SM.novo;
+    mostrar(box, `
+      <span class="badge-status ${SM.novoOficial && !editado ? 'badge-ok' : 'badge-warn'}">${editado ? 'CÁLCULO COM VALORES DE SALÁRIO MÍNIMO DIGITADOS POR VOCÊ' : SM.novoOficial ? 'CÁLCULO COM O SALÁRIO MÍNIMO OFICIAL' : `CÁLCULO COM A PREVISÃO DO SALÁRIO MÍNIMO DE ${SM.novoAno}`}</span>
       <h3>Pensão de ${pctTxt}% do salário mínimo</h3>
       <div class="kpi-grid">
         <div class="kpi"><span class="kpi-label">Valor com o salário mínimo de ${SM.atualAno}</span><span class="kpi-value">${formatBRL(valorAtual)}</span></div>
@@ -418,11 +476,11 @@
       </div>
       ${difHtml}
       <ul class="result-list">
-        <li><strong>Quando vale:</strong> o novo valor é devido a partir de quando o novo salário mínimo entra em vigor (em regra, 1º de janeiro), sem precisar de nova ação.</li>
+        <li><strong>Quando vale:</strong> o novo valor é devido a partir de quando o novo salário mínimo entra em vigor (em regra, 1º de janeiro), sem precisar de nova ação, salvo se a decisão ou o acordo disser outra coisa.</li>${SM.novoOficial ? '' : `
+        <li><strong>Ainda é previsão:</strong> o salário mínimo de ${SM.novoAno} só fica definido com o decreto. Não pague nem cobre com base neste valor antes disso.</li>`}
         <li><strong>Atenção:</strong> este cálculo só vale para pensão fixada em <strong>percentual do salário mínimo</strong>. Se foi fixada em valor fixo em reais ou em percentual do salário de quem paga, a atualização segue outra regra.</li>
         <li><strong>Guarde as provas:</strong> a decisão ou o acordo que fixou a pensão e os comprovantes de pagamento de cada mês.</li>
       </ul>
-    `;
-    box.classList.remove('hidden');
+    `);
   });
 })();

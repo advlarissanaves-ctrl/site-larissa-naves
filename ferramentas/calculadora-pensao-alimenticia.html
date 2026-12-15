@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#2E1D17" />
   <link rel="preload" href="../assets/ln/fonts/CormorantGaramond.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="../assets/ln/fonts/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261205" />
+  <link rel="stylesheet" href="styles.css?v=20261215" />
   <script src="../js/analytics.js?v=20261206"></script>
   <meta name="keywords" content="calculadora pensão alimentícia, calcular pensão alimentícia, custo mensal filho, valor pensão alimentícia, advogada de família Belém" />
   <link rel="canonical" href="https://larissanavesadvocacia.com.br/ferramentas/calculadora-pensao-alimenticia.html" />
@@ -61,13 +61,18 @@
       </div>
     </div>
 
+    <div class="aviso-topo" role="note">
+      <strong>Ferramentas informativas, que não dispensam a consulta jurídica.</strong>
+      Os resultados são estimativas gerais, feitas só com o que você informa. Não são parecer, orientação jurídica nem garantia de resultado.
+    </div>
+
     <!-- ==================== VIEW: INÍCIO (HUB) ==================== -->
     <section id="view-inicio" class="view active">
       <div class="hero-card">
         <span class="eyebrow">PORTAL INFORMATIVO GRATUITO</span>
         <h1>Informação também é <em>proteção.</em></h1>
         <p class="hero-lead">
-          Ferramentas práticas, anônimas e gratuitas para você organizar números, documentos e cenários
+          Ferramentas práticas, informativas e gratuitas para você organizar números, documentos e cenários
           antes de tomar decisões importantes sobre família, filhos e patrimônio.
         </p>
         <div class="hero-quote">“Mulher informada não aceita migalhas.”</div>
@@ -84,7 +89,7 @@
         <article class="tool-card" data-open="regime">
           <div class="tool-badge">02 · SIMULADOR</div>
           <h2>Regime de Bens e <em>Pacto</em></h2>
-          <p>Responda 6 perguntas sobre seu momento de vida e compare os regimes de bens e a necessidade de Pacto Antenupcial.</p>
+          <p>Responda 8 perguntas sobre seu momento de vida e veja pontos para comparar os regimes de bens e o Pacto Antenupcial.</p>
           <span class="tool-link">Fazer simulação →</span>
         </article>
 
@@ -96,16 +101,16 @@
         </article>
 
         <article class="tool-card" data-open="violencia">
-          <div class="tool-badge">04 · TERMÔMETRO ANÔNIMO</div>
+          <div class="tool-badge">04 · TERMÔMETRO</div>
           <h2>Violência <em>Patrimonial</em></h2>
-          <p>Avaliação sigilosa no seu navegador para identificar sinais de controle financeiro, ocultação de bens ou abuso patrimonial.</p>
+          <p>Autoavaliação informativa, feita no seu navegador, sobre sinais de controle financeiro, ocultação de bens ou abuso patrimonial.</p>
           <span class="tool-link">Iniciar avaliação →</span>
         </article>
 
         <article class="tool-card" data-open="checklist">
           <div class="tool-badge">05 · GERADOR DE PDF</div>
           <h2>Checklist de Documentos para <em>Divórcio, Guarda, Pensão ou Inventário</em></h2>
-          <p>Marque a sua situação e gere na hora uma lista personalizada em PDF com os documentos exatos para reunir.</p>
+          <p>Marque a sua situação e gere na hora uma lista personalizada em PDF com os documentos mais pedidos.</p>
           <span class="tool-link">Gerar meu checklist →</span>
         </article>
 
@@ -123,7 +128,7 @@
       <div class="section-head no-print">
         <span class="eyebrow">FERRAMENTA 01 · CALCULADORA EDUCATIVA</span>
         <h1>Custo Real dos Filhos e <em>Pensão</em></h1>
-        <p class="subtitle">Preencha os gastos mensais reais para visualizar o custo total e a proporção entre os pais (binômio necessidade × possibilidade).</p>
+        <p class="subtitle">Preencha os gastos mensais reais para visualizar o custo total e a divisão na proporção das rendas. O resultado não é o valor da pensão, que depende da análise de cada caso.</p>
       </div>
 
       <div class="card">
@@ -131,27 +136,27 @@
         <div class="form-grid">
           <label class="field">
             <span>Alimentação e supermercado (R$)</span>
-            <input type="number" min="0" step="10" class="expense-input" data-label="Alimentação" value="600" />
+            <input type="number" min="0" step="10" class="expense-input" data-label="Alimentação" placeholder="Ex.: 600" />
           </label>
           <label class="field">
             <span>Escola, creche, material e reforço (R$)</span>
-            <input type="number" min="0" step="10" class="expense-input" data-label="Educação" value="800" />
+            <input type="number" min="0" step="10" class="expense-input" data-label="Educação" placeholder="Ex.: 800" />
           </label>
           <label class="field">
             <span>Plano de saúde, farmácia e terapias (R$)</span>
-            <input type="number" min="0" step="10" class="expense-input" data-label="Saúde" value="350" />
+            <input type="number" min="0" step="10" class="expense-input" data-label="Saúde" placeholder="Ex.: 350" />
           </label>
           <label class="field">
             <span>Moradia proporcional (água, luz, aluguel/cond.) (R$)</span>
-            <input type="number" min="0" step="10" class="expense-input" data-label="Moradia" value="500" />
+            <input type="number" min="0" step="10" class="expense-input" data-label="Moradia" placeholder="Ex.: 500" />
           </label>
           <label class="field">
             <span>Transporte escolar / deslocamento (R$)</span>
-            <input type="number" min="0" step="10" class="expense-input" data-label="Transporte" value="250" />
+            <input type="number" min="0" step="10" class="expense-input" data-label="Transporte" placeholder="Ex.: 250" />
           </label>
           <label class="field">
             <span>Vestuário, higiene e lazer (R$)</span>
-            <input type="number" min="0" step="10" class="expense-input" data-label="Vestuário e Lazer" value="300" />
+            <input type="number" min="0" step="10" class="expense-input" data-label="Vestuário e Lazer" placeholder="Ex.: 300" />
           </label>
         </div>
 
@@ -161,11 +166,11 @@
         <div class="form-grid">
           <label class="field">
             <span>Renda líquida de quem guarda a criança (R$)</span>
-            <input type="number" min="0" step="100" id="renda-guardiao" value="2500" />
+            <input type="number" min="0" step="100" id="renda-guardiao" placeholder="Ex.: 2500" />
           </label>
           <label class="field">
             <span>Renda líquida de quem pagará a pensão (R$)</span>
-            <input type="number" min="0" step="100" id="renda-alimentante" value="5000" />
+            <input type="number" min="0" step="100" id="renda-alimentante" placeholder="Ex.: 5000" />
           </label>
           <label class="field">
             <span>Quantidade de filhos nessa pensão</span>
@@ -187,7 +192,7 @@
       <div class="section-head no-print">
         <span class="eyebrow">FERRAMENTA 02 · SIMULADOR PATRIMONIAL</span>
         <h1>Regime de Bens e <em>Pacto Antenupcial</em></h1>
-        <p class="subtitle">Responda às perguntas abaixo para entender como cada regime protege o seu patrimônio no casamento ou na união estável.</p>
+        <p class="subtitle">Responda às perguntas abaixo para ver pontos de atenção sobre os regimes de bens no casamento ou na união estável.</p>
       </div>
 
       <div class="card">
@@ -236,12 +241,28 @@
             <p class="quiz-q">6. A relação será formalizada como:</p>
             <div class="radio-group">
               <label><input type="radio" name="r6" value="casamento" required /> Casamento civil</label>
-              <label><input type="radio" name="r6" value="uniao" /> União Estável (morar junto)</label>
+              <label><input type="radio" name="r6" value="uniao" /> União Estável</label>
+            </div>
+          </div>
+
+          <div class="quiz-item">
+            <p class="quiz-q">7. Algum dos dois tem mais de 70 anos?</p>
+            <div class="radio-group">
+              <label><input type="radio" name="r7" value="sim" required /> Sim</label>
+              <label><input type="radio" name="r7" value="nao" /> Não</label>
+            </div>
+          </div>
+
+          <div class="quiz-item">
+            <p class="quiz-q">8. Algum dos dois é divorciado sem a partilha dos bens decidida, ou viúvo com filhos do falecido e sem o inventário concluído?</p>
+            <div class="radio-group">
+              <label><input type="radio" name="r8" value="sim" required /> Sim</label>
+              <label><input type="radio" name="r8" value="nao" /> Não</label>
             </div>
           </div>
 
           <div class="actions-row no-print">
-            <button type="submit" class="btn btn-primary">Ver Análise dos Regimes</button>
+            <button type="submit" class="btn btn-primary">Ver Pontos de Atenção</button>
             <button type="button" class="btn btn-outline" onclick="window.print()">Salvar / Imprimir PDF</button>
           </div>
         </form>
@@ -288,7 +309,7 @@
             </label>
             <label class="field">
               <span>Valor aproximado do patrimônio (R$)</span>
-              <input type="number" id="inv-valor" min="0" step="1000" value="300000" />
+              <input type="number" id="inv-valor" min="0" step="1000" placeholder="Opcional" />
             </label>
           </div>
 
@@ -305,9 +326,9 @@
     <!-- ==================== VIEW 4: VIOLÊNCIA PATRIMONIAL ==================== -->
     <section id="view-violencia" class="view">
       <div class="section-head no-print">
-        <span class="eyebrow">FERRAMENTA 04 · AUTOAVALIAÇÃO 100% ANÔNIMA</span>
+        <span class="eyebrow">FERRAMENTA 04 · AUTOAVALIAÇÃO INFORMATIVA</span>
         <h1>Termômetro de <em>Violência Patrimonial</em></h1>
-        <p class="subtitle">Nenhuma resposta é salva ou enviada. Marque o que acontece na sua realidade para entender o que a Lei Maria da Penha protege.</p>
+        <p class="subtitle">Suas respostas não são salvas nem enviadas ao escritório. Como nas demais páginas, o site registra a visita (veja a <a href="../privacidade.html">política de privacidade</a>). Marque o que acontece na sua realidade para entender o que a Lei Maria da Penha protege. Em caso de risco imediato, ligue 190.</p>
       </div>
 
       <div class="card">
@@ -384,7 +405,7 @@
           <div class="form-grid">
             <label class="field">
               <span>Percentual do salário mínimo na decisão ou no acordo (%)</span>
-              <input type="number" id="rj-percentual" min="1" max="1000" step="0.01" value="30" required />
+              <input type="number" id="rj-percentual" min="1" max="1000" step="0.01" placeholder="Ex.: 30" required />
             </label>
           </div>
           <p class="field-hint">Exemplos: meio salário mínimo = 50%; um salário = 100%; um salário e meio = 150%.</p>
@@ -409,7 +430,7 @@
           <h3 class="card-title">3. O que está sendo pago (opcional)</h3>
           <div class="form-grid">
             <label class="field">
-              <span>Valor que o genitor está pagando por mês (R$)</span>
+              <span>Valor que está sendo pago por mês (R$)</span>
               <input type="number" id="rj-pago" min="0" step="0.01" placeholder="Deixe em branco se estiver em dia" />
             </label>
             <label class="field">
@@ -445,9 +466,10 @@
           Atendimento acolhedor e estratégico em Belém/PA e online para todo o Brasil.
         </p>
         <p class="oab-disclaimer">
-          Aviso Legal (Provimento 205/2021 CFOAB): As calculadoras e simuladores deste portal possuem caráter
-          meramente informativo e educativo. Os resultados são estimativas gerais e não substituem a análise
-          técnica individualizada de um caso concreto.
+          Aviso Legal (Provimento 205/2021 CFOAB): As ferramentas deste portal têm caráter meramente informativo e educativo e
+          <strong>não dispensam a consulta jurídica</strong>. Os resultados são estimativas gerais, não são garantia de
+          resultado e não substituem a análise individualizada do caso concreto. Leis, valores e entendimentos dos
+          tribunais podem mudar.
         </p>
       </div>
       <div class="oab-cta-action no-print">
@@ -463,7 +485,7 @@
     <div class="container footer-inner">
       <span>© 2026 Larissa Naves Advocacia · Dra. Larissa Naves · OAB/PA 36.540</span>
       <span><a href="../index.html">Página inicial</a> · <a href="../blog.html">Blog</a> · <a href="https://www.instagram.com/adv_larissanaves" target="_blank" rel="noopener">Instagram</a> · <a href="../privacidade.html">Privacidade</a></span>
-      <span class="footer-aviso">Ferramentas educativas e anônimas, que não substituem a consulta com advogada.</span>
+      <span class="footer-aviso">Ferramentas informativas, que não dispensam a consulta jurídica.</span>
     </div>
   </footer>
 
@@ -474,7 +496,7 @@
       }
     });
   </script>
-  <script src="app.js?v=20261215"></script>
+  <script src="app.js?v=20261215b"></script>
   <!-- Telemetria Anônima Sem Cookies — PennerServer Monitor -->
   <script>
     (function(){
