@@ -932,29 +932,32 @@ POSTS_NOVOS = [
     ),
     dict(
         arquivo="post__pensao-alimenticia-2027-salario-minimo.html",
-        title="Pensão alimentícia em 2027: o que muda com o novo salário mínimo | Larissa Naves",
+        title="Tabela de pensão alimentícia 2027: 25%, 30% e 35% do mínimo",
         titulo="Pensão alimentícia em 2027: o que muda com o novo salário mínimo",
-        desc="Pensão fixada em salário mínimo sobe em 2027. Veja a previsão de R$ 1.741, tabela com os novos valores e quando a pensão muda sozinha ou exige revisão.",
+        desc="Com o salário mínimo previsto de R$ 1.743, a pensão de 25% vai a R$ 435,75, a de 30% a R$ 522,90 e a de 35% a R$ 610,05. Veja a tabela e calcule grátis.",
         resumo="Quem paga ou recebe pensão em percentual do salário mínimo terá novo valor em janeiro. Veja a tabela e entenda quando a mudança é automática.",
         categoria="Pensão alimentícia",
         data="6 de dezembro de 2026",
+        atualizado="15 de dezembro de 2026", iso_mod="2026-12-15",
         msg="Olá, Dra. Larissa! Li o artigo sobre a pensão alimentícia em 2027 e gostaria de orientação sobre o meu caso.",
         corpo=f'''
 <p>Todo começo de ano, a mesma dúvida chega ao escritório: <strong>a pensão vai mudar com o novo salário mínimo?</strong> A resposta depende de como a pensão foi fixada na sentença ou no acordo. Neste artigo você entende cada situação e vê a tabela com os valores previstos para 2027.</p>
 
 <h2>Qual será o salário mínimo de 2027?</h2>
-<p>Em 2026 o salário mínimo é de <strong>R$ 1.621,00</strong> (Decreto nº 12.797/2025). Para 2027, o Projeto de Lei Orçamentária enviado pelo Governo Federal ao Congresso em 31 de agosto de 2026 prevê <strong>R$ 1.741,00</strong>, um aumento de cerca de 7,4%.</p>
-<div class="destaque"><p><strong>Atenção:</strong> R$ 1.741,00 ainda é uma <strong>previsão</strong>. O valor oficial sai por decreto, normalmente no fim de dezembro, e pode ser um pouco diferente. Este artigo será atualizado quando o decreto for publicado.</p></div>
+<p>Em 2026 o salário mínimo é de <strong>R$ 1.621,00</strong> (Decreto nº 12.797/2025). Para 2027, o Projeto de Lei Orçamentária enviado pelo Governo Federal ao Congresso em 31 de agosto de 2026 previa R$ 1.741,00. Com a inflação (INPC) de novembro, divulgada pelo IBGE em 11 de dezembro, a projeção passou para <strong>R$ 1.743,00</strong>, um aumento de cerca de 7,5%.</p>
+<div class="destaque"><p><strong>Atenção:</strong> R$ 1.743,00 ainda é uma <strong>previsão</strong>. O valor oficial sai por decreto, normalmente no fim de dezembro, e pode ser um pouco diferente. Este artigo será atualizado quando o decreto for publicado.</p></div>
 
 <h2>Pensão em percentual do salário mínimo: muda sozinha</h2>
 <p>Se a pensão foi fixada como um percentual do salário mínimo (por exemplo, "30% do salário mínimo"), o valor acompanha o novo mínimo <strong>a partir do mês em que ele entra em vigor</strong>, sem precisar de nova ação. Veja a comparação:</p>
-''' + tabela(["Pensão fixada em", "2026<br>(R$ 1.621)", "2027<br>(previsão R$ 1.741)", "A mais por mês"], [
-            ["20% do mínimo", "R$ 324,20", "R$ 348,20", "R$ 24,00"],
-            ["25% do mínimo", "R$ 405,25", "R$ 435,25", "R$ 30,00"],
-            ["30% do mínimo", "R$ 486,30", "R$ 522,30", "R$ 36,00"],
-            ["50% do mínimo", "R$ 810,50", "R$ 870,50", "R$ 60,00"],
-            ["1 salário mínimo", "R$ 1.621,00", "R$ 1.741,00", "R$ 120,00"],
+''' + tabela(["Pensão fixada em", "2026<br>(R$ 1.621)", "2027<br>(previsão R$ 1.743)", "A mais por mês"], [
+            ["20% do mínimo", "R$ 324,20", "R$ 348,60", "R$ 24,40"],
+            ["25% do mínimo", "R$ 405,25", "R$ 435,75", "R$ 30,50"],
+            ["30% do mínimo", "R$ 486,30", "R$ 522,90", "R$ 36,60"],
+            ["35% do mínimo", "R$ 567,35", "R$ 610,05", "R$ 42,70"],
+            ["50% do mínimo", "R$ 810,50", "R$ 871,50", "R$ 61,00"],
+            ["1 salário mínimo", "R$ 1.621,00", "R$ 1.743,00", "R$ 122,00"],
         ], num=(1, 2, 3)) + f'''
+<p>Sua pensão tem outro percentual? Use a <a href="ferramentas/reajuste-pensao-salario-minimo.html">calculadora gratuita de reajuste da pensão</a>.</p>
 <p>Quem paga deve ajustar o valor já no primeiro pagamento depois que o novo mínimo começar a valer. Pagar o valor antigo gera uma <strong>diferença em atraso</strong>, que pode ser cobrada depois, com correção.</p>
 
 <h2>Pensão em percentual do salário de quem paga</h2>
@@ -1074,9 +1077,11 @@ def capa_post(p):
 def pagina_post_novo(p):
     p = dict(p, og_type="article")
     url = SITE + p["arquivo"]
+    mod = f'"dateModified": "{p["iso_mod"]}", ' if p.get("iso_mod") else ""
+    atual = f' · Atualizado em {p["atualizado"]}' if p.get("atualizado") else ""
     p["jsonld_extra"] = f'''
 <script type="application/ld+json">
-{{"@context": "https://schema.org", "@type": "Article", "headline": "{e(p["titulo"])}", "datePublished": "{p.get("iso", "2026-12-06")}", "author": {{"@type": "Person", "name": "Larissa Naves", "jobTitle": "Advogada, OAB/PA 36.540"}}, "publisher": {{"@type": "Organization", "name": "Larissa Naves Advocacia", "logo": {{"@type": "ImageObject", "url": "https://larissanavesadvocacia.com.br/assets/ln/img/og-logo.jpg"}}}}, "mainEntityOfPage": "{url}"}}
+{{"@context": "https://schema.org", "@type": "Article", "headline": "{e(p["titulo"])}", "datePublished": "{p.get("iso", "2026-12-06")}", {mod}"author": {{"@type": "Person", "name": "Larissa Naves", "jobTitle": "Advogada, OAB/PA 36.540"}}, "publisher": {{"@type": "Organization", "name": "Larissa Naves Advocacia", "logo": {{"@type": "ImageObject", "url": "https://larissanavesadvocacia.com.br/assets/ln/img/og-logo.jpg"}}}}, "mainEntityOfPage": "{url}"}}
 </script>'''
     msg = p["msg"]
     corpo = bloco_topo("Blog · " + e(p["categoria"]), e(p["titulo"]), None, msg, botao=None,
@@ -1087,7 +1092,7 @@ def pagina_post_novo(p):
   <div class="wrap">
     <article class="texto artigo">
       <p class="autor">Por Dra. Larissa Naves · OAB/PA 36.540</p>
-      <p class="data">Publicado em {p["data"]}</p>
+      <p class="data">Publicado em {p["data"]}{atual}</p>
 {p["corpo"]}
       <p class="aviso">Conteúdo informativo, que não substitui a análise do seu caso por uma advogada. Leia também: {leia}.</p>
     </article>

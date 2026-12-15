@@ -359,10 +359,10 @@
   // 6. REAJUSTE DA PENSÃO PELO SALÁRIO MÍNIMO
   // Atualizar aqui quando sair o decreto do ano seguinte.
   // 2026: Decreto nº 12.797/2025 (R$ 1.621,00), conferido no Planalto.
-  // 2027: previsão do Projeto de Lei Orçamentária (R$ 1.741,00); trocar oficial2027 para true quando o decreto sair.
+  // 2027: projeção com o INPC de novembro/2026 (R$ 1.743,00; o PLOA previa R$ 1.741,00); trocar novoOficial para true quando o decreto sair.
   // =========================================================
   const SM = { atualAno: 2026, atual: 1621.00, atualFonte: 'Decreto nº 12.797/2025',
-               novoAno: 2027, novo: 1741.00, novoOficial: false, novoFonte: 'previsão do Orçamento federal' };
+               novoAno: 2027, novo: 1743.00, novoOficial: false, novoFonte: 'projeção com o INPC de novembro' };
 
   const rjAtual = document.getElementById('rj-sm-atual');
   const rjNovo = document.getElementById('rj-sm-novo');
@@ -373,7 +373,7 @@
     document.getElementById('rj-label-novo').textContent = `Salário mínimo de ${SM.novoAno} (R$)`;
     document.getElementById('rj-aviso-sm').innerHTML = SM.novoOficial
       ? `Valores oficiais: ${SM.atualAno} – ${formatBRL(SM.atual)} (${SM.atualFonte}); ${SM.novoAno} – ${formatBRL(SM.novo)} (${SM.novoFonte}).`
-      : `${SM.atualAno}: ${formatBRL(SM.atual)} (${SM.atualFonte}). ${SM.novoAno}: ${formatBRL(SM.novo)} é <strong>previsão</strong> do Orçamento federal; o valor oficial sai por decreto no fim do ano. Você pode alterar os campos acima.`;
+      : `${SM.atualAno}: ${formatBRL(SM.atual)} (${SM.atualFonte}). ${SM.novoAno}: ${formatBRL(SM.novo)} é <strong>previsão</strong>, calculada com a inflação de novembro; o valor oficial sai por decreto no fim do ano. Você pode alterar os campos acima.`;
   }
 
   document.getElementById('form-reajuste')?.addEventListener('submit', (e) => {
