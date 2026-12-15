@@ -48,6 +48,12 @@
     const valid = ['inicio', 'pensao', 'regime', 'inventario', 'violencia', 'checklist', 'reajuste'];
     const viewName = valid.includes(targetId) ? targetId : 'inicio';
 
+    // O teste de violência patrimonial só abre na página própria, que não tem rastreadores (15/12/2026).
+    if (viewName === 'violencia' && !location.pathname.includes('teste-violencia-patrimonial')) {
+      location.href = 'teste-violencia-patrimonial.html';
+      return;
+    }
+
     views.forEach(v => v.classList.toggle('active', v.id === `view-${viewName}`));
     navPills.forEach(p => p.classList.toggle('active', p.dataset.target === viewName));
 

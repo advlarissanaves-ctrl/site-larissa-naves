@@ -192,7 +192,7 @@ def pagina_privacidade():
 <section class="secao">
   <div class="wrap">
     <article class="texto artigo">
-      <p class="autor">Atualizada em 5 de dezembro de 2026</p>
+      <p class="autor">Atualizada em 15 de dezembro de 2026</p>
       <p>Esta política explica quais dados são tratados quando você visita o site larissanavesadvocacia.com.br, usa as ferramentas gratuitas ou entra em contato com o escritório, e como você pode exercer os seus direitos previstos na Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018).</p>
 
       <h2>1. Quem é responsável pelos seus dados</h2>
@@ -202,6 +202,7 @@ def pagina_privacidade():
       <ul>
         <li><strong>Navegação e anúncios:</strong> o site usa o Google Tag Manager, o Google Analytics, a tag do Google Ads e o Pixel da Meta (Facebook e Instagram). Essas ferramentas usam cookies e identificadores para registrar páginas visitadas, cliques nos botões de contato, tipo de aparelho e navegador, endereço IP e a origem da visita (por exemplo, o anúncio ou a campanha que trouxe você ao site).</li>
         <li><strong>Estatística de acesso:</strong> uma ferramenta de estatística sem cookies registra a página visitada, a página de origem e os cliques, sem identificar você pelo nome.</li>
+        <li><strong>Teste de violência patrimonial:</strong> por se tratar de assunto delicado, a página do teste não carrega nenhuma das ferramentas de medição e de anúncios citadas acima. As respostas ficam só no seu navegador e não são enviadas ao escritório. Se você clicar para falar pelo WhatsApp, a mensagem sugerida menciona o teste, e você pode apagá-la ou mudá-la antes de enviar.</li>
         <li><strong>Ferramentas gratuitas:</strong> as calculadoras, simuladores e checklists funcionam no seu próprio navegador. As respostas e os valores que você digita não são enviados nem guardados pelo escritório.</li>
         <li><strong>Contato pelo WhatsApp:</strong> ao clicar nos botões de contato, você é levado ao WhatsApp. O que você enviar ao escritório (nome, telefone, relato do caso, documentos) é recebido pelo escritório e registrado no sistema interno de atendimento.</li>
         <li><strong>Prévia do Instagram:</strong> as últimas postagens exibidas na página inicial são carregadas pelo serviço Behold a partir do Instagram, que podem receber dados técnicos da sua visita, como o endereço IP.</li>
