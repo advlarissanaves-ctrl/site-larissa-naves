@@ -855,6 +855,81 @@ def tabela(cab, linhas, num=()):
 
 
 POSTS_NOVOS = [
+    # Fundamentação conferida em 15/12/2026: CPC (arts. 610, 611, 615, 616, 619, 666 e 669), Código Civil
+    # (arts. 1.784, 1.791, 1.792 e 1.793) e Lei nº 6.858/1980 no Planalto; Resolução CNJ 35/2007 (com as
+    # Resoluções 452/2022, 571/2024 e 695/2026) no portal do CNJ; Súmula 542 no portal do STF; multa do Pará
+    # no Diário Oficial do Estado de 12/06/2019 (Lei nº 8.868/2019, que alterou o art. 18 da Lei nº 5.529/1989).
+    dict(
+        arquivo="post__inventario-prazo-multa-como-fazer.html",
+        title="Inventário: qual é o prazo e o que acontece se atrasar | Larissa Naves",
+        titulo="Inventário: qual é o prazo para abrir e o que acontece se atrasar",
+        desc="O prazo para abrir o inventário é de 2 meses. Entenda de onde vem a multa, a regra do Pará, quando dá para fazer em cartório e o que fazer se o prazo passou.",
+        resumo="O prazo é de 2 meses a partir do falecimento. Entenda a multa, veja quando o inventário pode ser feito em cartório e o que fazer se já atrasou.",
+        categoria="Inventário",
+        data="15 de dezembro de 2026",
+        iso="2026-12-15",
+        msg="Olá, Dra. Larissa! Li o artigo sobre o prazo do inventário e gostaria de orientação sobre o meu caso.",
+        corpo='''
+<p>Perder alguém já é difícil, e a burocracia chega junto com o luto. Uma das primeiras dúvidas da família é: <strong>quanto tempo temos para abrir o inventário?</strong> Neste artigo você entende o prazo, de onde vem a multa e quais são os caminhos possíveis, mesmo para quem já passou da data.</p>
+
+<h2>Qual é o prazo para abrir o inventário?</h2>
+<p>O inventário deve ser aberto em até <strong>2 meses</strong>, contados do falecimento, e terminar nos 12 meses seguintes. O juiz pode prorrogar esses prazos, por iniciativa própria ou a pedido de uma das partes (Código de Processo Civil, art. 611).</p>
+<p>No cartório, o procedimento tem início com a <strong>nomeação do inventariante</strong>, que pode ser feita em uma escritura anterior à partilha (Resolução CNJ nº 35/2007, art. 11, §§ 1º e 3º). Assim, a família pode começar enquanto ainda reúne os documentos.</p>
+
+<h2>De onde vem a multa pelo atraso?</h2>
+<p>O Código de Processo Civil fixa o prazo, mas <strong>não prevê multa</strong>. Ela vem da lei de cada estado, junto com as regras do imposto sobre herança (ITCMD, chamado de ITCD no Pará). O Supremo Tribunal Federal entende que essa multa estadual não é inconstitucional (Súmula 542).</p>
+<div class="destaque"><p><strong>No Pará:</strong> deixar de pedir o inventário no prazo de 2 meses gera multa de <strong>300 UPF-PA</strong>, mesmo que o imposto seja pago em dia (Lei Estadual nº 5.529/1989, art. 18, I, com a redação da Lei nº 8.868/2019). A UPF-PA é a unidade fiscal do estado, e o seu valor em reais é atualizado todo ano. Atrasar o imposto é outra infração, com multa própria.</p></div>
+<p>Em outros estados, a multa e a forma de cálculo podem ser diferentes. Por isso, vale conferir a lei do estado competente para cobrar o imposto antes de fazer contas.</p>
+
+<h2>Cartório ou Justiça: qual é o caminho?</h2>
+<p>O inventário em cartório é feito por escritura pública e exige acordo entre os interessados. Nos dois caminhos, a presença de advogado ou defensor público é necessária. Veja quando cada um é possível:</p>
+''' + tabela(["Situação da família", "Caminho possível"], [
+            ["<strong>Todos maiores, capazes e de acordo</strong>", "Cartório ou Justiça, à escolha da família (CPC, art. 610, § 1º)."],
+            ["<strong>Há herdeiro menor ou incapaz</strong>", "Pode ser em cartório, se ele receber a sua parte em todos os bens, na mesma proporção, e se o Ministério Público for favorável (Resolução CNJ nº 35/2007, art. 12-A)."],
+            ["<strong>Há testamento</strong>", "Pode ser em cartório, com todos de acordo, depois de autorização do juiz em sentença definitiva na ação de abertura do testamento (art. 12-B). Há exceções, como o testamento que reconhece um filho."],
+            ["<strong>Não há acordo entre os herdeiros</strong>", "Justiça."],
+        ]) + '''
+<p>As regras para herdeiro menor e para testamento foram incluídas em 2024, pela Resolução CNJ nº 571. Se você ouviu que esses casos vão sempre para a Justiça, a informação pode estar desatualizada.</p>
+
+<h2>Não tenho dinheiro para o imposto. Posso começar?</h2>
+<p>Sim. Desde a Resolução CNJ nº 695/2026, a escritura de inventário em cartório <strong>não depende mais do pagamento prévio do imposto</strong> (Resolução CNJ nº 35/2007, art. 15). O imposto continua devido, e o cartório informa a escritura ao fisco. Também é possível, em certas condições, que o inventariante seja autorizado por escritura a vender um bem da herança para pagar as despesas do inventário (art. 11-A).</p>
+
+<h2>Passei do prazo. E agora?</h2>
+<p>O atraso <strong>não impede</strong> o inventário nem faz a família perder a herança, que se transmite aos herdeiros desde o falecimento (Código Civil, art. 1.784). A escritura em cartório pode ser feita a qualquer tempo, com o recolhimento da multa, se houver (Resolução CNJ nº 35/2007, art. 31).</p>
+<p>O problema é deixar para depois. Enquanto não há partilha:</p>
+<ul>
+  <li>os bens continuam em conjunto, como um condomínio entre os herdeiros (Código Civil, art. 1.791);</li>
+  <li>o herdeiro não consegue passar o imóvel para o próprio nome;</li>
+  <li>vender um bem da herança exige cuidados e, em regra, autorização do juiz ou escritura nos termos do art. 11-A.</li>
+</ul>
+
+<h2>Quem pode pedir a abertura?</h2>
+<p>Não é preciso esperar por todos. O pedido cabe a quem está na posse e na administração dos bens, mas também podem fazê-lo o cônjuge ou companheiro, <strong>qualquer herdeiro</strong> e até credores, entre outros (CPC, arts. 615 e 616).</p>
+
+<h2>Documentos para começar</h2>
+<ul>
+  <li>Certidão de óbito.</li>
+  <li>RG e CPF da pessoa falecida e dos herdeiros.</li>
+  <li>Certidões que comprovem o parentesco e certidão de casamento, com o pacto antenupcial, se houver.</li>
+  <li>Certidões dos imóveis e documentos de veículos, contas e outros bens.</li>
+  <li>Certidão negativa de tributos.</li>
+  <li>CCIR, se houver imóvel rural.</li>
+</ul>
+<p>Essa é a base da lista do cartório (Resolução CNJ nº 35/2007, art. 22). Outros documentos podem ser pedidos conforme o caso.</p>
+
+<h2>Sempre é preciso fazer inventário?</h2>
+<p>Nem sempre. Valores como saldo de FGTS, PIS-PASEP e verbas trabalhistas não recebidas em vida podem ser pagos aos dependentes habilitados na Previdência ou, na falta deles, aos sucessores, por alvará judicial, sem inventário (Lei nº 6.858/1980, art. 1º, e CPC, art. 666).</p>
+
+<h2>Resumo</h2>
+<ul>
+  <li><strong>Prazo:</strong> 2 meses a partir do falecimento.</li>
+  <li><strong>Multa:</strong> vem da lei do estado. No Pará, 300 UPF-PA.</li>
+  <li><strong>Cartório:</strong> exige acordo, e pode ser possível até com menor ou testamento.</li>
+  <li><strong>Atrasou?</strong> O inventário ainda pode ser feito.</li>
+</ul>
+''',
+        leia=[("ferramentas/simulador-inventario-prazo.html", "Simulador de prazo do inventário"), ("inventario.html", "Inventário em Belém")],
+    ),
     dict(
         arquivo="post__pensao-alimenticia-2027-salario-minimo.html",
         title="Pensão alimentícia em 2027: o que muda com o novo salário mínimo | Larissa Naves",
@@ -1001,7 +1076,7 @@ def pagina_post_novo(p):
     url = SITE + p["arquivo"]
     p["jsonld_extra"] = f'''
 <script type="application/ld+json">
-{{"@context": "https://schema.org", "@type": "Article", "headline": "{e(p["titulo"])}", "datePublished": "2026-12-06", "author": {{"@type": "Person", "name": "Larissa Naves", "jobTitle": "Advogada, OAB/PA 36.540"}}, "publisher": {{"@type": "Organization", "name": "Larissa Naves Advocacia", "logo": {{"@type": "ImageObject", "url": "https://larissanavesadvocacia.com.br/assets/ln/img/og-logo.jpg"}}}}, "mainEntityOfPage": "{url}"}}
+{{"@context": "https://schema.org", "@type": "Article", "headline": "{e(p["titulo"])}", "datePublished": "{p.get("iso", "2026-12-06")}", "author": {{"@type": "Person", "name": "Larissa Naves", "jobTitle": "Advogada, OAB/PA 36.540"}}, "publisher": {{"@type": "Organization", "name": "Larissa Naves Advocacia", "logo": {{"@type": "ImageObject", "url": "https://larissanavesadvocacia.com.br/assets/ln/img/og-logo.jpg"}}}}, "mainEntityOfPage": "{url}"}}
 </script>'''
     msg = p["msg"]
     corpo = bloco_topo("Blog · " + e(p["categoria"]), e(p["titulo"]), None, msg, botao=None,
