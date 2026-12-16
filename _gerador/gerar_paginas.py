@@ -857,6 +857,254 @@ def tabela(cab, linhas, num=()):
 
 
 POSTS_NOVOS = [
+    # Fundamentação dos quatro artigos abaixo conferida em 15/12/2026: CPC (arts. 23, 46, 48, 53, 65, 236, 256, 334,
+    # 611, 615, 616, 617, 731, 733 e 961), Código Civil (arts. 1.544, 1.581 e 1.784), LINDB (art. 18), CF (arts. 155 e 226)
+    # e EC 132/2023 (art. 17) no Planalto; Resolução CNJ 35/2007 e Provimento CNJ 149/2023 (arts. 286 a 313, 464 e 465)
+    # no portal do CNJ. Sem promessa de resultado, preço ou prazo, e com o endereço real do escritório (Prov. OAB 205/2021).
+    dict(
+        arquivo="post__divorcio-online-como-funciona.html",
+        title="Divórcio online: como funciona em qualquer estado | Larissa Naves",
+        titulo="Divórcio online: como funciona para quem mora em qualquer estado",
+        desc="É possível se divorciar sem sair de casa? Entenda o divórcio online em cartório, por videoconferência, e na Justiça, com ou sem acordo e com filhos menores.",
+        resumo="Em muitos casos, dá para se divorciar a distância, em cartório ou na Justiça. Veja quando é possível, o que é preciso e o que muda quando há filhos menores.",
+        categoria="Divórcio",
+        data="15 de dezembro de 2026",
+        iso="2026-12-15",
+        msg="Olá, Dra. Larissa! Li o artigo sobre divórcio online e gostaria de orientação sobre o meu caso.",
+        corpo='''
+<p>Muita gente adia o divórcio por morar longe, trabalhar muito ou não querer encontrar o ex. A boa notícia é que, <strong>em muitos casos, o divórcio pode ser feito a distância</strong>. Ele não é um formulário de internet: é um ato oficial, feito em cartório ou na Justiça, com a participação de advogado ou defensor público.</p>
+
+<h2>Dá para se divorciar sem sair de casa?</h2>
+<p>Em regra, sim, por dois caminhos:</p>
+''' + tabela(["Situação do casal", "Caminho possível"], [
+            ["<strong>Há acordo e não há filhos menores ou incapazes</strong>", "Cartório ou Justiça, à escolha do casal (CPC, arts. 731 e 733)."],
+            ["<strong>Há acordo e há filhos menores ou incapazes</strong>", "Justiça. O cartório só é possível depois que a Justiça resolver a guarda, a convivência e a pensão deles (Resolução CNJ nº 35/2007, art. 34, § 2º)."],
+            ["<strong>Não há acordo</strong>", "Justiça."],
+        ]) + '''
+
+<h2>Divórcio online em cartório</h2>
+<p>O divórcio em cartório é feito por <strong>escritura pública</strong>. Na versão eletrônica, tudo passa pelo <strong>e-Notariado</strong>, a plataforma oficial dos cartórios de notas. São exigidas, entre outros requisitos (Provimento CNJ nº 149/2023, art. 286):</p>
+<ul>
+  <li>uma <strong>videoconferência</strong> com o cartório, em que cada um confirma a sua vontade;</li>
+  <li>a <strong>assinatura digital</strong> das partes, feita pelo e-Notariado;</li>
+  <li>a assinatura do tabelião, com certificado digital.</li>
+</ul>
+<p>Também é permitido o formato <strong>híbrido</strong>: um assina no cartório e o outro, a distância (art. 313). Outra opção é ser representado por procuração pública, com poderes especiais e prazo de validade de 30 dias (Resolução CNJ nº 35/2007, art. 36).</p>
+<div class="destaque"><p><strong>Atenção à escolha do cartório:</strong> na escritura presencial, o casal pode escolher qualquer cartório de notas do país (Resolução CNJ nº 35/2007, art. 1º). Na escritura eletrônica, há regras que limitam qual cartório pode atender, ligadas, por exemplo, ao local do imóvel ou ao domicílio (Provimento CNJ nº 149/2023, arts. 289 e 302). Confirme com o cartório antes de começar.</p></div>
+
+<h2>Divórcio a distância na Justiça</h2>
+<p>O pedido é feito pelo advogado, em regra por processo eletrônico. A lei admite atos por videoconferência e audiência de conciliação por meio eletrônico (CPC, arts. 236, § 3º, e 334, § 7º), mas cabe ao juiz definir como cada ato será realizado. Por isso, não dá para garantir que nenhum comparecimento será necessário.</p>
+<p>Havendo acordo, o casal pode pedir em conjunto a homologação do divórcio, com as regras sobre bens, pensão, guarda e convivência com os filhos (CPC, art. 731).</p>
+
+<h2>E se o outro não quiser se divorciar?</h2>
+<p>O divórcio pode ser pedido por apenas um dos cônjuges. A Constituição não exige motivo nem prazo mínimo de casamento ou de separação (art. 226, § 6º). Sem acordo, o pedido é feito na Justiça.</p>
+
+<h2>É preciso dividir os bens na mesma hora?</h2>
+<p>Não. O divórcio pode ser concedido sem a partilha, que pode ficar para depois (Código Civil, art. 1.581). Adiar, porém, tem consequências, e vale avaliar caso a caso.</p>
+
+<h2>Documentos para começar</h2>
+<ul>
+  <li>Certidão de casamento.</li>
+  <li>Documento de identidade e CPF dos dois.</li>
+  <li>Pacto antenupcial, se houver.</li>
+  <li>Certidão de nascimento ou documento dos filhos, se houver.</li>
+  <li>Certidões dos imóveis e documentos dos demais bens, se houver.</li>
+</ul>
+<p>Essa é a base da lista do cartório (Resolução CNJ nº 35/2007, art. 33). Outros documentos podem ser pedidos conforme o caso.</p>
+
+<h2>O advogado precisa ser da minha cidade?</h2>
+<p>Não necessariamente. As reuniões e a troca de documentos podem ser feitas a distância, respeitadas as regras da OAB para a atuação em outros estados. O escritório Larissa Naves Advocacia fica em Belém/PA e também atende online.</p>
+
+<h2>Resumo</h2>
+<ul>
+  <li><strong>Com acordo e sem filhos menores ou incapazes:</strong> cartório, inclusive por videoconferência, ou Justiça.</li>
+  <li><strong>Com filhos menores ou incapazes:</strong> a Justiça precisa resolver antes as questões deles.</li>
+  <li><strong>Sem acordo:</strong> Justiça, com possibilidade de atos a distância.</li>
+  <li><strong>Em todos os casos:</strong> é necessária a presença de advogado ou defensor público.</li>
+</ul>
+''',
+        leia=[("post__divorcio-conjuges-em-estados-diferentes.html", "Divórcio quando cada um mora em um estado"), ("ferramentas/checklist-documentos-divorcio.html", "Checklist de documentos do divórcio"), ("divorcio.html", "Divórcio e partilha")],
+    ),
+    dict(
+        arquivo="post__divorcio-conjuges-em-estados-diferentes.html",
+        title="Divórcio com cada um em um estado: onde entrar | Larissa Naves",
+        titulo="Divórcio quando cada um mora em um estado: onde entrar com o processo",
+        desc="Seu ex mora em outro estado? Veja onde o divórcio deve ser pedido, o que muda quando há filhos menores ou violência doméstica e quando dá para fazer em cartório.",
+        resumo="Nem sempre o processo corre na cidade de quem pede. A lei define o lugar conforme a guarda dos filhos, o último endereço do casal e outras situações.",
+        categoria="Divórcio",
+        data="15 de dezembro de 2026",
+        iso="2026-12-15",
+        msg="Olá, Dra. Larissa! Li o artigo sobre divórcio com cônjuges em estados diferentes e gostaria de orientação sobre o meu caso.",
+        corpo='''
+<p>O casal se separou, cada um foi para um estado e ficou a dúvida: <strong>o divórcio é feito na minha cidade ou na dele?</strong> A resposta depende de haver filhos, de onde o casal morou por último e de haver acordo.</p>
+
+<h2>Onde o processo deve ser aberto?</h2>
+<p>O Código de Processo Civil traz as regras para o divórcio (art. 53, I):</p>
+''' + tabela(["Situação", "Onde entrar com o processo"], [
+            ["<strong>Há filho menor ou incapaz</strong>", "Onde mora quem tem a guarda dele."],
+            ["<strong>Não há filho menor ou incapaz</strong>", "No último lugar em que o casal morou junto."],
+            ["<strong>Nenhum dos dois mora mais nesse lugar</strong>", "Onde mora quem vai responder ao processo (o réu)."],
+            ["<strong>Há violência doméstica e familiar</strong>", "Onde mora a vítima, nos termos da Lei Maria da Penha."],
+        ]) + '''
+<p>Por exemplo: um casal sem filhos morou em Belém. Depois da separação, ela foi para Goiânia e ele ficou em Belém. Em regra, o processo corre em Belém, último domicílio do casal.</p>
+
+<h2>E se o processo for aberto no lugar errado?</h2>
+<p>Quem responde ao processo pode questionar o lugar logo na defesa. Se não fizer isso no momento certo, a ação, em regra, continua onde foi proposta (CPC, art. 65). Quando há filhos menores, o interesse deles pesa, e a análise exige mais cuidado.</p>
+
+<h2>E a pensão alimentícia?</h2>
+<p>A ação de alimentos pode ser proposta onde mora <strong>quem precisa da pensão</strong> (CPC, art. 53, II), mesmo que o outro genitor esteja em outro estado.</p>
+
+<h2>Como o outro é avisado do processo?</h2>
+<p>Quem mora em outro estado precisa ser citado, ou seja, avisado oficialmente. Isso pode ser feito com a colaboração da Justiça do lugar onde a pessoa está, entre outros meios previstos em lei. Se ela não for encontrada, o processo não fica parado para sempre: depois das buscas necessárias, a lei admite, em certas situações, a citação por edital (CPC, art. 256).</p>
+
+<h2>Se houver acordo, a distância atrapalha menos</h2>
+<p>Com acordo e sem filhos menores ou incapazes, o divórcio pode ser feito em <strong>cartório</strong>. A escolha do cartório de notas é livre e não segue as regras de lugar do processo judicial (Resolução CNJ nº 35/2007, art. 1º). Para quem está longe, há três possibilidades:</p>
+<ul>
+  <li><strong>Escritura eletrônica</strong>, por videoconferência, pelo e-Notariado, observadas as regras sobre qual cartório pode atender.</li>
+  <li><strong>Formato híbrido</strong>, em que um assina no cartório e o outro, a distância (Provimento CNJ nº 149/2023, art. 313).</li>
+  <li><strong>Procuração pública</strong>, com poderes especiais, cláusulas essenciais descritas e validade de 30 dias (Resolução CNJ nº 35/2007, art. 36).</li>
+</ul>
+<p>Havendo filhos menores ou incapazes, o cartório só é possível depois que a Justiça resolver a guarda, a convivência e a pensão deles (art. 34, § 2º).</p>
+
+<h2>Bens em estados diferentes</h2>
+<p>O fato de os bens estarem em outro estado não impede o divórcio. A partilha pode ser feita junto ou ficar para depois (Código Civil, art. 1.581). No caso de imóvel, a divisão precisa ser levada ao cartório de registro do lugar onde ele fica.</p>
+
+<h2>Resumo</h2>
+<ul>
+  <li><strong>Com filho menor ou incapaz:</strong> onde mora quem tem a guarda.</li>
+  <li><strong>Sem filho menor ou incapaz:</strong> último domicílio do casal ou, se ninguém mora mais lá, o do réu.</li>
+  <li><strong>Violência doméstica:</strong> domicílio da vítima.</li>
+  <li><strong>Com acordo:</strong> o cartório pode evitar viagens.</li>
+</ul>
+''',
+        leia=[("post__divorcio-online-como-funciona.html", "Divórcio online: como funciona"), ("post__divorcio-brasileiro-no-exterior.html", "Brasileiro no exterior: como se divorciar"), ("divorcio.html", "Divórcio e partilha")],
+    ),
+    dict(
+        arquivo="post__divorcio-brasileiro-no-exterior.html",
+        title="Brasileiro no exterior: como se divorciar no Brasil | Larissa Naves",
+        titulo="Brasileiro no exterior: como se divorciar no Brasil",
+        desc="Mora fora e precisa se divorciar no Brasil? Entenda as opções em cartório, consulado e Justiça, e o que fazer quando o divórcio já foi feito em outro país.",
+        resumo="Cartório, consulado ou Justiça: veja os caminhos para quem mora fora do Brasil e o que fazer para que o divórcio feito em outro país valha aqui.",
+        categoria="Divórcio",
+        data="15 de dezembro de 2026",
+        iso="2026-12-15",
+        msg="Olá, Dra. Larissa! Moro no exterior, li o artigo sobre divórcio e gostaria de orientação sobre o meu caso.",
+        corpo='''
+<p>Quem mora fora e se casou no Brasil, ou registrou aqui o casamento, precisa que o divórcio <strong>também produza efeitos no Brasil</strong>. Sem isso, a pessoa pode continuar casada nos registros brasileiros, o que costuma trazer problema na hora de casar de novo, vender um imóvel ou atualizar documentos.</p>
+
+<h2>Você ainda não se divorciou? Veja os caminhos</h2>
+
+<h3>1. Cartório no Brasil</h3>
+<p>Com acordo e sem filhos menores ou incapazes, o divórcio pode ser feito por escritura pública, com advogado ou defensor público (CPC, art. 733). Não é preciso viajar: a parte pode ser representada por <strong>procuração pública</strong> com poderes especiais e validade de 30 dias (Resolução CNJ nº 35/2007, art. 36). A escritura eletrônica, por videoconferência, também pode ser possível, se a pessoa conseguir o certificado digital aceito pelo e-Notariado e o cartório puder atender o caso.</p>
+<p>Se houver filhos menores ou incapazes, o cartório só é possível depois que a Justiça resolver a guarda, a convivência e a pensão deles (art. 34, § 2º).</p>
+
+<h3>2. Consulado brasileiro</h3>
+<p>O consulado pode fazer o divórcio quando (Lei de Introdução às Normas do Direito Brasileiro, art. 18, §§ 1º e 2º):</p>
+<ul>
+  <li>os dois são <strong>brasileiros</strong>;</li>
+  <li>há <strong>acordo</strong>, inclusive sobre bens, pensão e nome;</li>
+  <li><strong>não há filhos menores ou incapazes</strong> do casal;</li>
+  <li>há a assistência de <strong>advogado</strong>.</li>
+</ul>
+<p>Cada consulado informa os documentos e a forma de agendamento. Consulte a página oficial do seu antes de se organizar.</p>
+
+<h3>3. Justiça brasileira</h3>
+<p>É o caminho quando não há acordo. Também pode ser usado quando há acordo, inclusive se houver filhos menores. Se a Justiça do Brasil pode julgar o caso e em qual cidade, isso depende de onde cada um mora, de onde foi o casamento e de onde estão os filhos. Quem mora fora é representado pelo advogado no processo, e a lei admite atos por videoconferência (CPC, art. 236, § 3º), conforme decisão do juiz.</p>
+
+<h2>Já se divorciou em outro país?</h2>
+<p>O divórcio feito no exterior não aparece sozinho no registro brasileiro. O que fazer depende do tipo de decisão:</p>
+''' + tabela(["Divórcio feito no exterior", "O que fazer no Brasil"], [
+            ["<strong>Consensual e simples</strong>, que só encerra o casamento", "Averbação direta no cartório de registro civil onde está o casamento, sem passar pelo Superior Tribunal de Justiça (STJ) e sem exigência de advogado (CPC, art. 961, § 5º, e Provimento CNJ nº 149/2023, art. 464)."],
+            ["<strong>Consensual com guarda, pensão ou partilha</strong>", "Homologação prévia no STJ (Provimento CNJ nº 149/2023, art. 464, § 3º)."],
+            ["<strong>Sem acordo (litigioso)</strong>", "Homologação no STJ (CPC, art. 961)."],
+        ]) + '''
+<p>Para a averbação direta, são pedidas a cópia integral da sentença e a prova de que ela é definitiva, com <strong>tradução juramentada</strong> e <strong>apostila</strong> ou chancela consular (Provimento CNJ nº 149/2023, art. 465).</p>
+
+<h2>Tenho bens no Brasil. Outro país pode dividir?</h2>
+<p>A lei reserva à Justiça brasileira, quando o caso é judicial, a partilha de bens situados no Brasil em divórcio, mesmo que o dono seja estrangeiro ou more fora (CPC, art. 23, III). Por isso, uma decisão estrangeira sobre esses bens pode não ser suficiente. Há situações de acordo com tratamento próprio, que precisam ser analisadas.</p>
+
+<h2>Casei no exterior e nunca registrei no Brasil</h2>
+<p>O casamento de brasileiro celebrado no exterior deve ser registrado no Brasil. O Código Civil prevê o prazo de 180 dias a partir da volta de um ou de ambos ao país (art. 1.544). Em geral, esse registro é necessário antes de fazer constar o divórcio.</p>
+
+<h2>Resumo</h2>
+<ul>
+  <li><strong>Com acordo e sem filhos menores ou incapazes:</strong> cartório no Brasil ou, se os dois forem brasileiros, consulado.</li>
+  <li><strong>Sem acordo:</strong> Justiça.</li>
+  <li><strong>Divórcio simples já feito fora:</strong> averbação direta no cartório.</li>
+  <li><strong>Divórcio feito fora com guarda, pensão, partilha ou sem acordo:</strong> homologação no STJ.</li>
+</ul>
+<p>As regras do país onde você mora também contam. Para elas, procure um profissional habilitado nesse país.</p>
+''',
+        leia=[("post__divorcio-online-como-funciona.html", "Divórcio online: como funciona"), ("post__divorcio-conjuges-em-estados-diferentes.html", "Divórcio quando cada um mora em um estado"), ("divorcio.html", "Divórcio e partilha")],
+    ),
+    dict(
+        arquivo="post__inventario-herdeiros-em-estados-diferentes.html",
+        title="Inventário com herdeiros em estados diferentes | Larissa Naves",
+        titulo="Inventário com herdeiros em estados diferentes: como fazer",
+        desc="Herdeiros ou bens em mais de um estado? Veja onde abrir o inventário, como assinar a distância, para qual estado vai o imposto e o que fazer se faltar acordo.",
+        resumo="Herdeiros espalhados pelo país podem fazer um só inventário. Entenda onde abrir, como assinar a distância e para qual estado vai o imposto.",
+        categoria="Inventário",
+        data="15 de dezembro de 2026",
+        iso="2026-12-15",
+        msg="Olá, Dra. Larissa! Li o artigo sobre inventário com herdeiros em estados diferentes e gostaria de orientação sobre o meu caso.",
+        corpo='''
+<p>Um irmão em Belém, outro em São Paulo, um imóvel em Goiás. Essa é a realidade de muitas famílias, e <strong>a distância, por si só, não impede o inventário</strong>. O que muda é o lugar de abrir, a forma de assinar e o estado que recebe o imposto.</p>
+
+<h2>Onde o inventário deve ser aberto?</h2>
+<p>Depende do caminho escolhido:</p>
+''' + tabela(["Caminho", "Onde fazer"], [
+            ["<strong>Justiça</strong>", "No último domicílio de quem faleceu, no Brasil, mesmo que a morte tenha ocorrido em outro lugar (CPC, art. 48)."],
+            ["<strong>Cartório, com escritura presencial</strong>", "Em qualquer cartório de notas do país, à escolha da família (Resolução CNJ nº 35/2007, art. 1º)."],
+            ["<strong>Cartório, com escritura eletrônica</strong>", "Pelo e-Notariado, com regras que limitam qual cartório pode atender, ligadas, por exemplo, ao local do imóvel ou ao domicílio (Provimento CNJ nº 149/2023, arts. 289 e 302)."],
+        ]) + '''
+<p>Se a pessoa falecida não tinha domicílio certo, o processo judicial corre onde estão os imóveis. Se não houver imóveis, onde estiver qualquer dos bens (CPC, art. 48, parágrafo único).</p>
+<p>O endereço dos herdeiros, portanto, <strong>não é o que define</strong> o lugar do processo.</p>
+
+<h2>Todos precisam viajar para assinar?</h2>
+<p>Em regra, não. No cartório, há estas alternativas:</p>
+<ul>
+  <li><strong>Procuração pública</strong> com poderes especiais, para que alguém represente o herdeiro (Resolução CNJ nº 35/2007, art. 12).</li>
+  <li><strong>Escritura eletrônica</strong>, com videoconferência e assinatura digital pelo e-Notariado (Provimento CNJ nº 149/2023, art. 286).</li>
+  <li><strong>Formato híbrido</strong>, em que uns assinam no cartório e outros, a distância (art. 313).</li>
+</ul>
+<p>Na Justiça, os herdeiros são representados por advogado, e a lei admite atos por videoconferência (CPC, art. 236, § 3º), conforme decisão do juiz.</p>
+
+<h2>Bens em estados diferentes: é um inventário para cada um?</h2>
+<p>Em regra, não. Um só inventário reúne os bens situados no Brasil. Depois, o documento da partilha é levado ao registro de cada imóvel, no lugar onde ele fica. Bens no exterior seguem regras próprias e não podem entrar na escritura feita em cartório brasileiro (Resolução CNJ nº 35/2007, art. 29).</p>
+
+<h2>Para qual estado vai o imposto?</h2>
+<p>O imposto sobre herança (ITCMD, chamado de ITCD em alguns estados) pode ser devido a mais de um estado. A Constituição separa assim (art. 155, § 1º, I e II):</p>
+<ul>
+  <li><strong>Imóveis:</strong> o imposto é do estado onde fica cada imóvel.</li>
+  <li><strong>Dinheiro, veículos, investimentos e outros bens móveis:</strong> o imposto é do estado onde a pessoa falecida morava.</li>
+</ul>
+<div class="destaque"><p><strong>Atenção à data do falecimento:</strong> a regra dos bens móveis mudou com a Emenda Constitucional nº 132/2023 e vale para falecimentos a partir da publicação dela, em dezembro de 2023 (art. 17). Para os anteriores, a regra era outra.</p></div>
+<p>Alíquotas, isenções e prazos de pagamento variam conforme a lei de cada estado. Com bens em dois estados, pode ser preciso fazer uma declaração em cada um.</p>
+
+<h2>Qual é o prazo?</h2>
+<p>O inventário deve ser aberto em até <strong>2 meses</strong> do falecimento (CPC, art. 611). A multa pelo atraso, quando existe, vem da lei do estado. Explicamos isso no artigo sobre o <a href="post__inventario-prazo-multa-como-fazer.html">prazo do inventário</a>.</p>
+
+<h2>Um dos herdeiros mora longe e não responde. E agora?</h2>
+<p>O inventário em cartório depende do acordo de todos e da presença de advogado ou defensor público, com exigências a mais se houver herdeiro menor ou incapaz ou testamento (Resolução CNJ nº 35/2007, arts. 8º, 12-A e 12-B). Se alguém não concorda ou não responde, o caminho é a Justiça, e <strong>não é preciso esperar por ele</strong>: qualquer herdeiro pode pedir a abertura (CPC, art. 616). Os demais serão chamados ao processo.</p>
+
+<h2>Como organizar a família a distância</h2>
+<ul>
+  <li>Escolham uma pessoa para reunir os documentos. Ela pode ou não ser a inventariante, que, na Justiça, é nomeada pelo juiz conforme a ordem da lei (CPC, art. 617).</li>
+  <li>Façam uma lista única dos bens, com o estado onde cada um está.</li>
+  <li>Guardem em uma pasta compartilhada as certidões e os documentos, com acesso só para a família e o advogado.</li>
+  <li>Registrem por escrito o que for combinado.</li>
+</ul>
+
+<h2>Resumo</h2>
+<ul>
+  <li><strong>Na Justiça:</strong> último domicílio de quem faleceu.</li>
+  <li><strong>No cartório:</strong> escolha livre na escritura presencial, com limites na eletrônica.</li>
+  <li><strong>Assinatura:</strong> pode ser por procuração pública ou a distância.</li>
+  <li><strong>Imposto:</strong> pode ser devido a mais de um estado.</li>
+</ul>
+''',
+        leia=[("post__inventario-prazo-multa-como-fazer.html", "Inventário: prazo e multa"), ("ferramentas/simulador-inventario-prazo.html", "Simulador de prazo do inventário"), ("inventario.html", "Inventário em Belém")],
+    ),
     # Fundamentação conferida em 15/12/2026: CPC (arts. 610, 611, 615, 616, 619, 666 e 669), Código Civil
     # (arts. 1.784, 1.791, 1.792 e 1.793) e Lei nº 6.858/1980 no Planalto; Resolução CNJ 35/2007 (com as
     # Resoluções 452/2022, 571/2024 e 695/2026) no portal do CNJ; Súmula 542 no portal do STF; multa do Pará
