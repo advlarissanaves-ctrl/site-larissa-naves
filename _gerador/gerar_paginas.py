@@ -431,7 +431,7 @@ AREAS = [
         cartoes=[
             ("Inventário em cartório", "Via extrajudicial mais ágil quando há consenso entre os herdeiros, mesmo com bens em Belém e herdeiros em outras cidades."),
             ("Prazo legal de 2 meses", "Orientação imediata sobre o prazo para abrir o inventário, para evitar a multa do ITCMD pelo atraso, quando prevista na lei do estado."),
-            ("Inventário judicial e litigioso", "Condução completa quando há divergência entre herdeiros, herdeiros menores ou necessidade de alvarás."),
+            ("Inventário judicial e litigioso", "Condução completa quando há divergência entre herdeiros, necessidade de alvarás ou quando o caso, com herdeiro menor ou testamento, não puder ser resolvido em cartório."),
             ("Imóveis, contas e sobrepartilha", "Levantamento documental completo, regularização de registros e partilha segura do patrimônio."),
         ],
         ferramenta=("Simulador de prazo do inventário", "Informe a data do falecimento e veja quanto tempo resta do prazo de 2 meses para abrir o inventário.", "simulador-inventario-prazo.html", "Abrir o simulador"),
@@ -447,7 +447,7 @@ AREAS = [
         titulo_cartoes="Instrumentos sob medida para a sua família.",
         cartoes=[
             ("Holding familiar", "Estruturação societária para proteção de imóveis e empresas familiares, com governança e sucessão organizada."),
-            ("Economia no inventário", "Planejamento dentro da lei para reduzir custos sucessórios e evitar o bloqueio de bens da família no futuro."),
+            ("Economia no inventário", "Planejamento dentro da lei para reduzir custos sucessórios e o risco de bens da família ficarem bloqueados no futuro."),
             ("Testamento e doação com usufruto", "Instrumentos jurídicos personalizados, mantendo o controle e os rendimentos dos bens em vida."),
             ("Pacto antenupcial e união estável", "Definição clara do regime de bens para proteger o patrimônio anterior e empresarial."),
         ],
@@ -510,7 +510,7 @@ AREAS = [
         msg="Olá, Dra. Larissa! Vim pelo site e preciso de orientação sobre União Estável.",
         eyebrow="União Estável · Belém/PA e online",
         h1="Reconhecimento de <em>união estável</em>",
-        lead="A união estável precisa ser reconhecida para garantir seus direitos. Tenha orientação jurídica especializada para formalizar sua relação com segurança.",
+        lead="Formalizar ou reconhecer a união estável ajuda a comprovar a relação e a defender os seus direitos. Tenha orientação jurídica especializada para formalizar sua relação com segurança.",
         titulo_cartoes="Formalizar, reconhecer ou encerrar.",
         cartoes=[
             ("Escritura em cartório", "Formalização da união estável em cartório, com a escolha do regime de bens do casal."),
@@ -554,13 +554,13 @@ def pagina_pacto():
                        "O pacto antenupcial é feito em cartório, antes do casamento. Nele o casal escolhe o regime de bens e define, com clareza, o que é de cada um e o que será construído a dois.",
                        msg, botao="Agendar consulta estratégica")
     corpo += bloco_cartoes("Como podemos ajudar", "Para quem quer casar com tranquilidade sobre o patrimônio.", [
-        ("Escolha do regime de bens", "Sem pacto, vale a comunhão parcial. Com ele, o casal pode escolher a separação de bens, a comunhão universal, a participação final nos aquestos ou regras próprias."),
+        ("Escolha do regime de bens", "Sem pacto, vale, em regra, a comunhão parcial. Com ele, o casal pode escolher a separação de bens, a comunhão universal, a participação final nos aquestos ou regras próprias."),
         ("Empresa e patrimônio anterior", "Para empresários, profissionais liberais e quem já tem imóveis, investimentos ou herança a receber."),
         ("Segundo casamento", "Organização do patrimônio já construído e da relação com filhos de outra união."),
         ("Escritura e registro", "O pacto só vale se feito por escritura pública e só produz efeitos perante terceiros depois de registrado no Registro de Imóveis do domicílio do casal."),
     ])
     corpo += bloco_cartoes("Já vivem juntos?", "União estável e mudança de regime.", [
-        ("Contrato de união estável", "Na união estável, sem contrato escrito entre os companheiros, aplica-se a comunhão parcial. O contrato permite definir outras regras para os bens."),
+        ("Contrato de união estável", "Na união estável, sem contrato escrito entre os companheiros, aplica-se, em regra, a comunhão parcial. O contrato permite definir outras regras para os bens."),
         ("Alteração do regime de bens", "Quem já é casado pode mudar o regime com autorização judicial, em pedido motivado de ambos os cônjuges, ressalvados os direitos de terceiros."),
     ], creme=True)
     corpo += bloco_sobre()
@@ -821,8 +821,8 @@ def pagina_post():
       <p>No Brasil, não é necessário apresentar um motivo para se divorciar. Basta que um ou ambos os cônjuges manifestem essa vontade.</p>
       <h2>As duas formas de divórcio</h2>
       <ul>
-        <li><strong>Divórcio consensual:</strong> quando há acordo entre as partes sobre bens, guarda e pensão.</li>
-        <li><strong>Divórcio litigioso:</strong> quando não há acordo e é necessário que o juiz decida.</li>
+        <li><strong>Divórcio consensual:</strong> quando há acordo. Pode ser feito na Justiça ou em cartório, com advogado ou defensor público. Havendo filhos menores ou incapazes, o cartório só é possível depois que a Justiça resolver a guarda, a convivência e a pensão deles (Código de Processo Civil, art. 733, e Resolução CNJ nº 35/2007, art. 34, § 2º).</li>
+        <li><strong>Divórcio litigioso:</strong> quando não há acordo e é necessário que o juiz decida. A falta de acordo sobre os bens não impede o divórcio: a partilha pode ficar para depois (Código Civil, art. 1.581).</li>
       </ul>
       <h2>O que o divórcio envolve</h2>
       <p>Além da dissolução do casamento, o divórcio envolve questões importantes, como:</p>
@@ -880,7 +880,7 @@ POSTS_NOVOS = [
 
 <h2>De onde vem a multa pelo atraso?</h2>
 <p>O Código de Processo Civil fixa o prazo, mas <strong>não prevê multa</strong>. Ela vem da lei de cada estado, junto com as regras do imposto sobre herança (ITCMD, chamado de ITCD no Pará). O Supremo Tribunal Federal entende que essa multa estadual não é inconstitucional (Súmula 542).</p>
-<div class="destaque"><p><strong>No Pará:</strong> deixar de pedir o inventário no prazo de 2 meses gera multa de <strong>300 UPF-PA</strong>, mesmo que o imposto seja pago em dia (Lei Estadual nº 5.529/1989, art. 18, I, com a redação da Lei nº 8.868/2019). A UPF-PA é a unidade fiscal do estado, e o seu valor em reais é atualizado todo ano. Atrasar o imposto é outra infração, com multa própria.</p></div>
+<div class="destaque"><p><strong>No Pará:</strong> deixar de pedir o inventário no prazo de 2 meses pode gerar multa de <strong>300 UPF-PA</strong>, aplicada pela Fazenda estadual, mesmo que o imposto seja pago em dia (Lei Estadual nº 5.529/1989, art. 18, I, com a redação da Lei nº 8.868/2019). A UPF-PA é a unidade fiscal do estado, e o seu valor em reais é atualizado todo ano. Atrasar o imposto é outra infração, com multa própria.</p></div>
 <p>Em outros estados, a multa e a forma de cálculo podem ser diferentes. Por isso, vale conferir a lei do estado competente para cobrar o imposto antes de fazer contas.</p>
 
 <h2>Cartório ou Justiça: qual é o caminho?</h2>
@@ -920,7 +920,7 @@ POSTS_NOVOS = [
 <p>Essa é a base da lista do cartório (Resolução CNJ nº 35/2007, art. 22). Outros documentos podem ser pedidos conforme o caso.</p>
 
 <h2>Sempre é preciso fazer inventário?</h2>
-<p>Nem sempre. Valores como saldo de FGTS, PIS-PASEP e verbas trabalhistas não recebidas em vida podem ser pagos aos dependentes habilitados na Previdência ou, na falta deles, aos sucessores, por alvará judicial, sem inventário (Lei nº 6.858/1980, art. 1º, e CPC, art. 666).</p>
+<p>Nem sempre. Valores como saldo de FGTS, PIS-PASEP e verbas trabalhistas não recebidas em vida podem ser pagos sem inventário aos dependentes habilitados na Previdência. Na falta deles, são pagos aos sucessores indicados em alvará judicial (Lei nº 6.858/1980, art. 1º, e CPC, art. 666).</p>
 
 <h2>Resumo</h2>
 <ul>
@@ -966,7 +966,7 @@ POSTS_NOVOS = [
 <p>Quando a pensão é um percentual dos rendimentos de quem paga (por exemplo, "25% dos rendimentos líquidos, descontado em folha"), ela <strong>não acompanha o salário mínimo</strong>. O valor muda quando o salário de quem paga muda: aumento, reajuste da categoria, décimo terceiro e outras verbas, conforme o que a decisão ou o acordo prevê.</p>
 
 <h2>Pensão em valor fixo em reais</h2>
-<p>Se a pensão foi fixada em um valor em reais (por exemplo, "R$ 800,00 por mês"), ela é corrigida pelo índice previsto na decisão ou no acordo, quando houver. Se não houver índice, o valor só muda por novo acordo ou por <strong>ação revisional</strong>.</p>
+<p>Se a pensão foi fixada em um valor em reais (por exemplo, "R$ 800,00 por mês"), ela é corrigida pelo índice previsto na decisão ou no acordo, quando houver. Se a decisão ou o acordo não disser qual é o índice, a lei ainda assim prevê a atualização por <strong>índice oficial</strong> (Código Civil, art. 1.710), e pode ser preciso um acordo ou uma decisão do juiz para definir qual usar. Para mudar o valor além da correção, é necessário novo acordo ou <strong>ação revisional</strong>.</p>
 
 <h2>Quando cabe pedir revisão da pensão</h2>
 <p>O Código Civil prevê que a pensão é fixada na proporção das necessidades de quem recebe e dos recursos de quem paga (art. 1.694, § 1º). Se a situação financeira de qualquer um dos dois mudar depois da fixação, é possível pedir ao juiz a <strong>exoneração, a redução ou o aumento</strong> da pensão, conforme o caso (art. 1.699).</p>
@@ -976,7 +976,7 @@ POSTS_NOVOS = [
 <ul>
   <li><strong>Percentual do salário mínimo:</strong> muda sozinha quando o novo mínimo entra em vigor.</li>
   <li><strong>Percentual do salário de quem paga:</strong> acompanha o salário de quem paga, não o mínimo.</li>
-  <li><strong>Valor fixo:</strong> segue o índice previsto; sem índice, só muda por acordo ou revisão.</li>
+  <li><strong>Valor fixo:</strong> a pensão é corrigida pelo índice previsto ou, se ele não constar, por índice oficial (art. 1.710). Aumento ou redução além disso depende de acordo ou revisão.</li>
   <li><strong>Mudou a situação financeira?</strong> Pode caber ação para aumentar, reduzir ou encerrar a pensão.</li>
 </ul>
 ''',
@@ -995,7 +995,7 @@ POSTS_NOVOS = [
 <p>O regime de bens define o que é de cada um e o que é do casal durante o casamento ou a união estável. Ele pesa no divórcio, na partilha, nas dívidas e até na herança. Mesmo assim, muitos casais só descobrem qual é o seu regime quando já existe um conflito.</p>
 
 <h2>Se o casal não escolher nada</h2>
-<p>Sem pacto antenupcial, vale a <strong>comunhão parcial de bens</strong> (Código Civil, art. 1.640). Na união estável, a regra é a mesma: sem contrato escrito entre os companheiros, aplica-se a comunhão parcial, no que couber (art. 1.725).</p>
+<p>Sem pacto antenupcial, vale a <strong>comunhão parcial de bens</strong> (Código Civil, art. 1.640), salvo nos casos de separação obrigatória, explicados abaixo. Na união estável, a regra é a mesma: sem contrato escrito entre os companheiros, aplica-se a comunhão parcial, no que couber (art. 1.725).</p>
 
 <h2>Os regimes de bens em um quadro</h2>
 ''' + tabela(["Regime", "O que é do casal", "Como escolher"], [
@@ -1004,14 +1004,14 @@ POSTS_NOVOS = [
             ["<strong>Separação convencional</strong> (arts. 1.687 e 1.688)", "Cada um fica com o que é seu e administra sozinho os próprios bens. As despesas da casa são divididas na proporção dos rendimentos, salvo outro acordo.", "Pacto antenupcial por escritura pública."],
             ["<strong>Participação final nos aquestos</strong> (arts. 1.672 a 1.686)", "Durante o casamento, cada um tem o seu patrimônio. No fim, cada um tem direito à metade do que o casal adquiriu, a título oneroso, durante a união.", "Pacto antenupcial por escritura pública."],
         ]) + f'''
-<p>Além dos regimes do Código Civil, o casal pode combinar regras próprias no pacto, desde que não contrariem a lei (arts. 1.639 e 1.655). É assim, por exemplo, que se protege uma empresa da família ou um imóvel recebido de herança.</p>
+<p>Além dos regimes do Código Civil, o casal pode combinar regras próprias no pacto, desde que não contrariem a lei (arts. 1.639 e 1.655). É assim, por exemplo, que o casal pode definir como ficam uma empresa da família ou os rendimentos de um imóvel herdado.</p>
 
 <h2>A separação obrigatória e a regra dos 70 anos</h2>
 <p>A lei impõe a separação de bens em alguns casos (art. 1.641): para quem se casa sem observar as causas suspensivas do casamento, para quem depende de autorização judicial para casar e para a pessoa maior de 70 anos.</p>
 <p>Em 2024, o Supremo Tribunal Federal decidiu que, nos casamentos e uniões estáveis de pessoa maior de 70 anos, essa separação obrigatória <strong>pode ser afastada</strong> pela vontade expressa do casal, por escritura pública (STF, ARE 1.309.642, Tema 1.236 da repercussão geral, julgado em 1º/2/2024). Ou seja: hoje quem tem mais de 70 anos também pode escolher o regime, desde que faça isso formalmente no cartório.</p>
 
 <h2>Dá para mudar de regime depois?</h2>
-<p>Sim. Quem já é casado pode mudar o regime de bens com <strong>autorização judicial</strong>, em pedido motivado assinado pelos dois, desde que as razões sejam comprovadas e fiquem ressalvados os direitos de terceiros, como credores (Código Civil, art. 1.639, § 2º, e Código de Processo Civil, art. 734). Na união estável, o casal pode fazer ou alterar o contrato escrito.</p>
+<p>Sim. Quem já é casado pode mudar o regime de bens com <strong>autorização judicial</strong>, em pedido motivado assinado pelos dois, desde que as razões sejam comprovadas e fiquem ressalvados os direitos de terceiros, como credores (Código Civil, art. 1.639, § 2º, e Código de Processo Civil, art. 734). Na união estável, o casal pode fazer ou alterar o contrato escrito. Em regra, as novas regras de bens valem dali em diante e não alcançam o que veio antes, conforme decisões do Superior Tribunal de Justiça.</p>
 
 <h2>O regime também influencia a herança</h2>
 <p>O regime de bens interfere no direito do cônjuge à herança quando concorre com os filhos (Código Civil, art. 1.829, I). Por isso, a escolha do regime deve considerar também o planejamento sucessório da família, e não só o divórcio.</p>
@@ -1031,10 +1031,10 @@ POSTS_NOVOS = [
         data="6 de dezembro de 2026",
         msg="Olá, Dra. Larissa! Li o artigo sobre pacto antenupcial e gostaria de orientação sobre o meu caso.",
         corpo=f'''
-<p>O pacto antenupcial é o documento em que o casal, <strong>antes do casamento</strong>, escolhe o regime de bens e define regras sobre o patrimônio. É a forma mais segura de casar sabendo exatamente o que é de cada um e o que será construído a dois.</p>
+<p>O pacto antenupcial é o documento em que o casal, <strong>antes do casamento</strong>, escolhe o regime de bens e define regras sobre o patrimônio. Ele ajuda o casal a definir com clareza o que é de cada um e o que será construído a dois.</p>
 
 <h2>Para que serve o pacto antenupcial</h2>
-<p>O Código Civil permite que os noivos, antes do casamento, estipulem quanto aos seus bens o que quiserem (art. 1.639). Sem pacto, vale automaticamente a <strong>comunhão parcial de bens</strong> (art. 1.640). Com ele, o casal pode escolher outro regime, como a separação de bens, a comunhão universal ou a participação final nos aquestos, ou montar regras próprias.</p>
+<p>O Código Civil permite que os noivos, antes do casamento, estipulem quanto aos seus bens o que quiserem (art. 1.639). Sem pacto, vale a <strong>comunhão parcial de bens</strong> (art. 1.640), salvo nos casos em que a lei impõe a separação obrigatória (art. 1.641). Com ele, o casal pode escolher outro regime, como a separação de bens, a comunhão universal ou a participação final nos aquestos, ou montar regras próprias.</p>
 
 <h2>Quem deve pensar em fazer</h2>
 <ul>
@@ -1062,7 +1062,7 @@ POSTS_NOVOS = [
 <p>O pacto feito por menor só tem eficácia com a aprovação do seu representante legal, salvo nos casos de regime obrigatório de separação de bens (art. 1.654).</p>
 
 <h2>Já estão casados ou vivem em união estável?</h2>
-<p>Quem já é casado não faz mais pacto antenupcial, mas pode pedir ao juiz a <strong>mudança do regime de bens</strong> (art. 1.639, § 2º). Na união estável, o casal pode fazer um <strong>contrato de união estável</strong> com as regras sobre os bens; sem contrato escrito, vale a comunhão parcial (art. 1.725).</p>
+<p>Quem já é casado não faz mais pacto antenupcial, mas pode pedir ao juiz a <strong>mudança do regime de bens</strong> (art. 1.639, § 2º). Na união estável, o casal pode fazer um <strong>contrato de união estável</strong> com as regras sobre os bens; sem contrato escrito, vale, em regra, a comunhão parcial (art. 1.725). Em regra, as novas regras de bens valem dali em diante e não alcançam o que veio antes, conforme decisões do Superior Tribunal de Justiça.</p>
 ''',
         leia=[("pactoantenupcial.html", "Pacto antenupcial"), ("ferramentas/simulador-regime-de-bens.html", "Simulador de regime de bens"), ("post__regime-de-bens-qual-escolher.html", "Regime de bens: entenda as diferenças")],
     ),
