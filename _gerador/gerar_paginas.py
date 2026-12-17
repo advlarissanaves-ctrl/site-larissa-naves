@@ -12,7 +12,7 @@ from urllib.parse import quote
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://larissanavesadvocacia.com.br/"
 WA = "https://wa.me/5591986359017"
-V_CSS = "20261206"
+V_CSS = "20261217"
 V_JS = "20261202"
 V_AN = "20261206"
 
@@ -363,6 +363,23 @@ def bloco_ferramenta(titulo, texto, href, botao, b=""):
 '''
 
 
+def bloco_artigo(titulo, texto, href, botao):
+    return f'''
+<section class="secao" style="padding-top:72px;padding-bottom:0;">
+  <div class="wrap">
+    <div class="destaque">
+      <div>
+        <span class="eyebrow">No blog</span>
+        <h2>{e(titulo)}</h2>
+        <p>{e(texto)}</p>
+      </div>
+      <a class="btn btn-contorno escuro" href="{href}">{e(botao)}</a>
+    </div>
+  </div>
+</section>
+'''
+
+
 def bloco_cta(msg, titulo="Vamos conversar sobre o seu caso?", telefone=False):
     tel = '\n    <p class="tel">Ou ligue: <a href="tel:+5591986359017">(91) 98635-9017</a></p>' if telefone else ""
     return f'''
@@ -395,6 +412,8 @@ def pagina_area(p):
     corpo += bloco_cartoes("Como podemos ajudar", p["titulo_cartoes"], p["cartoes"], p.get("intro_cartoes"))
     corpo += bloco_sobre()
     corpo += PASSOS
+    if p.get("artigo"):
+        corpo += bloco_artigo(*p["artigo"])
     if p.get("ferramenta"):
         corpo += bloco_ferramenta(*p["ferramenta"])
     corpo += bloco_cta(msg)
@@ -485,6 +504,7 @@ AREAS = [
             ("Cobrança de pensão atrasada", "Execução dos valores em atraso, pelos meios que a lei prevê."),
             ("Exoneração", "Orientação sobre o fim da obrigação de pagar pensão, quando cabível."),
         ],
+        artigo=("Tabela de pensão alimentícia 2027", "Veja quanto fica a pensão fixada em salário mínimo com o novo valor previsto para 2027 e calcule a sua.", "post__pensao-alimenticia-2027-salario-minimo.html", "Ver a tabela 2027"),
         ferramenta=("Calculadora de gastos e pensão", "Organize os gastos mensais da criança antes da consulta, de graça.", "calculadora-pensao-alimenticia.html", "Abrir a calculadora"),
     ),
     dict(
@@ -856,6 +876,72 @@ def tabela(cab, linhas, num=()):
     return f'<div class="tabela"><table>\n<thead><tr>{th}</tr></thead>\n<tbody>\n{trs}\n</tbody></table></div>'
 
 
+def brl(v, dec=2):
+    s = f"{v:,.{dec}f}"
+    return s.replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+# Salário mínimo usado no artigo "Tabela de pensão alimentícia 2027" (tabela, calculadora e perguntas).
+# 2026: Decreto nº 12.797/2025. 2027: previsão com o INPC de novembro (trocar pelo valor do decreto quando sair).
+SM_2026 = 1621.00
+SM_2027 = 1743.00
+SM_2027_PREVISAO = True
+
+_PCTS_2027 = [(10, "10% do mínimo"), (15, "15% do mínimo"), (20, "20% do mínimo"), (25, "25% do mínimo"),
+              (30, "30% do mínimo"), (35, "35% do mínimo"), (40, "40% do mínimo"), (50, "50% do mínimo (meio salário)"),
+              (100, "1 salário mínimo")]
+LINHAS_PENSAO_2027 = [[rot, f"R$ {brl(SM_2026 * p / 100)}", f"R$ {brl(SM_2027 * p / 100)}",
+                       f"R$ {brl((SM_2027 - SM_2026) * p / 100)}"] for p, rot in _PCTS_2027]
+
+_prev = "previsto " if SM_2027_PREVISAO else ""
+CALC_PENSAO_2027 = f'''
+<div class="calc-pensao" id="calculadora">
+  <p class="calc-titulo">Calcule a sua pensão em 2027</p>
+  <form class="calc-form" onsubmit="return false">
+    <label for="calc-pct">Percentual do salário mínimo na decisão ou no acordo</label>
+    <div class="calc-linha">
+      <input id="calc-pct" type="number" inputmode="decimal" min="1" max="1000" step="0.01" placeholder="Ex.: 30">
+      <span>%</span>
+    </div>
+  </form>
+  <div class="calc-res" id="calc-res" aria-live="polite">Digite o percentual para ver o valor.</div>
+  <p class="calc-nota">Calculadora informativa, que não dispensa a consulta jurídica. Usa o salário mínimo de 2026 (R$ {brl(SM_2026)}) e o {_prev}para 2027 (R$ {brl(SM_2027)}). <a href="ferramentas/reajuste-pensao-salario-minimo.html">Abrir a calculadora completa</a>, com a diferença acumulada se o valor antigo continuar sendo pago.</p>
+</div>
+<script>
+(function () {{
+  var A = {SM_2026}, N = {SM_2027}, prev = {"true" if SM_2027_PREVISAO else "false"};
+  var inp = document.getElementById('calc-pct'), out = document.getElementById('calc-res');
+  var f = function (v) {{ return v.toLocaleString('pt-BR', {{ style: 'currency', currency: 'BRL' }}); }};
+  inp.addEventListener('input', function () {{
+    var p = parseFloat(String(inp.value).replace(',', '.'));
+    if (!(p > 0) || p > 1000) {{ out.textContent = 'Digite o percentual para ver o valor.'; return; }}
+    var a = Math.round(A * p) / 100, n = Math.round(N * p) / 100;
+    out.innerHTML = '<span>Em 2026: <strong>' + f(a) + '</strong></span>' +
+      '<span>Em 2027' + (prev ? ' (previsão)' : '') + ': <strong>' + f(n) + '</strong></span>' +
+      '<span>A mais por mês: <strong>' + f(Math.round((n - a) * 100) / 100) + '</strong></span>';
+  }});
+}})();
+</script>
+'''
+
+def _v27(p):
+    return "R$ " + brl(SM_2027 * p / 100)
+
+FAQ_PENSAO_2027 = [
+    ("Quanto vai ser a pensão de 30% do salário mínimo em 2027?",
+     f"Com o salário mínimo {_prev}de R$ {brl(SM_2027)}, a pensão de 30% vai a {_v27(30)} por mês. Em 2026 ela é de R$ {brl(SM_2026 * 0.30)}."
+     + (" O valor final depende do decreto do salário mínimo de 2027." if SM_2027_PREVISAO else "")),
+    ("Quanto vai ser a pensão de 25% do salário mínimo em 2027?",
+     f"Com o salário mínimo {_prev}de R$ {brl(SM_2027)}, a pensão de 25% vai a {_v27(25)} por mês. Em 2026 ela é de R$ {brl(SM_2026 * 0.25)}."),
+    ("Quanto é meio salário mínimo de pensão em 2027?",
+     f"Meio salário mínimo (50%) vai a {_v27(50)} por mês em 2027, com o salário mínimo {_prev}de R$ {brl(SM_2027)}. Em 2026 é de R$ {brl(SM_2026 * 0.50)}."),
+    ("A pensão aumenta sozinha quando o salário mínimo sobe?",
+     "Se a decisão ou o acordo fixou a pensão em percentual do salário mínimo, sim: o valor muda a partir do mês em que o novo salário mínimo entra em vigor, sem precisar de nova ação. Se a pensão é um percentual do salário de quem paga, ela acompanha esse salário, e não o mínimo. Se é um valor fixo em reais, segue o índice de correção previsto na decisão ou no acordo ou, se ele não constar, um índice oficial (Código Civil, art. 1.710)."),
+    ("E se quem paga continuar pagando o valor antigo?",
+     "A diferença de cada mês fica em atraso e pode ser cobrada depois, com correção. Guarde os comprovantes de pagamento e a decisão ou o acordo que fixou a pensão, e procure orientação jurídica."),
+]
+
+
 POSTS_NOVOS = [
     # Fundamentação dos quatro artigos abaixo conferida em 15/12/2026: CPC (arts. 23, 46, 48, 53, 65, 236, 256, 334,
     # 611, 615, 616, 617, 731, 733 e 961), Código Civil (arts. 1.544, 1.581 e 1.784), LINDB (art. 18), CF (arts. 155 e 226)
@@ -1182,32 +1268,32 @@ POSTS_NOVOS = [
     ),
     dict(
         arquivo="post__pensao-alimenticia-2027-salario-minimo.html",
+        # Os valores da tabela, da calculadora e das perguntas saem de SM_2026 e SM_2027 (topo da lista POSTS_NOVOS).
+        # Quando sair o decreto de 2027: trocar SM_2027, SM_2027_PREVISAO e os textos que citam R$ 1.743 e "previsão".
         title="Tabela de pensão alimentícia 2027: 25%, 30% e 35% do mínimo",
-        titulo="Pensão alimentícia em 2027: o que muda com o novo salário mínimo",
-        desc="Com o salário mínimo previsto de R$ 1.743, a pensão de 25% vai a R$ 435,75, a de 30% a R$ 522,90 e a de 35% a R$ 610,05. Veja a tabela e calcule grátis.",
-        resumo="Quem paga ou recebe pensão em percentual do salário mínimo terá novo valor em janeiro. Veja a tabela e entenda quando a mudança é automática.",
+        titulo="Tabela de pensão alimentícia 2027: valores com o novo salário mínimo",
+        desc="Tabela de pensão alimentícia 2027 com o salário mínimo previsto de R$ 1.743: 25% vai a R$ 435,75, 30% a R$ 522,90 e 35% a R$ 610,05. Calcule a sua grátis.",
+        resumo="Quem paga ou recebe pensão em percentual do salário mínimo terá novo valor em janeiro. Veja a tabela, calcule a sua e entenda quando a mudança é automática.",
         categoria="Pensão alimentícia",
         data="6 de dezembro de 2026",
-        atualizado="15 de dezembro de 2026", iso_mod="2026-12-15",
+        atualizado="17 de dezembro de 2026", iso_mod="2026-12-17",
         msg="Olá, Dra. Larissa! Li o artigo sobre a pensão alimentícia em 2027 e gostaria de orientação sobre o meu caso.",
+        faq=FAQ_PENSAO_2027,
         corpo=f'''
-<p>Todo começo de ano, a mesma dúvida chega ao escritório: <strong>a pensão vai mudar com o novo salário mínimo?</strong> A resposta depende de como a pensão foi fixada na sentença ou no acordo. Neste artigo você entende cada situação e vê a tabela com os valores previstos para 2027.</p>
+<p>Todo começo de ano, a mesma dúvida chega ao escritório: <strong>a pensão vai mudar com o novo salário mínimo?</strong> A resposta depende de como a pensão foi fixada na sentença ou no acordo. Logo abaixo está a tabela com os valores previstos para 2027 e uma calculadora para o seu percentual. Depois, você entende cada situação.</p>
 
+<h2>Tabela de pensão alimentícia 2027</h2>
+<p>Se a pensão foi fixada em percentual do salário mínimo, estes são os valores por mês em 2026 e os previstos para 2027:</p>
+''' + tabela(["Pensão fixada em", f"2026<br>(R$ {brl(SM_2026, 0)})", f"2027<br>(previsão R$ {brl(SM_2027, 0)})", "A mais por mês"],
+            LINHAS_PENSAO_2027, num=(1, 2, 3)) + f'''
+<div class="destaque"><p><strong>Atenção:</strong> R$ 1.743,00 ainda é uma <strong>previsão</strong>. O valor oficial sai por decreto, normalmente no fim de dezembro, e pode ser um pouco diferente. Esta tabela será atualizada quando o decreto for publicado.</p></div>
+{CALC_PENSAO_2027}
 <h2>Qual será o salário mínimo de 2027?</h2>
 <p>Em 2026 o salário mínimo é de <strong>R$ 1.621,00</strong> (Decreto nº 12.797/2025). Para 2027, o Projeto de Lei Orçamentária enviado pelo Governo Federal ao Congresso em 31 de agosto de 2026 previa R$ 1.741,00. Com a inflação (INPC) de novembro, divulgada pelo IBGE em 11 de dezembro, a projeção passou para <strong>R$ 1.743,00</strong>, um aumento de cerca de 7,5%.</p>
-<div class="destaque"><p><strong>Atenção:</strong> R$ 1.743,00 ainda é uma <strong>previsão</strong>. O valor oficial sai por decreto, normalmente no fim de dezembro, e pode ser um pouco diferente. Este artigo será atualizado quando o decreto for publicado.</p></div>
 
 <h2>Pensão em percentual do salário mínimo: muda sozinha</h2>
-<p>Se a pensão foi fixada como um percentual do salário mínimo (por exemplo, "30% do salário mínimo"), o valor acompanha o novo mínimo <strong>a partir do mês em que ele entra em vigor</strong>, sem precisar de nova ação. Veja a comparação:</p>
-''' + tabela(["Pensão fixada em", "2026<br>(R$ 1.621)", "2027<br>(previsão R$ 1.743)", "A mais por mês"], [
-            ["20% do mínimo", "R$ 324,20", "R$ 348,60", "R$ 24,40"],
-            ["25% do mínimo", "R$ 405,25", "R$ 435,75", "R$ 30,50"],
-            ["30% do mínimo", "R$ 486,30", "R$ 522,90", "R$ 36,60"],
-            ["35% do mínimo", "R$ 567,35", "R$ 610,05", "R$ 42,70"],
-            ["50% do mínimo", "R$ 810,50", "R$ 871,50", "R$ 61,00"],
-            ["1 salário mínimo", "R$ 1.621,00", "R$ 1.743,00", "R$ 122,00"],
-        ], num=(1, 2, 3)) + f'''
-<p>Sua pensão tem outro percentual? Use a <a href="ferramentas/reajuste-pensao-salario-minimo.html">calculadora gratuita de reajuste da pensão</a>. Ela é informativa e não dispensa a consulta jurídica.</p>
+<p>Se a pensão foi fixada como um percentual do salário mínimo (por exemplo, "30% do salário mínimo"), o valor acompanha o novo mínimo <strong>a partir do mês em que ele entra em vigor</strong>, sem precisar de nova ação. É o caso da tabela acima.</p>
+<p>Quer ver também a diferença acumulada, se o valor antigo continuar sendo pago? Use a <a href="ferramentas/reajuste-pensao-salario-minimo.html">calculadora completa de reajuste da pensão</a>. Ela é informativa e não dispensa a consulta jurídica.</p>
 <p>Quem paga deve ajustar o valor já no primeiro pagamento depois que o novo mínimo começar a valer. Pagar o valor antigo gera uma <strong>diferença em atraso</strong>, que pode ser cobrada depois, com correção.</p>
 
 <h2>Pensão em percentual do salário de quem paga</h2>
@@ -1333,6 +1419,15 @@ def pagina_post_novo(p):
 <script type="application/ld+json">
 {{"@context": "https://schema.org", "@type": "Article", "headline": "{e(p["titulo"])}", "datePublished": "{p.get("iso", "2026-12-06")}", {mod}"author": {{"@type": "Person", "name": "Larissa Naves", "jobTitle": "Advogada, OAB/PA 36.540"}}, "publisher": {{"@type": "Organization", "name": "Larissa Naves Advocacia", "logo": {{"@type": "ImageObject", "url": "https://larissanavesadvocacia.com.br/assets/ln/img/og-logo.jpg"}}}}, "mainEntityOfPage": "{url}"}}
 </script>'''
+    faq_html = ""
+    if p.get("faq"):
+        import json
+        dados = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in p["faq"]]}
+        p["jsonld_extra"] += '\n<script type="application/ld+json">\n' + json.dumps(dados, ensure_ascii=False) + '\n</script>'
+        faq_html = '\n<h2>Perguntas frequentes</h2>\n' + "\n".join(
+            f'<h3>{e(q)}</h3>\n<p>{e(r)}</p>' for q, r in p["faq"]) + "\n"
+    p = dict(p, corpo=p["corpo"] + faq_html)
     msg = p["msg"]
     corpo = bloco_topo("Blog · " + e(p["categoria"]), e(p["titulo"]), None, msg, botao=None,
                        trilha=[("index.html", "Início"), ("blog.html", "Blog"), (None, p["categoria"])])

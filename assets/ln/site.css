@@ -296,3 +296,13 @@ strong { font-weight: 500; }
 .artigo tr:nth-child(even) td { background: var(--creme); }
 .artigo td.num, .artigo th.num { text-align: right; white-space: nowrap; }
 .artigo td:first-child { min-width: 120px; }
+.calc-pensao { background: #fff; border: 1px solid rgba(189,141,87,.45); border-top: 3px solid var(--terracota); padding: 24px 26px; margin: 28px 0; }
+.calc-pensao .calc-titulo { font-family: var(--serif); font-size: 1.55rem; font-weight: 500; margin: 0 0 14px; }
+.calc-pensao label { display: block; font-size: .9rem; color: var(--cafe); margin-bottom: 8px; }
+.calc-pensao .calc-linha { display: flex; align-items: center; gap: 10px; }
+.calc-pensao input { width: 140px; font: inherit; font-size: 1.2rem; padding: 10px 12px; border: 1px solid var(--dourado); border-radius: var(--raio); background: var(--creme); color: var(--chocolate); }
+.calc-pensao input:focus { outline: 2px solid var(--terracota); outline-offset: 1px; }
+.calc-pensao .calc-res { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 18px 0 12px; padding: 14px 16px; background: var(--creme); border-left: 3px solid var(--dourado); }
+.calc-pensao .calc-res strong { color: var(--terracota); font-weight: 600; }
+.calc-pensao .calc-nota { font-size: .82rem; color: var(--cafe); margin: 0; }
+.artigo h3 { margin-top: 24px; font-size: 1.3rem; }
