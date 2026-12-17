@@ -1270,7 +1270,7 @@ POSTS_NOVOS = [
         arquivo="post__pensao-alimenticia-2027-salario-minimo.html",
         # Os valores da tabela, da calculadora e das perguntas saem de SM_2026 e SM_2027 (topo da lista POSTS_NOVOS).
         # Quando sair o decreto de 2027: trocar SM_2027, SM_2027_PREVISAO e os textos que citam R$ 1.743 e "previsão".
-        title="Tabela de pensão alimentícia 2027: 25%, 30% e 35% do mínimo",
+        title=f"Pensão 2027: 30% do mínimo vai a R$ {brl(SM_2027 * 0.30)} (tabela completa)",
         titulo="Tabela de pensão alimentícia 2027: valores com o novo salário mínimo",
         desc="Tabela de pensão alimentícia 2027 com o salário mínimo previsto de R$ 1.743: 25% vai a R$ 435,75, 30% a R$ 522,90 e 35% a R$ 610,05. Calcule a sua grátis.",
         resumo="Quem paga ou recebe pensão em percentual do salário mínimo terá novo valor em janeiro. Veja a tabela, calcule a sua e entenda quando a mudança é automática.",
