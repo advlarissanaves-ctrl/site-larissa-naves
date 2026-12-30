@@ -504,7 +504,7 @@ AREAS = [
             ("Cobrança de pensão atrasada", "Execução dos valores em atraso, pelos meios que a lei prevê."),
             ("Exoneração", "Orientação sobre o fim da obrigação de pagar pensão, quando cabível."),
         ],
-        artigo=("Tabela de pensão alimentícia 2027", "Veja quanto fica a pensão fixada em salário mínimo com o novo valor previsto para 2027 e calcule a sua.", "post__pensao-alimenticia-2027-salario-minimo.html", "Ver a tabela 2027"),
+        artigo=("Tabela de pensão alimentícia 2027", "Veja quanto fica a pensão fixada em salário mínimo com o novo valor de 2027 e calcule a sua.", "post__pensao-alimenticia-2027-salario-minimo.html", "Ver a tabela 2027"),
         ferramenta=("Calculadora de gastos e pensão", "Organize os gastos mensais da criança antes da consulta, de graça.", "calculadora-pensao-alimenticia.html", "Abrir a calculadora"),
     ),
     dict(
@@ -866,8 +866,8 @@ def pagina_post():
 # ---------------------------------------------------------------- artigos novos do blog (06/12/2026)
 # Fundamentação conferida em 06/12/2026: Código Civil e CPC no Planalto (vigentes; a reforma do Código
 # Civil, PL 4/2025, segue em comissão no Senado); STF Tema 1.236 no portal do STF; salário mínimo de
-# 2026 pelo Decreto nº 12.797/2025 e previsão de 2027 pelo PLOA 2027 (Ministério do Planejamento).
-# Quando o decreto do salário mínimo de 2027 sair, trocar os valores do artigo de pensão.
+# 2026 pelo Decreto nº 12.797/2025 e de 2027
+# pelo Decreto nº 13.219/2026 (conferido no Planalto em 30/12/2026).
 
 def tabela(cab, linhas, num=()):
     cls = lambda i: ' class="num"' if i in num else ""
@@ -882,10 +882,10 @@ def brl(v, dec=2):
 
 
 # Salário mínimo usado no artigo "Tabela de pensão alimentícia 2027" (tabela, calculadora e perguntas).
-# 2026: Decreto nº 12.797/2025. 2027: previsão com o INPC de novembro (trocar pelo valor do decreto quando sair).
+# 2026: Decreto nº 12.797/2025. 2027: Decreto nº 13.219/2026, em vigor em 1º/01/2027.
 SM_2026 = 1621.00
 SM_2027 = 1743.00
-SM_2027_PREVISAO = True
+SM_2027_PREVISAO = False
 
 _PCTS_2027 = [(10, "10% do mínimo"), (15, "15% do mínimo"), (20, "20% do mínimo"), (25, "25% do mínimo"),
               (30, "30% do mínimo"), (35, "35% do mínimo"), (40, "40% do mínimo"), (50, "50% do mínimo (meio salário)"),
@@ -905,7 +905,7 @@ CALC_PENSAO_2027 = f'''
     </div>
   </form>
   <div class="calc-res" id="calc-res" aria-live="polite">Digite o percentual para ver o valor.</div>
-  <p class="calc-nota">Calculadora informativa, que não dispensa a consulta jurídica. Usa o salário mínimo de 2026 (R$ {brl(SM_2026)}) e o {_prev}para 2027 (R$ {brl(SM_2027)}). <a href="ferramentas/reajuste-pensao-salario-minimo.html">Abrir a calculadora completa</a>, com a diferença acumulada se o valor antigo continuar sendo pago.</p>
+  <p class="calc-nota">Calculadora informativa, que não dispensa a consulta jurídica. Usa o salário mínimo de 2026 (R$ {brl(SM_2026)}) e o {_prev}de 2027 (R$ {brl(SM_2027)}). <a href="ferramentas/reajuste-pensao-salario-minimo.html">Abrir a calculadora completa</a>, com a diferença acumulada se o valor antigo continuar sendo pago.</p>
 </div>
 <script>
 (function () {{
@@ -1269,27 +1269,27 @@ POSTS_NOVOS = [
     dict(
         arquivo="post__pensao-alimenticia-2027-salario-minimo.html",
         # Os valores da tabela, da calculadora e das perguntas saem de SM_2026 e SM_2027 (topo da lista POSTS_NOVOS).
-        # Quando sair o decreto de 2027: trocar SM_2027, SM_2027_PREVISAO e os textos que citam R$ 1.743 e "previsão".
+        # Valor oficial desde o Decreto nº 13.219/2026. No próximo reajuste, trocar também os textos que citam R$ 1.743.
         title=f"Pensão 2027: 30% do mínimo vai a R$ {brl(SM_2027 * 0.30)} (tabela completa)",
         titulo="Tabela de pensão alimentícia 2027: valores com o novo salário mínimo",
-        desc="Tabela de pensão alimentícia 2027 com o salário mínimo previsto de R$ 1.743: 25% vai a R$ 435,75, 30% a R$ 522,90 e 35% a R$ 610,05. Calcule a sua grátis.",
+        desc="Tabela de pensão alimentícia 2027 com o salário mínimo oficial de R$ 1.743: 25% vai a R$ 435,75, 30% a R$ 522,90 e 35% a R$ 610,05. Calcule a sua grátis.",
         resumo="Quem paga ou recebe pensão em percentual do salário mínimo terá novo valor em janeiro. Veja a tabela, calcule a sua e entenda quando a mudança é automática.",
         categoria="Pensão alimentícia",
         data="6 de dezembro de 2026",
-        atualizado="17 de dezembro de 2026", iso_mod="2026-12-17",
+        atualizado="30 de dezembro de 2026", iso_mod="2026-12-30",
         msg="Olá, Dra. Larissa! Li o artigo sobre a pensão alimentícia em 2027 e gostaria de orientação sobre o meu caso.",
         faq=FAQ_PENSAO_2027,
         corpo=f'''
-<p>Todo começo de ano, a mesma dúvida chega ao escritório: <strong>a pensão vai mudar com o novo salário mínimo?</strong> A resposta depende de como a pensão foi fixada na sentença ou no acordo. Logo abaixo está a tabela com os valores previstos para 2027 e uma calculadora para o seu percentual. Depois, você entende cada situação.</p>
+<p>Todo começo de ano, a mesma dúvida chega ao escritório: <strong>a pensão vai mudar com o novo salário mínimo?</strong> A resposta depende de como a pensão foi fixada na sentença ou no acordo. Logo abaixo está a tabela com os valores de 2027 e uma calculadora para o seu percentual. Depois, você entende cada situação.</p>
 
 <h2>Tabela de pensão alimentícia 2027</h2>
-<p>Se a pensão foi fixada em percentual do salário mínimo, estes são os valores por mês em 2026 e os previstos para 2027:</p>
-''' + tabela(["Pensão fixada em", f"2026<br>(R$ {brl(SM_2026, 0)})", f"2027<br>(previsão R$ {brl(SM_2027, 0)})", "A mais por mês"],
+<p>Se a pensão foi fixada em percentual do salário mínimo, estes são os valores por mês em 2026 e em 2027:</p>
+''' + tabela(["Pensão fixada em", f"2026<br>(R$ {brl(SM_2026, 0)})", f"2027<br>(R$ {brl(SM_2027, 0)})", "A mais por mês"],
             LINHAS_PENSAO_2027, num=(1, 2, 3)) + f'''
-<div class="destaque"><p><strong>Atenção:</strong> R$ 1.743,00 ainda é uma <strong>previsão</strong>. O valor oficial sai por decreto, normalmente no fim de dezembro, e pode ser um pouco diferente. Esta tabela será atualizada quando o decreto for publicado.</p></div>
+<div class="destaque"><p><strong>Valor oficial:</strong> o salário mínimo de 2027 é de <strong>R$ 1.743,00</strong>, fixado pelo Decreto nº 13.219, de 23 de dezembro de 2026, e vale a partir de 1º de janeiro de 2027.</p></div>
 {CALC_PENSAO_2027}
-<h2>Qual será o salário mínimo de 2027?</h2>
-<p>Em 2026 o salário mínimo é de <strong>R$ 1.621,00</strong> (Decreto nº 12.797/2025). Para 2027, o Projeto de Lei Orçamentária enviado pelo Governo Federal ao Congresso em 31 de agosto de 2026 previa R$ 1.741,00. Com a inflação (INPC) de novembro, divulgada pelo IBGE em 11 de dezembro, a projeção passou para <strong>R$ 1.743,00</strong>, um aumento de cerca de 7,5%.</p>
+<h2>Qual é o salário mínimo de 2027?</h2>
+<p>Em 2026 o salário mínimo é de <strong>R$ 1.621,00</strong> (Decreto nº 12.797/2025). A partir de 1º de janeiro de 2027, ele passa a ser de <strong>R$ 1.743,00</strong> (Decreto nº 13.219/2026), um aumento de cerca de 7,5%, ou R$ 122,00 a mais por mês.</p>
 
 <h2>Pensão em percentual do salário mínimo: muda sozinha</h2>
 <p>Se a pensão foi fixada como um percentual do salário mínimo (por exemplo, "30% do salário mínimo"), o valor acompanha o novo mínimo <strong>a partir do mês em que ele entra em vigor</strong>, sem precisar de nova ação. É o caso da tabela acima.</p>
