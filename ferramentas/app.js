@@ -421,10 +421,10 @@
   // 6. REAJUSTE DA PENSÃO PELO SALÁRIO MÍNIMO
   // Atualizar aqui quando sair o decreto do ano seguinte.
   // 2026: Decreto nº 12.797/2025 (R$ 1.621,00), conferido no Planalto.
-  // 2027: projeção com o INPC de novembro/2026 (R$ 1.743,00; o PLOA previa R$ 1.741,00); trocar novoOficial para true quando o decreto sair.
+  // 2027: Decreto nº 13.219/2026 (R$ 1.743,00, a partir de 1º/01/2027), conferido no Planalto. Em nova previsão, voltar novoOficial para false.
   // =========================================================
   const SM = { atualAno: 2026, atual: 1621.00, atualFonte: 'Decreto nº 12.797/2025',
-               novoAno: 2027, novo: 1743.00, novoOficial: false, novoFonte: 'projeção com o INPC de novembro' };
+               novoAno: 2027, novo: 1743.00, novoOficial: true, novoFonte: 'Decreto nº 13.219/2026, a partir de 1º de janeiro de 2027' };
 
   const rjAtual = document.getElementById('rj-sm-atual');
   const rjNovo = document.getElementById('rj-sm-novo');
